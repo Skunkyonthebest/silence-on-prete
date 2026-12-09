@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#142921">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Silence, on prête !</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23120a18'/%3E%3Crect x='3' y='2' width='10' height='12' fill='%237d1b3e'/%3E%3Crect x='5' y='4' width='6' height='8' fill='%23cfa86a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/render/styles/base.css">
+<link rel="stylesheet" href="src/render/styles/overlays-levels.css">
+<link rel="stylesheet" href="src/render/styles/levels-4-6.css">
+<link rel="stylesheet" href="src/render/styles/mobile.css">
+<link rel="stylesheet" href="src/render/styles/quests-cool.css">
+<link rel="stylesheet" href="src/render/styles/night-mode.css">
+</head>
+<body>
+<div class="page lvl1" id="page">
+  <header class="hud">
+    <div class="brand"><b>Silence, on prête&#8239;!</b><span id="brandSub">Niveau 1 · L’accueil</span></div>
+    <div class="stat"><label id="hTimeLbl">Heure</label><b id="hTime">09:00</b></div>
+    <div class="stat"><label>Score</label><b id="hScore">0</b></div>
+    <div class="stat l1only"><label>Servis</label><b><span id="hServed">0</span><small>/12</small></b></div>
+    <div class="stat l1only"><label>Réclamations</label><b id="hAngry">0</b></div>
+    <div class="stat l1only"><label>Satisfaction <span id="hSatN">—</span></label><div class="satbar"><i id="hSat"></i></div></div>
+    <div class="stat l2only"><label>Enfants calmés</label><b id="k2Calmed">0</b></div>
+    <div class="stat l2only"><label>Calme</label><div class="hearts" id="k2Hearts"></div></div>
+    <div class="stat l3only"><label>Rapportés</label><b id="q3Done">0 / 3</b></div>
+    <div class="stat l3only"><label>Vies</label><div class="hearts" id="q3Lives"></div></div>
+    <div class="stat l4only"><label>Coloriage</label><b id="m4Done">0 / 20</b></div>
+    <div class="stat l4only"><label>Restant</label><b id="m4Left">75 s</b></div>
+    <div class="stat l5only"><label>Livres</label><b id="d5Books">5 / 5</b></div>
+    <div class="stat l5only"><label>Combinaison</label><div class="hearts" id="d5Hearts"></div></div>
+    <div class="stat l6only"><label>Gobelets</label><b id="p6CupsN">2</b></div>
+    <div class="stat l6only"><label>Recours</label><div class="hearts" id="p6Hearts"></div></div>
+    <div class="stat notl3"><label>Combo</label><b id="hCombo">×1,0</b></div>
+    <div class="stat aura-stat" id="auraStat" role="button" tabindex="0" title="Aura de Cool Attitude — cliquez pour choisir une musique"><label>Cool Attitude</label><b id="hAura"><i class="aura-pip" id="hAuraPip"></i><span id="hAuraTxt">Nv. 0</span></b></div>
+    <div class="hud-btns">
+      <button class="mini laser-btn" id="btnLaser" type="button" title="Rayons laser façon Superman (touche L)" hidden>&#x26A1; Laser</button>
+      <button class="mini necro-btn" id="btnNecro" type="button" title="Malédiction du Necronomicon (touche N)" hidden>&#x1F4D6; Necro</button>
+      <span class="cool-wrap" id="coolWrap">
+        <button class="mini cool-btn" id="btnMusic" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choisir une musique (Aura de Cool Attitude)" title="Musiques Cool Attitude (touche M)">&#x1F3A7;</button>
+        <div class="cool-menu" id="coolMenu" role="menu" aria-label="Liste des musiques Cool Attitude" hidden></div>
+      </span>
+      <button class="mini quest-btn" id="btnQuests" type="button" aria-label="Quêtes annexes et super-pouvoirs" title="Quêtes annexes &amp; super-pouvoirs">&#x2605;</button>
+      <button class="mini" id="btnFull" type="button" aria-label="Plein écran" title="Plein écran" hidden>&#x26F6;</button>
+      <button class="mini" id="btnSound" type="button" aria-pressed="true">Son&#8239;: oui</button>
+      <button class="mini" id="btnPause" type="button">Pause</button>
+    </div>
+  </header>
+
+  <main class="game" id="game">
+    <div class="stage" id="stage">
+      <canvas id="cv" width="960" height="576" aria-label="Le hall de la médiathèque et la banque d’accueil"></canvas>
+      <div class="m4bubbles l4only" id="m4Bubbles" aria-hidden="true" hidden></div>
+      <div class="banner" id="banner" hidden></div>
+    </div>
+    <div class="d5shelf l5only" id="d5Shelf" aria-label="Ouvrages patrimoniaux à protéger"></div>
+
+    <!-- Niveau 1 : les actions juste sous la scène, puis la demande et le dossier SIGB -->
+    <div class="busyline l1only" id="busyline"><span id="busyLbl">Guichet fermé</span><button class="call" id="btnBoris2" type="button">Appeler Boris</button><div class="busybar"><i id="busyBar"></i></div></div>
+    <div class="actions l1only" id="actions"></div>
+    <div class="actions spaces l1only" id="spaces" hidden></div>
+
+    <section class="console l1only">
+      <div class="dialog" aria-live="polite">
+        <div class="dlg-head"><span class="nametag" id="dName">Guichet</span><span class="dlg-state" id="dState">Fermé</span></div>
+        <p class="speech muted" id="dSpeech">La médiathèque ouvre à 9&#8239;h.</p>
+        <div class="chips" id="dChips"></div>
+        <p class="hint" id="dHint"></p>
+      </div>
+      <div class="sigb">
+        <div class="sigb-bar"><span>SIGB · Circulation</span><span id="sClock">09:00</span></div>
+        <div class="sigb-body" id="sBody"></div>
+      </div>
+    </section>
+
+    <!-- Niveau 2 : commandes -->
+    <p class="k2hint l2only" id="k2Hint" aria-live="polite"></p>
+    <div class="busyline l2only"><span id="k2Lbl">Mercredi, 14&#8239;h</span><div class="busybar"><i id="k2Bar"></i></div></div>
+    <div class="k2bar l2only"><div class="k2books" id="k2Books"></div><div class="k2tools" id="k2Tools"></div></div>
+
+    <!-- Niveau 3 : le conservateur, la fiche de l'ouvrage et le bouton tampon -->
+    <section class="q3panel l3only">
+      <div class="dialog" aria-live="polite">
+        <div class="dlg-head"><span class="nametag">Le conservateur</span><span class="dlg-state" id="q3State">8e sous-sol</span></div>
+        <p class="speech" id="q3Speech"></p>
+        <p class="hint tip" id="q3Hint"></p>
+      </div>
+      <div class="q3side">
+        <div class="fiche">
+          <span class="fk" id="q3Num">Ouvrage 1 sur 3</span>
+          <b id="q3Title">…</b>
+          <span class="fc" id="q3Cote">Cote —</span>
+          <span class="fs" id="q3Status">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Niveau 4 : la réunion d'équipe (coloriage de chat pendant le débat) -->
+    <div class="busyline l4only"><span id="m4Lbl">17 h 00 · Débat en cours</span><div class="busybar"><i id="m4Bar"></i></div></div>
+    <section class="m4panel l4only">
+      <div class="dialog" aria-live="polite">
+        <div class="dlg-head"><span class="nametag" id="m4Speaker">Direction</span><span class="dlg-state" id="m4State">Bulle 1 / 5</span></div>
+        <p class="speech" id="m4Speech"></p>
+        <p class="hint tip" id="m4Hint"></p>
+      </div>
+      <div class="m4color-wrap" id="m4ColorWrap">
+        <div class="m4color-head"><span>CR · COLORIAGE CHAT</span><button class="m4meow-btn" id="m4MeowBtn" type="button" title="Faire miauler le chat (touche M)">Miaou ♪</button><b id="m4SheetPct">0 / 20</b></div>
+        <span class="m4cat-say" id="m4CatSay" hidden>Miaou !</span>
+        <svg id="m4CatSvg" viewBox="0 0 220 150" role="img" aria-label="Coloriage d’un chat pendant la réunion"></svg>
+      </div>
+      <div class="m4side">
+        <div class="m4meter-box">
+          <div class="m4meter-top"><span>Coloriage du chat</span><b id="m4ProgTxt">0 %</b></div>
+          <div class="m4bar"><i id="m4ProgBar"></i></div>
+          <div class="m4zone-state"><span>Erreurs de crayon</span><b id="m4ErrTxt">0</b></div>
+        </div>
+        <div class="m4palette" id="m4Palette" aria-label="Palette de crayons"></div>
+      </div>
+    </section>
+
+    <!-- Niveau 5 : le dépoussiérage patrimonial (Galaga) -->
+    <div class="busyline l5only"><span id="d5Lbl">Vague 1 / 5 · Préparez le spray</span><div class="busybar"><i id="d5Bar"></i></div></div>
+    <section class="d5panel l5only">
+      <div class="dialog" aria-live="polite">
+        <div class="dlg-head"><span class="nametag">Réserve · Patrimoine</span><span class="dlg-state" id="d5State">5 / 5 intacts</span></div>
+        <p class="speech" id="d5Speech">Champignons en approche sur les manuscrits&#8239;!</p>
+        <p class="hint tip" id="d5Hint">Déplacez la bibliothécaire cosmonaute et pulvérisez les champignons avant qu’ils ne touchent les livres.</p>
+      </div>
+      <div class="d5ctrls">
+        <button class="act" id="d5Left" type="button"><span class="key">◀</span><b>Gauche</b><small>ou souris</small></button>
+        <button class="act" id="d5Right" type="button"><span class="key">▶</span><b>Droite</b><small>ou Q / D</small></button>
+        <button class="act spray" id="d5Fire" type="button"><span class="key">Espace</span><b>Spray</b><small id="d5SpraySub">Antifongique</small></button>
+        <button class="act hepa" id="d5Hepa" type="button"><span class="key">S</span><b>Souffleur</b><small id="d5HepaN">2 charges</small></button>
+      </div>
+    </section>
+
+    <!-- Niveau 6 : la promotion (bonneteau administratif) -->
+    <div class="busyline l6only"><span id="p6Lbl">Manche 1 / 5 · Promotion nulle (2 gobelets)</span><div class="busybar"><i id="p6Bar"></i></div></div>
+    <section class="p6panel l6only">
+      <div class="dialog" aria-live="polite">
+        <div class="dlg-head"><span class="nametag">Commission d’avancement</span><span class="dlg-state" id="p6State">2 gobelets</span></div>
+        <p class="speech" id="p6Speech">Observez bien où se cache le Sceau de Promotion&#8239;!</p>
+        <p class="hint tip" id="p6Hint">Suivez le gobelet du regard pendant le mélange, puis cliquez dessus (ou touches 1 à 6).</p>
+      </div>
+      <div class="p6side">
+        <div class="p6grade">
+          <div class="p6grade-top"><span>Grade actuel</span><b id="p6GradeIdx">Indice 101 bis · Échelon 0</b></div>
+          <p class="p6grade-name" id="p6GradeName">Sous-Adjointe Stagiaire aux Fiches Perforées</p>
+          <p class="p6grade-perk" id="p6GradePerk">Droit au crayon HB déjà taillé des deux côtés.</p>
+        </div>
+        <div class="p6ladder" id="p6Ladder" aria-label="Échelle des promotions"></div>
+        <div class="p6cups" id="p6CupBtns" aria-label="Choisir un gobelet"></div>
+      </div>
+    </section>
+
+    <!-- Écran titre -->
+    <div class="overlay" id="ovTitle">
+      <div class="card">
+        <div class="cote">CHUT 001</div>
+        <div class="card-head">
+          <h1>Silence, on prête&#8239;!</h1>
+        </div>
+        <div class="defi">
+          <p class="defi-stamp" style="margin:0">
+            <strong>Penses-tu être digne d’être bibliothécaire&#8239;?</strong>
+          </p>
+        </div>
+        <ol class="levels">
+          <li class="lvl">
+            <span class="n">N1</span>
+            <div><b>L’accueil</b><small>Tenir la banque d’accueil de 9&#8239;h à 12&#8239;h&#8239;30.</small></div>
+            <div class="right"><span class="stars" id="bestStars"></span><button class="btn primary" id="btnPlay" type="button">Jouer</button></div>
+          </li>
+          <li class="lvl">
+            <span class="n">N2</span>
+            <div><b>L’espace jeunesse</b><small>Mercredi après-midi&#8239;: un livre pour chaque enfant qui fonce sur vous.</small></div>
+            <div class="right"><span class="stars" id="bestStars2"></span><button class="btn primary" id="btnPlay2" type="button">Jouer</button></div>
+          </li>
+          <li class="lvl">
+            <span class="n">N3</span>
+            <div><b>Le 8e sous-sol</b><small>Rapporter trois ouvrages improbables au conservateur, entre fantômes et rats.</small></div>
+            <div class="right"><span class="stars" id="bestStars3"></span><button class="btn primary" id="btnPlay3" type="button">Jouer</button></div>
+          </li>
+          <li class="lvl">
+            <span class="n">N4</span>
+            <div><b>La réunion</b><small>17&#8239;h – 18&#8239;h&#8239;30&#8239;: débat abscon entre grimoires, CGCT et Kafka. Coloriez discrètement votre dessin de chat avant la fin de séance&#8239;!</small></div>
+            <div class="right"><span class="stars" id="bestStars4"></span><button class="btn primary" id="btnPlay4" type="button">Jouer</button></div>
+          </li>
+          <li class="lvl">
+            <span class="n">N5</span>
+            <div><b>Le dépoussiérage</b><small>En combinaison de cosmonaute et spray en main, protégez les livres patrimoniaux des champignons façon Galaga.</small></div>
+            <div class="right"><span class="stars" id="bestStars5"></span><button class="btn primary" id="btnPlay5" type="button">Jouer</button></div>
+          </li>
+          <li class="lvl">
+            <span class="n">N6</span>
+            <div><b>La promotion</b><small>Jeu de bonneteau administratif de 2 à 6 gobelets&#8239;: démarrez par une promotion nulle et grimpez des grades toujours plus absurdes&#8239;!</small></div>
+            <div class="right"><span class="stars" id="bestStars6"></span><button class="btn primary" id="btnPlay6" type="button">Jouer</button></div>
+          </li>
+        </ol>
+        <button class="sq-title-bar" id="btnQuestsTitle" type="button">
+          <div><b>&#x2605; Quêtes annexes &amp; Super-pouvoirs</b><small id="sqTitleHint">Repérez les soucoupes, Pluton et les grimoires pour éveiller vos pouvoirs&#8239;!</small></div>
+          <span class="sq-title-pill" id="sqTitleCount">0 / 3</span>
+        </button>
+        <div class="aura-box" id="titleAura"></div>
+        <p class="keys" style="margin-top:14px">Se joue à la souris, au doigt ou au clavier.</p>
+      </div>
+    </div>
+  </main>
+
+  <audio id="auraAudio" loop preload="none"></audio>
+  <iframe class="cool-bg-frame" id="auraYtFrame" title="Musique Cool Attitude" allow="autoplay; encrypted-media"></iframe>
+
+  <footer class="foot">
+    <span class="l1only">Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> actions · <kbd>C</kbd> vider le chariot · <kbd>B</kbd> Boris · <kbd>Échap</kbd> annuler · <kbd>P</kbd> pause</span>
+    <span class="l2only">Clavier&#8239;: <kbd>1</kbd>–<kbd>5</kbd> livre · <kbd>Espace</kbd> lancer au plus proche · <kbd>S</kbd> chuuut · <kbd>P</kbd> pause</span>
+    <span class="l3only">Clavier&#8239;: flèches, <kbd>ZQSD</kbd> ou <kbd>WASD</kbd> pour se déplacer · <kbd>Espace</kbd> tampon · <kbd>P</kbd> pause</span>
+    <span class="l4only">Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> crayons · Souris ou doigt&#8239;: coloriez le chat avant 18&#8239;h&#8239;30 · <kbd>P</kbd> pause</span>
+    <span class="l5only">Souris ou <kbd>←</kbd><kbd>→</kbd> déplacer · Clic ou <kbd>Espace</kbd> spray (bonus au prochain tir) · <kbd>S</kbd> souffleur HEPA · <kbd>P</kbd> pause</span>
+    <span>5 niveaux · Silence, on prête&#8239;!</span>
+  </footer>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

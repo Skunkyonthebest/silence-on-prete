@@ -1,0 +1,12 @@
+{
+  "name": "silence-on-prete",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Silence, on prête ! — Jeu pixel art 16-bit de médiathèque en 6 niveaux (Mode Bibliothèque normale & Mode Nuit gothique)",
+  "scripts": {
+    "verify": "node scripts/verify-arch.mjs",
+    "build": "node scripts/build-standalone.mjs",
+    "dev": "python3 -m http.server 8765 --bind 127.0.0.1"
+  }
+}

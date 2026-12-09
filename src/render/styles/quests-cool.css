@@ -1,0 +1,68 @@
+/* ---------- Quêtes annexes & Super-pouvoirs ---------- */
+.mini.quest-btn{background:linear-gradient(180deg, #6e4522 0%, #4e2e14 100%); color:#ffe68a}
+.mini.quest-btn:hover{background:linear-gradient(180deg, #87552b 0%, #61391a 100%)}
+.mini.laser-btn{background:linear-gradient(180deg, #d92b44 0%, #98182c 100%); color:#fff8dc; font-weight:700; letter-spacing:.03em}
+.mini.laser-btn.ready{box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 0 0 10px rgba(255,58,84,.85); animation:laserPulse .9s steps(2) infinite}
+.mini.laser-btn.cooling{background:#4b2b2b; color:#caa8a8; opacity:.75; cursor:default}
+@keyframes laserPulse{50%{background:linear-gradient(180deg, #ff4762 0%, #c8223a 100%); color:#ffffff}}
+.mini.necro-btn{background:linear-gradient(180deg, #2e7a44 0%, #194c2a 100%); color:#d8ffbe; font-weight:700; letter-spacing:.03em}
+.mini.necro-btn.ready{box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 0 0 10px rgba(124,255,140,.8); animation:necroPulse .95s steps(2) infinite}
+.mini.necro-btn.cooling{background:#243828; color:#94b598; opacity:.75; cursor:default}
+@keyframes necroPulse{50%{background:linear-gradient(180deg, #42a65c 0%, #246b38 100%); color:#ffffff}}
+.aura-stat{cursor:pointer}
+.aura-stat:hover{filter:brightness(1.14)}
+.cool-wrap{position:relative; display:inline-flex}
+.mini.cool-btn{background:linear-gradient(180deg, #5f2d88 0%, #391656 100%); color:#f2dcff; font-weight:700; letter-spacing:.02em}
+.mini.cool-btn:hover{background:linear-gradient(180deg, #773aa8 0%, #4b1e70 100%)}
+.mini.cool-btn.playing{box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 0 0 10px rgba(202,132,255,.9); animation:coolPulse 1s steps(2) infinite}
+@keyframes coolPulse{50%{background:linear-gradient(180deg, #8b46c4 0%, #582085 100%); color:#ffffff}}
+#titleAura{cursor:pointer; transition:filter .12s}
+#titleAura:hover{filter:brightness(1.06)}
+.cool-menu{position:absolute; top:calc(100% + 6px); right:0; z-index:60; width:244px; max-width:min(244px, calc(100vw - 16px)); background:linear-gradient(180deg, #28143a 0%, #170a24 100%); color:#f6e8ff; box-shadow:var(--px3), 0 8px 20px rgba(0,0,0,.6); padding:5px; display:flex; flex-direction:column; gap:3px}
+.cool-menu[hidden]{display:none}
+.cool-menu-hd{font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:#d8b4ff; padding:3px 6px 4px; border-bottom:1px solid rgba(216,180,255,.22); display:flex; justify-content:space-between; align-items:center}
+.cool-row{display:flex; align-items:center; gap:4px}
+.cool-item{flex:1; min-width:0; border:0; background:rgba(255,255,255,.05); color:#f6e8ff; font:inherit; font-size:12px; text-align:left; padding:6px 7px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:6px}
+.cool-item:hover:not(:disabled){background:rgba(164,92,235,.32); color:#ffffff}
+.cool-item:disabled{opacity:.48; cursor:not-allowed}
+.cool-item.active{background:linear-gradient(90deg, rgba(200,40,116,.55), rgba(124,56,184,.5)); color:#fff8dc; font-weight:700}
+.cool-item-t{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cool-item-lv{font-size:10px; opacity:.82; flex:none; color:#ffd97a}
+.cool-synth-btn{flex:none; border:0; background:rgba(255,255,255,.09); color:#e6c8ff; font:inherit; font-size:11px; padding:6px 6px; cursor:pointer}
+.cool-synth-btn:hover{background:rgba(164,92,235,.4); color:#ffffff}
+.cool-synth-btn.active{background:#c82874; color:#ffffff}
+.cool-stop{border:0; background:rgba(200,40,60,.28); color:#ffd2d8; font:inherit; font-size:11.5px; font-weight:700; padding:5px 7px; cursor:pointer; text-align:center; margin-top:2px}
+.cool-stop:hover{background:rgba(220,50,70,.48); color:#ffffff}
+.cool-bg-frame{position:fixed; left:-9999px; top:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; border:0}
+.sq-title-bar{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; margin-top:10px; padding:8px 12px; border:0; cursor:pointer; text-align:left; background:linear-gradient(180deg, #3c2130 0%, #261420 100%); color:#fff4d8; box-shadow:var(--px3), inset 0 1px 0 rgba(255,215,120,.35)}
+.sq-title-bar:hover{background:linear-gradient(180deg, #4f2b3f 0%, #311a2a 100%)}
+.sq-title-bar b{color:#ffe07a; font-size:14.5px; display:block}
+.sq-title-bar small{color:#d8c4b4; font-size:11.5px; display:block}
+.sq-title-pill{flex:none; background:#a82438; color:#fff8dc; padding:3px 9px; font-size:12px; font-weight:700; box-shadow:0 2px 0 var(--ink)}
+.sq-list{display:flex; flex-direction:column; gap:10px; margin:10px 0 12px}
+.sq-card{background:var(--paper-2); box-shadow:var(--px3); padding:10px 12px; display:flex; flex-direction:column; gap:5px; color:var(--ink); border-left:4px solid var(--wood-l)}
+.sq-card.done{background:linear-gradient(180deg, #fffdf0 0%, #f8ecc4 100%); border-left-color:#c82840}
+.sq-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.sq-head b{font-size:16px; color:var(--wood-d)}
+.sq-badge{font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:2px 7px; background:var(--wood-d); color:var(--paper)}
+.sq-card.done .sq-badge{background:#b82238; color:#fff8dc}
+.sq-clue{margin:0; font-size:13px; color:var(--soft); line-height:1.32}
+.sq-bar{height:8px; background:var(--ink); padding:1px; width:100%}
+.sq-bar i{display:block; height:100%; background:linear-gradient(90deg, #e0b04a, #ff6040); transition:width .25s ease}
+.sq-card.done .sq-bar i{background:linear-gradient(90deg, #d92b44, #ffbe40)}
+.sq-power{margin:0; font-size:13px; line-height:1.34; color:var(--ink); padding:5px 8px; background:rgba(168,36,56,.08); border-left:3px solid #c82840}
+.sq-power strong{color:#9a1a30}
+@media (max-width:680px){
+  .sq-title-bar{margin-top:6px; padding:6px 9px}
+  .sq-title-bar b{font-size:13px}
+  .sq-title-bar small{font-size:10.5px}
+  .sq-title-pill{font-size:11px; padding:2px 7px}
+  .sq-list{gap:7px; margin:6px 0 8px}
+  .sq-card{padding:8px 10px; gap:4px}
+  .sq-head b{font-size:14px}
+  .sq-clue, .sq-power{font-size:12px}
+  .cool-menu{width:220px}
+}
+@media (prefers-reduced-motion: reduce){
+  .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cool-btn.playing{animation:none}
+}

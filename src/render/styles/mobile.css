@@ -1,0 +1,228 @@
+@media (pointer: coarse), (max-width:900px){
+  .k2throw-btn{display:flex}
+  .k2tools{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+}
+@media (pointer: coarse){
+  .act .key, .m4pal-k, .p6cup-btn .key{display:none}
+  .page.lvl5 .d5ctrls .act{padding:10px 6px 10px}
+}
+@media (max-width:900px){
+  .k2bar{grid-template-columns:1fr; gap:8px}
+  .q3panel{grid-template-columns:1fr; gap:12px}
+  .m4panel, .d5panel, .p6panel{grid-template-columns:1fr; gap:10px}
+  .m4color-wrap{order:-1; max-width:480px; margin-inline:auto}
+  .m4panel .dialog{order:2}
+  .d5shelf{gap:4px}
+  .d5card{padding:4px 3px 5px}
+  .d5card-title{font-size:10.5px}
+}
+@media (max-width:760px){
+  .console{grid-template-columns:1fr; gap:8px}
+  .dialog, .sigb{min-height:0}
+  .speech{font-size:15px}
+  .page.lvl4 .m4bubble, .m4bubble{left:50% !important; width:min(90%, 340px); padding:5px 9px 7px; font-size:clamp(11px, 3vw, 13.5px); line-height:1.25}
+  .page.lvl4 .m4bubble.prev, .m4bubble.prev{display:none}
+  .page.lvl4 .m4bubble .bspk, .m4bubble .bspk{font-size:clamp(10px, 2.5vw, 12px); margin-bottom:2px}
+}
+@media (max-width:680px){
+  html, body{height:100%; overflow:hidden}
+  body{font-size:13.5px; padding:0}
+  .page{height:100dvh; max-width:none; width:100%; padding:0; gap:0; overflow:hidden}
+  .game{flex:1 1 auto; min-height:0; gap:0; overflow:hidden}
+  /* Barre HUD mobile bord-à-bord (2 lignes compactes) */
+  .hud{flex:0 0 auto; width:100%; padding:max(4px, env(safe-area-inset-top)) 8px 5px; gap:3px 8px; margin:0; align-items:center; box-shadow:0 3px 0 var(--ink); z-index:2}
+  .brand{order:1; flex:1 1 auto; flex-direction:row; align-items:baseline; gap:6px; margin-right:0; overflow:hidden}
+  .brand b{font-size:13.5px; white-space:nowrap}
+  .brand span{font-size:9.5px; letter-spacing:.06em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hud-btns{order:2; flex:0 0 auto; gap:4px; margin-left:4px}
+  .mini{min-height:28px; padding:2px 7px; font-size:11px; margin:1px; box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink)}
+  .stat{order:3; gap:0; min-width:0}
+  .stat label{font-size:8.5px; letter-spacing:.06em; line-height:1.1}
+  .stat b{font-size:13.5px; line-height:1.15}
+  .stat b small{font-size:10px}
+  .aura-stat{display:none}
+  .satbar{width:50px; height:8px; padding:1px}
+  .hearts{height:15px; gap:1.5px}
+  .hearts svg{width:12px; height:11px}
+  /* Scène plein écran bord-à-bord (100% largeur, zéro marge latérale) */
+  .stage{flex:0 0 auto; width:100%; max-width:none !important; margin:0}
+  .page.lvl1 .stage, .page.lvl2 .stage, .page.lvl3 .stage, .page.lvl4 .stage, .page.lvl5 .stage, .page.lvl6 .stage{
+    box-shadow:none; border-top:2px solid #ecc260; border-bottom:3px solid #ecc260
+  }
+  .busyline{flex:0 0 auto; flex-wrap:wrap; font-size:10.5px; gap:3px 6px; padding:4px 8px; min-height:14px; background:rgba(10,22,16,.55)}
+  .busyline span{white-space:normal; flex:1 1 auto; min-width:0; line-height:1.2}
+  .busyline .busybar{min-width:70px; flex:1 1 90px; height:6px}
+  /* Masquer tous les indices clavier et le pied de page bureau */
+  .act .key, .m4pal-k, .p6cup-btn .key, .keys, .foot{display:none}
+  .act small:not(.cnt):not(.stock){display:none}
+  /* Niveau 1 mobile plein écran : demande + SIGB au centre, pavé d'actions ancré en bas */
+  .page.lvl1 .console{order:2; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:6px; padding:6px 8px; overflow-y:auto}
+  .page.lvl1 #actions, .page.lvl1 #spaces{order:3; flex:0 0 auto; padding:6px 6px max(8px, env(safe-area-inset-bottom)); background:rgba(12,26,20,.92); border-top:2px solid rgba(224,176,74,.3)}
+  .page.lvl1 .dialog{flex:1 1 auto; padding:6px 9px; gap:3px; margin:0; justify-content:center}
+  .page.lvl1 .nametag{font-size:11px; padding:1px 6px}
+  .page.lvl1 .dlg-state{font-size:9.5px}
+  .page.lvl1 .speech{font-size:14px; line-height:1.28; min-height:0}
+  .page.lvl1 .chips{gap:4px}
+  .page.lvl1 .chip{font-size:10.5px; padding:1px 5px}
+  .page.lvl1 .hint{font-size:11.5px; line-height:1.22}
+  .page.lvl1 .sigb{flex:1 1 auto; font-size:15px; margin:0; display:flex; flex-direction:column}
+  .page.lvl1 .sigb-bar{font-size:13px; padding:2px 8px}
+  .page.lvl1 .sigb-body{flex:1 1 auto; padding:5px 8px; line-height:1.24}
+  .page.lvl1 .sigb .alert{font-size:17px}
+  .page.lvl1 .sigb-call{font-size:16px; min-height:34px}
+  .actions{grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px}
+  .act{min-height:46px; padding:5px 3px 6px; margin:1px; gap:2px}
+  .act svg{width:21px; height:17px; margin-top:0}
+  .act b{font-size:12px}
+  .actions .cart, .actions .back{min-height:38px; padding:4px 8px}
+  /* Niveau 2 mobile plein écran : 5 livres généreux + 2 gros boutons Lancer/Chuuut */
+  .k2hint{display:none}
+  .k2bar{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; justify-content:center; gap:12px; padding:10px 8px max(12px, env(safe-area-inset-bottom))}
+  .k2books{width:100%; flex:1 1 auto; min-height:72px; max-height:220px; gap:5px; align-items:stretch}
+  .k2books .act{height:100%; min-height:66px; justify-content:center; padding:6px 2px}
+  .k2books svg{width:30px; height:22px}
+  .k2books .act b{font-size:11px; letter-spacing:-.02em; line-height:1.12}
+  .k2tools{width:100%; flex:1 1 auto; min-height:64px; max-height:160px; gap:8px; align-items:stretch}
+  .k2tools .act{height:100%; min-height:62px; justify-content:center; padding:8px 6px}
+  .k2tools .act b{font-size:16px}
+  .page .k2tools .act small:not(.cnt){display:block; font-size:11px}
+  .page.lvl2 #k2Throw{background:linear-gradient(180deg, #eefaf2 0%, #c8ebd4 70%, #8ec7a4 100%); box-shadow:var(--px3), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -4px 0 #5f9d78, 0 4px 10px rgba(0,0,0,.32)}
+  .page.lvl2 #k2Throw b{color:#123822}
+  .page.lvl2 #k2Throw small{color:#215436}
+  /* Niveau 3 mobile plein écran : labyrinthe agrandi (glisser pour bouger), fiche + bouton Tampon compacts en bas */
+  .page.lvl3 .stage{flex:1 1 auto; display:flex; align-items:center; justify-content:center; min-height:0}
+  .page.lvl3 .stage canvas{width:100%; height:auto; max-height:100%; object-fit:contain}
+  .q3panel{flex:0 0 auto; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:6px 8px max(8px, env(safe-area-inset-bottom))}
+  .q3side{order:-1; width:100%; display:grid; grid-template-columns:1fr; align-items:stretch}
+  .page.lvl3 .fiche{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1px 10px; min-height:0; padding:6px 9px; margin:0; background-image:none}
+  .page.lvl3 .fiche::after{display:none}
+  .page.lvl3 .fiche .fk{border-bottom:0; padding-bottom:0; font-size:9.5px}
+  .page.lvl3 .fiche b{font-size:13px; flex:1 1 100%; line-height:1.18}
+  .page.lvl3 .fiche .fc{font-size:13px}
+  .page.lvl3 .fiche .fs{font-size:10.5px; margin-top:0}
+  .page.lvl3 .q3panel .dialog{flex:0 0 auto; padding:5px 9px; gap:2px; margin:0}
+  .page.lvl3 .q3panel .dlg-head{display:none}
+  .page.lvl3 .q3panel .speech{font-size:12px; line-height:1.22; min-height:0}
+  .page.lvl3 .q3panel .hint{display:none}
+  /* Niveau 4 mobile plein écran : coloriage du chat qui s'étend + palette pleine largeur ancrée en bas */
+  .m4panel{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:6px 8px max(8px, env(safe-area-inset-bottom))}
+  .m4panel .dialog, .m4meter-box{display:none}
+  .m4color-wrap{flex:1 1 auto; min-height:0; max-width:none; width:100%; aspect-ratio:auto; padding:4px 6px 5px; margin:0}
+  .m4color-head{font-size:10.5px; padding-bottom:2px}
+  .m4meow-btn{min-height:24px; padding:1px 8px; font-size:10.5px}
+  .m4side{width:100%; flex:0 0 auto; gap:4px}
+  .m4palette{width:100%; gap:5px; margin:0}
+  .m4pal-btn{min-height:46px; padding:5px 6px; gap:6px}
+  .m4pal-swatch{width:19px; height:19px}
+  .m4pal-meta b{font-size:12px}
+  /* Niveau 5 mobile plein écran : manette arcade 2 pouces pleine largeur ancrée en bas */
+  .d5shelf{flex:0 0 auto; gap:3px; padding:4px 6px 0}
+  .d5card{padding:3px 2px 3px}
+  .d5card-top{font-size:9px; gap:2px}
+  .d5card-dot{width:6px; height:6px}
+  .d5card-title{font-size:8.5px; line-height:1.08}
+  .page.lvl5 .d5panel{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; gap:8px; padding:6px 8px max(10px, env(safe-area-inset-bottom))}
+  .page.lvl5 .d5panel .dialog{flex:0 0 auto; padding:6px 9px; gap:2px; margin:0}
+  .page.lvl5 .d5panel .dlg-head{display:none}
+  .page.lvl5 .d5panel .speech{font-size:13px; line-height:1.25; min-height:0}
+  .page.lvl5 .d5panel .hint{display:none}
+  .page.lvl5 .d5ctrls{
+    order:1; width:100%; flex:1 1 auto; min-height:110px; max-height:260px; margin-top:auto;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    grid-template-rows:1.15fr 1fr;
+    gap:8px; padding:0;
+  }
+  .page.lvl5 .d5ctrls .act{padding:6px 4px; justify-content:center; touch-action:none; margin:0; min-height:0; height:100%}
+  .page.lvl5 #d5Left{grid-column:1; grid-row:1 / 3}
+  .page.lvl5 #d5Right{grid-column:2; grid-row:1 / 3}
+  .page.lvl5 #d5Left b, .page.lvl5 #d5Right b{font-size:0; line-height:1}
+  .page.lvl5 #d5Left b::before{content:"◀"; font-size:32px; color:var(--ink)}
+  .page.lvl5 #d5Right b::before{content:"▶"; font-size:32px; color:var(--ink)}
+  .page.lvl5 #d5Fire{grid-column:3 / 5; grid-row:1}
+  .page.lvl5 #d5Hepa{grid-column:3 / 5; grid-row:2}
+  .page.lvl5 #d5Fire b, .page.lvl5 #d5Hepa b{font-size:16px}
+  .page.lvl5 .d5ctrls .act.spray small:not(.cnt), .page.lvl5 .d5ctrls .act.hepa small:not(.cnt){display:block; font-size:11.5px}
+  /* Niveau 6 mobile plein écran : gros boutons gobelets pleine largeur + grade ancré en bas */
+  .page.lvl6 .p6panel{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; padding:6px 8px max(10px, env(safe-area-inset-bottom))}
+  .page.lvl6 .p6panel .dialog{display:none}
+  .p6side{order:-1; width:100%; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; margin:0; gap:8px}
+  .p6cups{order:-1; width:100%; flex:1 1 auto; min-height:60px; max-height:220px; grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); gap:8px; align-items:stretch}
+  .p6cup-btn{height:100%; min-height:56px; padding:8px 4px}
+  .p6cup-btn b{font-size:16px; margin-top:0}
+  .p6grade{flex:0 0 auto; padding:6px 9px 7px; gap:2px}
+  .p6grade-top{font-size:9.5px}
+  .p6grade-name{font-size:13.5px}
+  .p6grade-perk{font-size:11.5px}
+  .p6ladder{flex:0 0 auto; gap:3px}
+  .p6step{padding:4px 2px 4px}
+  .p6step b{font-size:10px}
+  .p6step small{font-size:8.5px}
+  /* Modales & menu titre plein écran bord-à-bord sur téléphone */
+  .overlay{position:fixed; inset:0; align-items:stretch; padding:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch}
+  .card{width:100%; max-width:none; min-height:100%; margin:0; box-shadow:none; overflow-x:hidden; padding:max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); display:flex; flex-direction:column}
+  .card::after{display:none}
+  .card-head{padding-right:58px; padding-top:0; margin-bottom:6px}
+  .card-head h1{font-size:22px; line-height:1.15}
+  .card-head h2{font-size:20px; line-height:1.15}
+  .eyebrow{font-size:10px; margin-bottom:1px}
+  .cote{top:max(10px, env(safe-area-inset-top)); right:12px; font-size:12px; padding:1px 5px}
+  .defi{padding:6px 8px; margin:0 0 8px; font-size:12.5px}
+  .levels{flex:1 1 auto; gap:6px; justify-content:space-evenly}
+  .lvl{grid-template-columns:28px minmax(0,1fr) auto; gap:4px 8px; padding:7px 8px; margin:0}
+  .lvl .n{font-size:11.5px; padding:2px 4px; text-align:center}
+  .lvl b{font-size:14.5px; line-height:1.15}
+  .lvl small{font-size:11px; line-height:1.2; display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+  .lvl .right{grid-column:auto; flex-direction:column; align-items:flex-end; gap:2px}
+  .lvl .stars{font-size:10px; gap:1px}
+  .lvl .stars svg{width:11px; height:11px}
+  .lvl .btn{min-height:34px; padding:4px 12px; font-size:13px; margin:0}
+  .aura-box{margin-top:8px; padding:7px 9px; font-size:11.5px; line-height:1.3}
+  .aura-head b{font-size:13px}
+  .aura-tag{font-size:13px}
+  .aura-box small{font-size:10.5px}
+  .lede{font-size:13.5px; line-height:1.34; margin-bottom:8px}
+  .rules{font-size:13px; line-height:1.32; gap:6px; margin-bottom:10px; padding-left:16px}
+  .objective{font-size:13px; padding:6px 9px}
+  .btn{min-height:44px; padding:8px 12px; font-size:14.5px}
+  .btns{margin-top:auto; position:sticky; bottom:0; background:linear-gradient(180deg, rgba(244,232,200,0) 0%, var(--paper) 22%); padding-top:12px; gap:8px}
+  .btns .btn{flex:1 1 120px; text-align:center}
+  .stats{grid-template-columns:1fr; font-size:13px; gap:4px}
+}
+@media (max-width:360px){
+  .page.lvl3 .dpad{grid-template-columns:46px 46px 46px minmax(0,1fr); grid-template-rows:repeat(3,44px); gap:4px}
+  .page.lvl3 .dpad .act{min-height:44px; height:44px}
+  .page.lvl3 .dpad .stamp{width:84px; height:84px; min-height:84px}
+  .k2books .act b{font-size:9.5px}
+  .k2books svg{width:24px; height:18px}
+}
+/* Téléphone en mode paysage plein écran : barre fine + scène pleine hauteur à gauche et commandes à droite */
+@media (max-height:520px) and (min-width:560px){
+  html, body{height:100%; overflow:hidden}
+  body{padding:0}
+  .page{height:100dvh; padding:0; gap:0; max-width:none; width:100%; overflow:hidden}
+  .hud{flex:0 0 auto; padding:3px max(8px, env(safe-area-inset-right)) 3px max(8px, env(safe-area-inset-left)); gap:4px 10px; margin:0; box-shadow:0 2px 0 var(--ink)}
+  .brand b{font-size:13.5px}
+  .brand span, .aura-stat, .foot{display:none}
+  .stat label{font-size:8px}
+  .stat b{font-size:13px}
+  .mini{min-height:26px; padding:2px 7px; font-size:10.5px; margin:1px}
+  .game{flex:1 1 auto; min-height:0; padding:4px max(8px, env(safe-area-inset-right)) 4px max(8px, env(safe-area-inset-left)); overflow:hidden}
+  .stage{margin:0 auto}
+  .page.lvl1 .stage, .page.lvl2 .stage, .page.lvl3 .stage, .page.lvl4 .stage, .page.lvl5 .stage, .page.lvl6 .stage{
+    box-shadow:0 0 0 2px #140a14, 0 0 0 3.5px #ecc260
+  }
+  .page.side .game{column-gap:10px; row-gap:4px; align-items:stretch}
+  .page.side.lvl1 .game{grid-template-columns:minmax(0,1fr) minmax(220px,280px)}
+  .page.side.lvl2 .game{grid-template-columns:minmax(0,1fr) minmax(210px,260px)}
+  .page.side.lvl3 .game{grid-template-columns:minmax(0,1fr) minmax(165px,200px)}
+  .page.side.lvl4 .game{grid-template-columns:minmax(0,1fr) minmax(250px,320px)}
+  .page.side.lvl5 .game{grid-template-columns:minmax(0,1fr) minmax(210px,260px)}
+  .page.side.lvl5 .game > .busyline.l5only{display:none}
+  .page.side.lvl5 .game > .d5panel{grid-column:2; grid-row:1 / span 2; gap:6px}
+  .page.side.lvl5 .d5ctrls{order:-1; gap:6px}
+  .page.side.lvl5 .d5ctrls .act{min-height:46px; padding:6px 4px}
+  .page.side.lvl5 .d5panel .dialog{display:none}
+  .page.side.lvl6 .game{grid-template-columns:minmax(0,1fr) minmax(220px,280px)}
+  .overlay{position:fixed; inset:0; padding:0}
+  .card{width:100%; max-width:none; min-height:100dvh; margin:0; box-shadow:none; padding:10px 14px}
+}

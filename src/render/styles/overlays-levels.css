@@ -1,0 +1,184 @@
+/* ---------- Écrans (fiches de catalogue) ---------- */
+.overlay{position:absolute; inset:-6px; z-index:5; background:rgba(12,24,19,.84); display:flex; justify-content:center; align-items:flex-start; padding:28px 16px; overflow:auto}
+.overlay[hidden]{display:none}
+.card{position:relative; width:100%; max-width:660px; background-color:var(--paper); color:var(--ink); padding:26px 28px 40px;
+  background-image:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 27px, rgba(61,111,182,.16) 27px, rgba(61,111,182,.16) 28px);
+  box-shadow:var(--px4), 12px 12px 0 4px rgba(0,0,0,.35); margin:4px}
+.card::after{content:""; position:absolute; left:50%; bottom:12px; width:20px; height:12px; transform:translateX(-50%); background:#1a2e25; box-shadow:0 -2px 0 0 #1a2e25, 0 2px 0 0 #1a2e25}
+.cote{position:absolute; top:14px; right:16px; font-family:"VT323", monospace; font-size:19px; color:var(--wood); border:2px solid var(--wood); padding:0 7px; line-height:1.2}
+.card-head{border-bottom:3px solid #c0392b; padding-bottom:10px; margin-bottom:14px; padding-right:90px}
+.eyebrow{margin:0; font-size:13px; text-transform:uppercase; letter-spacing:.16em; color:var(--soft)}
+.card h1{margin:0; font-size:clamp(36px,7vw,58px); line-height:.98; font-weight:700; text-shadow:3px 3px 0 var(--brass); text-wrap:balance}
+.card h2{margin:0; font-size:clamp(28px,5vw,40px); line-height:1.05; font-weight:700; text-shadow:2px 2px 0 var(--brass); text-wrap:balance}
+.lede{margin:0 0 14px; font-size:18px; line-height:1.45; max-width:52ch}
+.defi{display:flex; justify-content:center; margin:4px 0 18px}
+.defi-stamp{display:inline-block; max-width:100%; text-align:center; color:#b8322a; border:4px double #b8322a; padding:8px 18px 10px; transform:rotate(-2.5deg);
+  background:rgba(184,50,42,.05); animation:stampIn .45s steps(4) both .15s}
+.defi-stamp small{display:block; font-family:"VT323", monospace; font-size:18px; letter-spacing:.18em; text-transform:uppercase; line-height:1}
+.defi-stamp strong{display:block; font-size:clamp(22px,4.2vw,31px); line-height:1.12; font-weight:700; margin:0; text-wrap:balance}
+.defi-stamp em{display:block; font-style:normal; font-size:15px; color:var(--ink); opacity:.8}
+@keyframes stampIn{0%{opacity:0; transform:rotate(-2.5deg) scale(1.6)} 100%{opacity:1; transform:rotate(-2.5deg) scale(1)}}
+@media (prefers-reduced-motion:reduce){.defi-stamp{animation:none}}
+.dedicace{margin:14px 6px 0 0; text-align:right; font-size:17px; font-style:italic; color:#b8322a}
+.dedicace b{font-weight:700}
+.secret{margin:6px 3px 16px; padding:12px 16px 14px; border:4px double #b8322a; background:rgba(184,50,42,.06); color:var(--ink); transform:rotate(-1.2deg); animation:stampIn .5s steps(4) both .3s}
+.secret strong{display:block; color:#b8322a; font-size:clamp(20px,3.6vw,27px); line-height:1.15; margin-bottom:6px; text-wrap:balance}
+.secret p{margin:0; font-size:16px; line-height:1.45}
+.secret .sign{margin-top:8px; text-align:right; font-style:italic; color:#b8322a}
+@media (prefers-reduced-motion:reduce){.secret{animation:none}}
+.levels{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+.lvl{display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; padding:10px 12px; background:var(--paper-2); box-shadow:var(--px3); margin:3px}
+.lvl .n{font-family:"VT323", monospace; font-size:22px; background:var(--ink); color:var(--paper); padding:1px 8px}
+.lvl b{display:block; font-size:19px; font-weight:500}
+.lvl small{display:block; font-size:13px; line-height:1.35; color:var(--soft)}
+.lvl .right{display:flex; align-items:center; gap:12px}
+.lvl.locked{background:transparent; box-shadow:none; outline:2px dashed #b9a47a; outline-offset:-2px; color:#7d6b55}
+.lvl.locked .n{background:#b9a47a; color:var(--paper)}
+.lvl.locked .tag{font-size:12px; text-transform:uppercase; letter-spacing:.12em}
+.btn{border:0; cursor:pointer; background:var(--paper-2); color:var(--ink); padding:8px 16px; font-size:17px; font-weight:500; box-shadow:var(--px3), inset 0 -4px 0 var(--paper-d); margin:3px}
+.btn:hover{background:#fff}
+.btn.primary{background:var(--brass); box-shadow:var(--px3), inset 0 -4px 0 var(--brass-d)}
+.btn.primary:hover{background:#ecc063}
+.btn:active{transform:translateY(2px)}
+.btns{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
+.rules{list-style:none; margin:0 0 16px; padding:0; display:flex; flex-direction:column; gap:8px; font-size:16px; line-height:1.4; max-width:60ch}
+.rules li{position:relative; padding-left:20px}
+.rules li::before{content:""; position:absolute; left:2px; top:.5em; width:8px; height:8px; background:var(--wood)}
+.objective{background:var(--brass); padding:8px 12px; font-size:16px; box-shadow:var(--px3); margin:3px 3px 14px}
+.objective span{display:inline-block; background:var(--ink); color:var(--brass); padding:0 6px; margin-right:8px; font-size:13px; text-transform:uppercase; letter-spacing:.1em}
+.keys{margin:0; font-size:14px; color:var(--soft)}
+kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5px; font-size:13px}
+.stars{display:flex; align-items:center; gap:4px; color:var(--brass)}
+.stars span{display:inline-flex}
+.stars .on{color:#c98a14}
+.stars svg{width:22px; height:20px}
+.stars .off{color:#cbb98f}
+.stars.big{gap:10px; margin:6px 0 10px}
+.stars.big svg{width:44px; height:40px}
+.stats{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px 24px; margin:0 0 12px; font-size:16px}
+.stats div{display:flex; justify-content:space-between; gap:12px; border-bottom:1px dotted #b9a47a; padding-block:3px}
+.stats dt{color:var(--soft)}
+.stats dd{margin:0; font-variant-numeric:tabular-nums; font-weight:500}
+.goal{margin:0; font-size:16px}
+.goal.ok{color:var(--green-d)}
+.goal.ko{color:var(--red-d)}
+.next{margin:14px 0 0; font-size:14px; color:var(--soft)}
+.best{font-size:12px; color:var(--soft); white-space:nowrap}
+
+/* ---------- Niveau 2 ---------- */
+.page:not(.lvl1) .l1only{display:none !important}
+.page:not(.lvl2) .l2only{display:none !important}
+.page:not(.lvl3) .l3only{display:none !important}
+.page:not(.lvl4) .l4only{display:none !important}
+.page:not(.lvl5) .l5only{display:none !important}
+.page:not(.lvl6) .l6only{display:none !important}
+.page.lvl3 .notl3{display:none !important}
+.page.lvl3 #cv, .page.lvl4 #cv, .page.lvl5 #cv, .page.lvl6 #cv{touch-action:none}
+.page.lvl4 #cv, .page.lvl5 #cv{cursor:crosshair}
+.page.lvl6 #cv{cursor:pointer}
+
+/* ---------- Niveau 3 ---------- */
+.q3panel{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:14px; padding-inline:4px; align-items:stretch}
+.q3side{display:grid; grid-template-columns:1fr; align-items:stretch}
+.fiche{background-color:var(--paper-2); color:var(--ink); padding:8px 12px 10px; box-shadow:var(--px4); margin:4px; display:flex; flex-direction:column; gap:3px; min-height:0;
+  background-image:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 21px, rgba(61,111,182,.16) 21px, rgba(61,111,182,.16) 22px)}
+.fiche .fk{font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--soft); border-bottom:2px solid #c0392b; padding-bottom:2px}
+.fiche b{font-size:15px; font-weight:500; font-style:italic; line-height:1.22; text-wrap:balance}
+.fiche .fc{font-family:"VT323", ui-monospace, monospace; font-size:16px; color:var(--wood)}
+.fiche .fs{font-size:12px; color:var(--green-d); margin-top:auto}
+#cv.aim{cursor:crosshair; touch-action:manipulation}
+.hearts{display:flex; gap:3px; align-items:center; height:24px}
+.hearts svg{width:18px; height:16px; color:var(--red)}
+.hearts .off svg{color:#5a3a30}
+.k2hint{margin:0; padding-inline:8px; font-size:15px; line-height:1.4; color:var(--paper-d); min-height:1.4em}
+.k2bar{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,1fr); gap:14px; padding-inline:4px}
+.k2books{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
+.k2tools{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+.act.sel{background:#fff6de; transform:translateY(-3px); box-shadow:0 -3px 0 0 var(--brass-d), 0 3px 0 0 var(--brass-d), -3px 0 0 0 var(--brass-d), 3px 0 0 0 var(--brass-d), 0 0 0 6px rgba(224,176,74,.4), inset 0 -4px 0 var(--paper-d)}
+.act .stock{font-size:13px; font-variant-numeric:tabular-nums; color:var(--soft)}
+.act.empty .stock{color:var(--red-d)}
+.act.empty svg{opacity:.45}
+.act.ready{animation:pulse .8s steps(2) infinite}
+.k2books svg{width:38px; height:26px}
+.k2tools .meter{width:70%}
+
+.foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; font-size:13px; color:var(--muted); padding-inline:8px}
+.foot kbd{background:var(--wood-d); color:var(--paper)}
+
+@media (max-width:900px){
+  .actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .actions .cart, .actions .back{grid-column:1/-1; flex-direction:row; justify-content:center; gap:10px; flex-wrap:wrap}
+  .actions .cart .meter{width:120px}
+  .actions .cart svg, .actions .back svg{margin-top:0}
+}
+/* Grand écran. Le script choisit la disposition qui donne la plus grande scène :
+   commandes sous la scène, ou commandes dans une colonne à droite (classe .side). */
+@media (min-width:860px){
+  .page{max-width:none; width:100%; padding:4px 8px 6px; gap:6px}
+  .hud{flex-wrap:nowrap; gap:6px 14px; padding:4px 10px; margin:0}
+  .brand b{font-size:17.5px}
+  .brand span{font-size:9.5px; letter-spacing:.1em}
+  .stat{gap:0}
+  .stat label{font-size:9px; letter-spacing:.08em}
+  .stat b{font-size:16px}
+  .stat b small{font-size:11px}
+  .satbar{width:82px; height:10px}
+  .hearts{height:18px; gap:2px}
+  .hearts svg{width:14px; height:13px}
+  .hud-btns{gap:5px; flex-wrap:nowrap}
+  .mini{padding:3px 8px; font-size:11.5px; margin:2px; white-space:nowrap}
+  .game{gap:6px}
+  .stage{margin:2px auto; width:calc(100% - 8px)}
+  .foot{display:none}
+  .page.lvl1 .actions{gap:8px}
+  .page.lvl1 .act{padding:5px 4px 6px; gap:2px}
+  .page.lvl1 .act svg{width:24px; height:20px; margin-top:1px}
+  .page.lvl1 .act b{font-size:14px}
+  .page.lvl1 .act small{font-size:10.5px}
+  .page.side.lvl1 .console .dialog, .page.side.lvl1 .console .sigb{min-height:0}
+  .page:not(.side).lvl1 .console .dialog, .page:not(.side).lvl1 .console .sigb{min-height:110px}
+  .page:not(.side).lvl2 .k2hint{min-height:2.2em}
+  .page.lvl3 .q3panel{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:8px; padding-inline:2px}
+  .page.lvl3 .q3panel .dialog{min-height:0; padding:5px 9px; gap:2px; margin:2px}
+  .page:not(.side).lvl3 .q3panel .dialog{min-height:0}
+  .page.lvl3 .q3panel .nametag{font-size:10px; padding:1px 6px}
+  .page.lvl3 .q3panel .dlg-state{font-size:10px}
+  .page.lvl3 .q3panel .speech{font-size:13px; line-height:1.2; min-height:0}
+  .page.lvl3 .q3panel .hint{font-size:11px; line-height:1.15}
+  .page.lvl3 .q3side{gap:6px}
+  .page.lvl3 .fiche{min-height:0; gap:1px; padding:5px 9px; margin:2px; background-image:none}
+  .page.lvl3 .fiche .fk{font-size:9.5px; padding-bottom:1px}
+  .page.lvl3 .fiche b{font-size:13px; line-height:1.15}
+  .page.lvl3 .fiche .fc{font-size:13.5px}
+  .page.lvl3 .fiche .fs{font-size:11px}
+}
+@media (min-width:860px) and (max-width:1079px){
+  .page.side.lvl1 #actions{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .page.side.lvl1 #spaces{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page.side.lvl1 #spaces .back{grid-column:1/-1}
+}
+.page.side.lvl1 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,295px); column-gap:12px; row-gap:6px; align-items:start}
+.page.side.lvl1 .game > .stage{grid-column:1; grid-row:1}
+.page.side.lvl1 .game > .busyline{grid-column:1; grid-row:2}
+.page.side.lvl1 .game > #actions, .page.side.lvl1 .game > #spaces{grid-column:1; grid-row:3}
+.page.side.lvl1 .game > .console{grid-column:2; grid-row:1 / span 3; grid-template-columns:1fr; gap:8px; margin-top:2px}
+/* niveau 2 : la scène à gauche, les livres et les outils à droite */
+.page.side.lvl2 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,315px); column-gap:14px; row-gap:8px; align-items:start}
+.page.side.lvl2 .game > .stage{grid-column:1; grid-row:1 / span 3}
+.page.side.lvl2 .game > .k2hint{grid-column:2; grid-row:1; margin-top:4px; padding-inline:4px}
+.page.side.lvl2 .game > .busyline{grid-column:2; grid-row:2; padding-inline:4px}
+.page.side.lvl2 .game > .k2bar{grid-column:2; grid-row:3; grid-template-columns:1fr; gap:8px}
+.page.side.lvl2 .k2books{grid-template-columns:1fr; gap:6px}
+.page.side.lvl2 .k2books .act{flex-direction:row; align-items:center; justify-content:flex-start; text-align:left; gap:10px; padding:5px 10px 7px 34px}
+.page.side.lvl2 .k2books .act .key{top:50%; transform:translateY(-50%)}
+.page.side.lvl2 .k2books .act svg{margin:0; width:32px; height:22px; flex:none}
+.page.side.lvl2 .k2books .act b{flex:1; font-size:15px}
+.page.side.lvl2 .k2books .act .stock{white-space:nowrap}
+.page.side.lvl2 .k2books .act.sel{transform:translateX(4px)}
+.page.side.lvl2 .k2tools{gap:8px}
+.page.side.lvl2 .k2tools .act b{font-size:14px}
+/* niveau 3 : la scène en très grand, le conservateur, la fiche et le tampon ultra-compacts */
+.page.side.lvl3 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(200px,240px); column-gap:12px; align-items:start}
+.page.side.lvl3 .game > .stage{grid-column:1; grid-row:1}
+.page.side.lvl3 .game > .q3panel{grid-column:2; grid-row:1; grid-template-columns:1fr; gap:8px; margin-top:2px; padding-inline:0}
+.page.side.lvl3 .q3side{grid-template-columns:1fr; gap:6px}

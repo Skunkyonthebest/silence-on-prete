@@ -1,0 +1,170 @@
+import { H, H1, H4, W, Y1_OFF } from '../data/level1-config.js';
+import { SFX, sqSfxPower, sqSfxUfo } from './audio.js';
+import { sqProgress, sqSpawnAsh, sqSpawnNote, sqSyncUI } from './quests.js';
+import { LEVEL } from './runtime.js';
+import { sqUpdateAnimals } from './superpowers-animals.js';
+import { sqUpdateCurses } from './superpowers-necro.js';
+import { clamp, pick, rnd } from './utils.js';
+import { float } from '../entities/level1-effects.js';
+import { kCaw } from '../entities/level2-kids.js';
+import { COOL, D5, G, K, M, P3, P6, Q, SQ } from '../entities/state.js';
+import { cv } from '../render/canvas.js';
+import { updateNightFx } from '../render/overlays/night-fx.js';
+
+export function sqUpdate(dt){
+  updateNightFx(dt);
+  if (SQ.towerCd > 0) SQ.towerCd = Math.max(0, SQ.towerCd - dt);
+  if (SQ.xrayT > 0) SQ.xrayT = Math.max(0, SQ.xrayT - dt);
+  if (SQ.tapCd){
+    if (SQ.tapCd.cat > 0) SQ.tapCd.cat = Math.max(0, SQ.tapCd.cat - dt);
+    if (SQ.tapCd.raven > 0) SQ.tapCd.raven = Math.max(0, SQ.tapCd.raven - dt);
+  }
+  if (SQ.beam){ SQ.beam.t -= dt; if (SQ.beam.t <= 0) SQ.beam = null; }
+  for (const a of SQ.ash){ a.t += dt; a.x += a.vx * dt; a.y += a.vy * dt; a.vy += 18 * dt; }
+  SQ.ash = SQ.ash.filter(a => a.t < a.dur);
+  for (const n of SQ.notes){ n.t += dt; n.x += (n.vx + Math.sin(G.clk * 6 + n.t * 4) * 5) * dt; n.y += n.vy * dt; }
+  SQ.notes = SQ.notes.filter(n => n.t < n.dur);
+  sqUpdateCurses(dt);
+  sqUpdateAnimals(dt);
+  if (G.state !== 'play'){ sqSyncUI(); return; }
+  if (SQ.laserCd > 0){ SQ.laserCd = Math.max(0, SQ.laserCd - dt); }
+  if (SQ.necroCd > 0){ SQ.necroCd = Math.max(0, SQ.necroCd - dt); }
+  // Notes darkwave / EBM qui flottent tant que le Juke-box Aura de Cool Attitude joue !
+  if (COOL.playingLv > 0){
+    COOL.noteCd -= dt;
+    if (COOL.noteCd <= 0){
+      COOL.noteCd = .36;
+      const gCol = pick(['#e696ff', '#ff64b4', '#b47cff', '#ffe875']);
+      if (LEVEL === 1 && G.queue && G.queue.length){
+        const p = pick(G.queue);
+        sqSpawnNote(p.x, p.y - 30, gCol);
+      } else if (LEVEL === 2 && K.kids && K.kids.length){
+        const k = pick(K.kids);
+        sqSpawnNote(k.x, k.y - 22, gCol);
+      } else if (LEVEL === 3){
+        const outs = (Q.rats || []).filter(r => r.state === 'out');
+        const gs = (Q.ghosts || []).filter(g => g.mode !== 'home');
+        if (outs.length && rnd() < .5){ const r = pick(outs); sqSpawnNote(r.x * 8 + 4, Math.max(12, r.y * 8 - 4), gCol); }
+        else if (gs.length){ const g = pick(gs); sqSpawnNote(g.x * 8 + 4, Math.max(12, g.y * 8 - 4), gCol); }
+        else sqSpawnNote(P3.x * 8 + 4, Math.max(12, P3.y * 8 - 8), gCol);
+      } else if (LEVEL === 4){
+        sqSpawnNote(70 + rnd() * 180, 68 + rnd() * 52, gCol);
+      } else if (LEVEL === 5 && D5.enemies && D5.enemies.length){
+        const alive = D5.enemies.filter(e => !e.dead);
+        if (alive.length){ const e = pick(alive); sqSpawnNote(e.x, e.y - 8, gCol); }
+      } else if (LEVEL === 6 && P6.cups && P6.cups.length){
+        const c = pick(P6.cups);
+        sqSpawnNote(c.x, c.y - 24, gCol);
+      }
+    }
+  }
+  // Soucoupe volante furtive traversant le haut de la scène (apparitions rares, cliquable dans tous les niveaux)
+  if (!SQ.ufo){
+    SQ.ufoNext -= dt;
+    if (SQ.ufoNext <= 0){
+      const dir = rnd() < .5 ? 1 : -1;
+      const yBase = LEVEL === 1 ? 30 : LEVEL === 4 ? 22 : LEVEL === 5 ? 18 : 26;
+      SQ.ufo = { x: dir > 0 ? -16 : W + 16, y: yBase + rnd() * 14, dir, vx: (36 + rnd() * 16) * dir, hit: false, t: 0 };
+      SQ.ufoNext = 22 + rnd() * 12;
+    }
+  } else {
+    const u = SQ.ufo;
+    u.t += dt;
+    if (u.hit){
+      u.y -= 75 * dt; u.x += u.vx * 1.6 * dt;
+      if (u.y < -24) SQ.ufo = null;
+    } else {
+      u.x += u.vx * dt;
+      if ((u.dir > 0 && u.x > W + 22) || (u.dir < 0 && u.x < -22)) SQ.ufo = null;
+    }
+  }
+  sqSyncUI();
+}
+export function sqTryClickCanvas(e){
+  if (G.state !== 'play') return false;
+  const r = cv.getBoundingClientRect();
+  if (!r.width || !r.height) return false;
+  const curH = LEVEL === 4 ? H4 : LEVEL === 1 ? H1 : H;
+  const x = (e.clientX - r.left) / r.width * W;
+  const y = (e.clientY - r.top) / r.height * curH - (LEVEL === 1 ? Y1_OFF : 0);
+  const pad = (e.pointerType === 'touch' || window.innerWidth <= 700) ? 22 : 14;
+  // 0. Le Corbeau d'Edgar Poe cliquable au Niveau 1 (x=73, y=3) et au Niveau 2 (x=276, y=8)
+  if (LEVEL === 1 && x >= 56 && x <= 94 && y >= -14 && y <= 22){
+    G.ravenFlap = .9; G.ravenSay = 2.4;
+    try { SFX.caw(); } catch {}
+    sqSpawnAsh(76, 14, 12, ['#4b3a80', '#8c74d6', '#ffe680', '#181020']);
+    if (!sqProgress('raven', 78, 16, 'Corbeau')){
+      float('Croa ♥', 78, 16, '#c9a6ff', 5);
+    }
+    return true;
+  }
+  if (LEVEL === 2 && x >= 256 && x <= 304 && y >= 0 && y <= 28){
+    kCaw();
+    sqSpawnAsh(279, 18, 12, ['#4b3a80', '#8c74d6', '#ffe680', '#181020']);
+    if (!sqProgress('raven', 278, 22, 'Corbeau')){
+      float('Croa ♥', 278, 22, '#c9a6ff', 5);
+    }
+    return true;
+  }
+  // 1. Soucoupe volante furtive (tous niveaux)
+  if (SQ.ufo && !SQ.ufo.hit){
+    const uy = SQ.ufo.y + Math.sin(SQ.ufo.t * 5) * 2.5;
+    if (Math.abs(x - SQ.ufo.x) <= pad + 6 && Math.abs(y - uy) <= pad){
+      SQ.ufo.hit = true;
+      sqSfxUfo();
+      sqSpawnAsh(SQ.ufo.x, uy + 8, 18);
+      if (LEVEL === 1) G.score += 40;
+      else if (LEVEL === 2) K.score += 40;
+      else if (LEVEL === 3) Q.score += 40;
+      else if (LEVEL === 4){ M.rawScore += 40; M.score = Math.round(M.rawScore); }
+      else if (LEVEL === 5) D5.score += 40;
+      else if (LEVEL === 6) P6.score += 40;
+      if (!sqProgress('ufo', SQ.ufo.x, uy, 'OVNI capturé !')){
+        float('OVNI +40 !', clamp(SQ.ufo.x, 42, W - 42), Math.max(18, uy), '#8cffd0', 5.2);
+      }
+      return true;
+    }
+  }
+  // 2. Niveau 1 : soucoupe de la Tour de l'Europe derrière la fenêtre
+  if (LEVEL === 1 && SQ.towerCd <= 0 && x >= 156 && x <= 198 && y >= 24 && y <= 58){
+    SQ.towerCd = 10;
+    sqSfxUfo();
+    sqSpawnAsh(177, 42, 16);
+    G.score += 30;
+    if (!sqProgress('ufo', 177, 36, 'Soucoupe Tour !')){
+      float('Œil de la Tour +30 !', 177, 36, '#8cffd0', 5);
+    }
+    return true;
+  }
+  // 3. Niveau 2 : soucoupe derrière la fenêtre (kAmbient)
+  if (LEVEL === 2){
+    const cyc = (G.clk + 12) % 26;
+    if (cyc < 3.2 && SQ.towerCd <= 0){
+      const u = cyc / 3.2, sx = 232 + u * 58, sy = 36 + Math.sin(u * 9) * 3;
+      if (Math.abs(x - sx) <= pad + 4 && Math.abs(y - sy) <= pad){
+        SQ.towerCd = 6;
+        sqSfxUfo();
+        sqSpawnAsh(sx, sy + 8, 16);
+        K.score += 40;
+        if (!sqProgress('ufo', sx, sy, 'OVNI fenêtre !')){
+          float('OVNI +40 !', sx, sy, '#8cffd0', 5);
+        }
+        return true;
+      }
+    }
+  }
+  // 4. Grimoire caché (N2 & N5)
+  if (!SQ.grimoireHit[LEVEL]){
+    const gPos = LEVEL === 2 ? { x: 156, y: 66 } : LEVEL === 5 ? { x: 22, y: 126 } : null;
+    if (gPos && Math.abs(x - (gPos.x + 3)) <= pad && Math.abs(y - (gPos.y + 2)) <= pad){
+      SQ.grimoireHit[LEVEL] = true;
+      sqSfxPower();
+      sqSpawnAsh(gPos.x + 3, gPos.y + 10, 14);
+      if (!sqProgress('necro', gPos.x + 3, gPos.y - 4, 'Grimoire !')){
+        float('Necronomicon !', gPos.x + 3, gPos.y - 4, '#9cf07c', 5);
+      }
+      return true;
+    }
+  }
+  return false;
+}

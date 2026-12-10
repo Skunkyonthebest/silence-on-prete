@@ -5,10 +5,9 @@ import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2);
-const EMBED_AUDIO = args.includes('--embed-audio');
 const OUT_FILES = [
   path.join(ROOT, 'silence-on-prete.html'),
-  ...args.filter(a => a !== '--embed-audio').map(p => path.resolve(p))
+  ...args.filter(a => !a.startsWith('--')).map(p => path.resolve(p))
 ];
 
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -64,19 +63,27 @@ function stripModuleSyntax(code) {
 
 const AUDIO_MIMES = { '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
 function inlineAudioAssets(code) {
-  if (!EMBED_AUDIO) return code;
+  if (args.includes('--no-embed-audio')) return code;
   return code.replace(/mp3:\s*['"](assets\/audio\/[^'"]+)['"]/g, (m, rel) => {
-    const abs = path.join(ROOT, rel);
-    if (!fs.existsSync(abs)) return m;
-    const mime = AUDIO_MIMES[path.extname(rel).toLowerCase()] || 'audio/mpeg';
-    const b64 = fs.readFileSync(abs).toString('base64');
+    const ext = path.extname(rel), base = rel.slice(0, -ext.length);
+    const liteAbs = path.join(ROOT, `${base}-lite${ext}`);
+    const fullAbs = path.join(ROOT, rel);
+    const chosen = (!args.includes('--full-audio') && fs.existsSync(liteAbs)) ? liteAbs : fullAbs;
+    if (!fs.existsSync(chosen)) return m;
+    const mime = AUDIO_MIMES[ext.toLowerCase()] || 'audio/mpeg';
+    const b64 = fs.readFileSync(chosen).toString('base64');
     return `mp3: 'data:${mime};base64,${b64}'`;
   });
 }
 
-const combinedJs = inlineAudioAssets(order
-  .map(abs => `// === ${path.relative(ROOT, abs)} ===\n` + stripModuleSyntax(fs.readFileSync(abs, 'utf8')))
-  .join('\n\n'));
+const rawJs = order
+  .map(abs => stripModuleSyntax(fs.readFileSync(abs, 'utf8')))
+  .join('\n')
+  .replace(/^\s*\/\/.*$/gm, '')
+  .replace(/^[ \t]+/gm, '')
+  .replace(/\n{2,}/g, '\n');
+
+const combinedJs = inlineAudioAssets(rawJs);
 
 // 3. Produire le fichier HTML autonome
 let outHtml = indexHtml;

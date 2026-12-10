@@ -56,6 +56,19 @@ export function coolAnnounceDance(tr){
   }
   if (typeof banner === 'function') banner(`🌙 MONDE DE LA NUIT · « ${tr.title} » — ambiance gothique, pouvoirs & créatures éveillés !`);
 }
+const audioBlobCache = {};
+function resolveAudioSrc(src){
+  if (!src || !src.startsWith('data:')) return src;
+  if (audioBlobCache[src]) return audioBlobCache[src];
+  try {
+    const [head, b64] = src.split(',');
+    const mime = (head.match(/^data:([^;]+)/) || [])[1] || 'audio/mp4';
+    const bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    audioBlobCache[src] = URL.createObjectURL(new Blob([bytes], { type: mime }));
+    return audioBlobCache[src];
+  } catch { return src; }
+}
 export function coolPlayTrack(lvl){
   const maxLv = getMaxAuraUnlocked();
   if (lvl > maxLv) return;
@@ -77,7 +90,7 @@ export function coolPlayTrack(lvl){
         frEl.src = `https://www.youtube.com/embed/${tr.ytId}?autoplay=1&loop=1&playlist=${tr.ytId}&rel=0`;
       }
     };
-    aud.src = tr.mp3;
+    aud.src = resolveAudioSrc(tr.mp3);
     aud.muted = muted;
     aud.play().catch(() => {});
   } else {

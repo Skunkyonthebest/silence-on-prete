@@ -71,6 +71,12 @@ export function coolPlayTrack(lvl){
     COOL.mode = 'mp3';
     aud.loop = true;
     aud.volume = .85;
+    aud.onerror = () => {
+      if (COOL.mode === 'mp3' && COOL.playingLv === lvl && tr.ytId && frEl){
+        COOL.mode = 'yt';
+        frEl.src = `https://www.youtube.com/embed/${tr.ytId}?autoplay=1&loop=1&playlist=${tr.ytId}&rel=0`;
+      }
+    };
     aud.src = tr.mp3;
     aud.muted = muted;
     aud.play().catch(() => {});
@@ -129,7 +135,7 @@ export function coolRenderMenu(){
     const unlocked = tr.lvl <= maxLv;
     const playing = COOL.playingLv === tr.lvl;
     const icon = !unlocked ? '🔒' : playing ? '▶' : '♪';
-    const synthBtn = unlocked && !tr.mp3
+    const synthBtn = unlocked
       ? `<button class="cool-synth-btn${playing && COOL.mode === 'synth' ? ' active' : ''}" type="button" data-cool-synth="${tr.lvl}" title="Version synthé EBM intégrée (hors ligne)">🎹</button>`
       : '';
     return `<div class="cool-row">

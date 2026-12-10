@@ -4,9 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const args = process.argv.slice(2);
+const EMBED_AUDIO = args.includes('--embed-audio');
 const OUT_FILES = [
   path.join(ROOT, 'silence-on-prete.html'),
-  ...process.argv.slice(2).map(p => path.resolve(p))
+  ...args.filter(a => a !== '--embed-audio').map(p => path.resolve(p))
 ];
 
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -62,6 +64,7 @@ function stripModuleSyntax(code) {
 
 const AUDIO_MIMES = { '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
 function inlineAudioAssets(code) {
+  if (!EMBED_AUDIO) return code;
   return code.replace(/mp3:\s*['"](assets\/audio\/[^'"]+)['"]/g, (m, rel) => {
     const abs = path.join(ROOT, rel);
     if (!fs.existsSync(abs)) return m;

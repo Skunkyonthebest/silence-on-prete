@@ -10341,7 +10341,7 @@ weirdCount: {}, weirdTotal: 0, weirdServed: 0, lastWeird: false, weirdTip: false
 flash: 0, nextBolt: 8, ravenSay: 0, ravenFlap: 0, nextCaw: 16, tentT: 0, nextTent: 9,
 timers: [], gagArm: false, gagRoll: false, gagWig: 0, counterArm: null, catWig: null, lost: [], lostN: 0,
 gust: 0, ghost: null, nextGhost: 20, cartGhost: null, cartGhostCd: 1.2, book: null, nextBook: 30, necroT: 0, nextNecro: 22 + rnd() * 15,
-netDown: false, netT: 0, netCount: 0, netFixed: 0, nextNet: 62 + rnd() * 22, boris: null, auraGazeCd: 0, darkStreak: 0, darkPrompt: false
+netDown: false, netT: 0, netCount: 0, netFixed: 0, nextNet: 62 + rnd() * 22, boris: null, auraGazeCd: 0, darkOffered: false, darkPrompt: false
 });
 toggleSpaces(false); syncNet();
 dlgIdle('La médiathèque ouvre à 9 h.');
@@ -10509,7 +10509,7 @@ if (p.trail){ p.trail = false; sendToLost('roll', p.x - 6, LANE - 2, .2); }
 if (G.cur === p){ G.cur = null; toggleSpaces(false); dlgBye(p, line); renderSigb(); updateHighlight(); }
 }
 function leaveAngry(p){
-G.angry++; G.notes.push(0); G.combo = 0; G.darkStreak = 0; G.score = Math.max(0, G.score - 50);
+G.angry++; G.notes.push(0); G.combo = 0; G.score = Math.max(0, G.score - 50);
 G.agentSad = 1.5; float('Réclamation !', p.x, p.y - 36, P.red, 6); SFX.angry();
 leave(p, false);
 }
@@ -10577,7 +10577,7 @@ case 'ORIENT': return p.space ? 'Ce n’est pas le bon espace. Relisez sa questi
 return 'Ce n’est pas sa demande.';
 }
 function wrong(p, a){
-p.errors++; p.pat -= 3; p.errT = 1.2; G.errors++; G.combo = 0; G.darkStreak = 0;
+p.errors++; p.pat -= 3; p.errT = 1.2; G.errors++; G.combo = 0;
 G.score = Math.max(0, G.score - 20);
 G.catWake = 1.4; G.shake = RM ? 0 : .22; G.agentSad = 1.2;
 float('Erreur −20', p.x, p.y - 36, P.red, 6); SFX.err();
@@ -10621,11 +10621,11 @@ const ratio = clamp(p.pat / p.maxP, 0, 1);
 let askDark = false;
 if (p.errors === 0){
 G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
-if (!isNightMode()){
-G.darkStreak = (G.darkStreak || 0) + 1;
-if (G.darkStreak >= 5){ G.darkStreak = 0; askDark = true; }
+if (!G.darkOffered && !isNightMode() && G.combo >= 5){
+G.darkOffered = true;
+askDark = true;
 }
-} else { G.combo = 0; G.darkStreak = 0; }
+} else G.combo = 0;
 const pts = Math.round((100 + 50 * ratio) * mult() * (sqActive('cat') ? 1.15 : 1));
 G.score += pts; G.served++;
 G.notes.push(Math.round(clamp(55 + 45 * ratio - 15 * p.errors, 10, 100)));

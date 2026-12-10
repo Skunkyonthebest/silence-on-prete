@@ -61,7 +61,7 @@ export function whyWrong(p, a){
   return 'Ce n’est pas sa demande.';
 }
 export function wrong(p, a){
-  p.errors++; p.pat -= 3; p.errT = 1.2; G.errors++; G.combo = 0; G.darkStreak = 0;
+  p.errors++; p.pat -= 3; p.errT = 1.2; G.errors++; G.combo = 0;
   G.score = Math.max(0, G.score - 20);
   G.catWake = 1.4; G.shake = RM ? 0 : .22; G.agentSad = 1.2;
   float('Erreur −20', p.x, p.y - 36, P.red, 6); SFX.err();
@@ -105,11 +105,11 @@ export function serve(p){
   let askDark = false;
   if (p.errors === 0){
     G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
-    if (!isNightMode()){
-      G.darkStreak = (G.darkStreak || 0) + 1;
-      if (G.darkStreak >= 5){ G.darkStreak = 0; askDark = true; }
+    if (!G.darkOffered && !isNightMode() && G.combo >= 5){
+      G.darkOffered = true;
+      askDark = true;
     }
-  } else { G.combo = 0; G.darkStreak = 0; }
+  } else G.combo = 0;
   const pts = Math.round((100 + 50 * ratio) * mult() * (sqActive('cat') ? 1.15 : 1));
   G.score += pts; G.served++;
   G.notes.push(Math.round(clamp(55 + 45 * ratio - 15 * p.errors, 10, 100)));

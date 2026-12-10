@@ -6,7 +6,7 @@ import { RM, clamp, lerp, shade } from '../../engine/utils.js';
 import { gameMin, lostSlot } from '../../entities/level1-effects.js';
 import { G } from '../../entities/state.js';
 import { R, T, casierPos, ctx, cv } from '../canvas.js';
-import { drawNightWindowBg } from '../overlays/night-fx.js';
+import { drawWindowExterior, drawWindowGlassSheen } from './hd2d-window.js';
 
 export function drawClockHands(){
   const m = gameMin(), ha = (m / 60 % 12) / 12 * Math.PI * 2, ma = (m % 60) / 60 * Math.PI * 2;
@@ -120,7 +120,7 @@ export function drawRain(){
   for (const [x, y, w] of WIN_ROWS) ctx.rect(x * S, y * S, w * S, S);
   ctx.rect(7 * S, 63 * S, 30 * S, 36 * S);
   ctx.clip();
-  drawNightWindowBg();
+  drawWindowExterior();
   drawTower();
   if (G.flash > .2){ ctx.fillStyle = 'rgba(245,250,255,.68)'; ctx.fillRect(0, 0, cv.width, cv.height); }
   for (let i = 0; i < 34; i++){
@@ -139,6 +139,7 @@ export function drawRain(){
       R(ctx, 'rgba(230,246,255,.45)', gx, 28 + dy, 1, 2);
     }
   }
+  drawWindowGlassSheen();
   ctx.restore();
 }
 export function drawRaven(){

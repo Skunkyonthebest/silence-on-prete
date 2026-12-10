@@ -12,6 +12,7 @@ import { R, T, bgC, ctx, cv, dkC, lg } from '../canvas.js';
 import { drawHeroine } from './characters.js';
 import { drawCart, drawCounter, drawNetScreen } from './desk.js';
 import { drawClockHands, drawDoor, drawFlies, drawHeart, drawIdolGlow, drawLost, drawLostNecro, drawRain, drawRaven, drawRavenSay, drawSpider, drawTentacle } from './haunted.js';
+import { drawAtmosphereHD2D, drawCandlesHD2D, drawFloorLightHD2D, drawLivingProps1 } from './hd2d-light.js';
 import { drawBoris, drawPatron, drawPatronUI } from './weird-patrons.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
@@ -93,71 +94,6 @@ export function drawPortraitEyes(){
 }
 export function drawFloats(){ for (const f of G.floats){ ctx.globalAlpha = clamp(f.life / .4, 0, 1); T(ctx, f.text, f.x, f.y, f.size, f.color, 'center', P.ink, '700'); } ctx.globalAlpha = 1; }
 
-/* ---------- Usagers : dessin ---------- */
-export function drawAtmosphere1(){
-  const t = G.clk;
-  ctx.save();
-  // 1. Faisceau de lumière froide de la fenêtre cintrée traversant le hall (s'illumine pendant les éclairs !)
-  const boost = G.flash > .12 ? .24 : 0;
-  const wg = ctx.createLinearGradient(176 * S, 44 * S, 238 * S, 174 * S);
-  wg.addColorStop(0, `rgba(178,214,248,${(.13 + boost).toFixed(3)})`);
-  wg.addColorStop(.52, `rgba(190,222,250,${(.08 + boost * .6).toFixed(3)})`);
-  wg.addColorStop(1, 'rgba(190,222,250,0)');
-  ctx.fillStyle = wg;
-  ctx.beginPath();
-  ctx.moveTo(159 * S, 50 * S); ctx.lineTo(193 * S, 50 * S);
-  ctx.lineTo(256 * S, 176 * S); ctx.lineTo(202 * S, 176 * S);
-  ctx.closePath(); ctx.fill();
-
-  // 2. Halos chauds palpitants des 3 suspensions vertes
-  for (let i = 0; i < 3; i++){
-    const lx = [46, 148, 296][i];
-    const pulse = RM ? .16 : (.15 + .04 * Math.sin(t * 2.6 + i * 2.1));
-    const lg = ctx.createRadialGradient(lx * S, (13 - Y1_OFF) * S, 1 * S, lx * S, (22 - Y1_OFF) * S, 26 * S);
-    lg.addColorStop(0, `rgba(255,242,175,${(pulse + .10).toFixed(3)})`);
-    lg.addColorStop(.45, `rgba(255,220,130,${(pulse * .55).toFixed(3)})`);
-    lg.addColorStop(1, 'rgba(255,204,104,0)');
-    ctx.fillStyle = lg;
-    ctx.fillRect((lx - 26) * S, -Y1_OFF * S, 52 * S, 54 * S);
-  }
-
-  // 3. Lueur dynamique de l'écran CRT SIGB sur le comptoir et l'héroïne
-  const crtCol = G.netDown
-    ? (borisPhase() === 'fix' ? [110, 255, 130, .20] : [255, 76, 56, (Math.floor(t * 3) % 2 ? .22 : .07)])
-    : [255, 192, 86, .16];
-  const cg = ctx.createRadialGradient(256 * S, 108 * S, 2 * S, 256 * S, 110 * S, 24 * S);
-  cg.addColorStop(0, `rgba(${crtCol[0]},${crtCol[1]},${crtCol[2]},${crtCol[3]})`);
-  cg.addColorStop(1, `rgba(${crtCol[0]},${crtCol[1]},${crtCol[2]},0)`);
-  ctx.fillStyle = cg;
-  ctx.fillRect(232 * S, 86 * S, 48 * S, 48 * S);
-
-  // 4. Très léger vignettage chaleureux sur les bords du hall
-  const vg = ctx.createRadialGradient((W * .52) * S, 82 * S, 96 * S, (W * .5) * S, 82 * S, 196 * S);
-  vg.addColorStop(0, 'rgba(0,0,0,0)');
-  vg.addColorStop(1, 'rgba(6,12,14,.28)');
-  ctx.fillStyle = vg;
-  ctx.fillRect(0, -Y1_OFF * S, W * S, H1 * S);
-  ctx.restore();
-}
-
-export function drawDust1(){
-  if (RM) return;
-  const t = G.clk;
-  // Grains de poussière lumineux dérivant dans le faisceau de la fenêtre et sous les lampes
-  for (let i = 0; i < 12; i++){
-    const u = (t * .075 + i * .097) % 1;
-    const inLamp = i >= 8;
-    const dx = inLamp
-      ? [46, 148, 296, 148][i - 8] + Math.sin(t * 1.1 + i * 2.4) * 14
-      : 164 + u * 64 + Math.sin(t * 1.3 + i * 2.1) * 7;
-    const dy = inLamp
-      ? 2 + u * 36
-      : 54 + u * 114;
-    const a = (.18 + .26 * Math.sin(t * 2.4 + i * 1.7)).toFixed(2);
-    R(ctx, inLamp ? `rgba(255,240,175,${a})` : `rgba(220,240,255,${a})`, dx, dy, 1, 1);
-  }
-}
-
 export function render(){
   ctx.save();
   if (G.shake > 0) ctx.translate(Math.round((rnd() * 2 - 1) * 2) * S, 0);
@@ -165,7 +101,9 @@ export function render(){
   ctx.translate(0, Y1_OFF * S);
   drawRain(); drawClockHands(); drawDoor();
   drawRaven(); drawSpider(); drawIdolGlow(); drawTentacle(); drawHeart();
-  drawLost(); drawLostNecro(); drawPortraitEyes(); drawPoltergeist(); drawTrails();
+  drawLost(); drawLostNecro(); drawPortraitEyes(); drawPoltergeist(); drawLivingProps1();
+  drawFloorLightHD2D();
+  drawTrails();
   const ag = agentState();
   const hDance = COOL.playingLv > 0 && !ag.moving && G.away <= 0;
   const hHop = hDance ? Math.round(Math.abs(Math.sin(G.clk * coolBeatHz())) * 2.5) : 0;
@@ -186,8 +124,8 @@ export function render(){
   if (G.boris && G.boris.t > B_CALL + .2 && G.boris.t < B_GONE - .35) R(ctx, 'rgba(20,8,16,.34)', B_X - 5, B_Y - 1, 10, 2);
   drawBoris();
   drawFlies();
-  drawAtmosphere1();
-  drawDust1();
+  drawCandlesHD2D();
+  drawAtmosphereHD2D();
   if (G.flash > 0){
     const k = G.flash, a = (k > .38 || (k > .16 && k < .26)) ? .3 : .06;
     ctx.fillStyle = `rgba(232,238,255,${RM ? a * .35 : a})`; ctx.fillRect(-S * 4, -Y1_OFF * S, cv.width + S * 8, cv.height);

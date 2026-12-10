@@ -55,16 +55,23 @@ export function drawDesk(g){
   R(g, '#8c5e18', 208, 140, 70, 2); R(g, '#f4d270', 208, 140, 70, 1);
   for (const bx of [212, 242, 273]){ R(g, '#5a3810', bx, 139, 2, 3); R(g, '#fff2b0', bx, 140, 1, 1); }
 
-  // Petit pot à crayons & tampon encreur sur le bord gauche-centre du comptoir
-  R(g, '#3a2214', 219, 113, 3, 4); R(g, '#8a5430', 219, 113, 2, 4); R(g, '#f0c864', 219, 114, 3, 1);
-  R(g, '#e45848', 219, 111, 1, 2); R(g, '#5286cc', 221, 110, 1, 3);
+  // Lampe verte de banquier en laiton & verre émeraude (dégagée à gauche de la bibliothécaire)
+  R(g, '#4a2e0a', 217, 115, 5, 2); R(g, '#d8a63c', 218, 115, 3, 1); R(g, '#fff2b0', 218, 115, 1, 1);
+  R(g, '#8c5e18', 219, 108, 1, 7); R(g, '#f4d270', 219, 109, 1, 4);
+  R(g, '#0d261a', 216, 105, 7, 3); R(g, '#1c6644', 217, 105, 5, 2);
+  R(g, '#48b878', 217, 106, 4, 1); R(g, '#c8f8dc', 218, 106, 2, 1);
+  R(g, '#fff2a4', 218, 108, 3, 1); // lueur chaude sous l'abat-jour
 
   // Pile de grimoires reliés avec pages crème et signet rouge
-  R(g, '#1f4278', 223, 115, 10, 2); R(g, '#568ad2', 223, 115, 8, 1);
-  R(g, '#a4721e', 224, 113, 9, 2); R(g, '#f4cc62', 224, 113, 7, 1);
-  R(g, '#962622', 223, 111, 10, 2); R(g, '#e65a4a', 223, 111, 8, 1);
-  R(g, '#fff8e2', 232, 111, 1, 6); R(g, '#d8c498', 231, 111, 1, 6);
-  R(g, '#d93c2e', 228, 112, 1, 3); // signet rouge qui pend
+  R(g, '#1f4278', 224, 115, 10, 2); R(g, '#568ad2', 224, 115, 8, 1);
+  R(g, '#a4721e', 225, 113, 9, 2); R(g, '#f4cc62', 225, 113, 7, 1);
+  R(g, '#962622', 224, 111, 10, 2); R(g, '#e65a4a', 224, 111, 8, 1);
+  R(g, '#fff8e2', 233, 111, 1, 6); R(g, '#d8c498', 232, 111, 1, 6);
+  R(g, '#d93c2e', 229, 112, 1, 3); // signet rouge qui pend
+
+  // Petit pot à crayons près du clavier
+  R(g, '#3a2214', 236, 113, 3, 4); R(g, '#8a5430', 236, 113, 2, 4); R(g, '#f0c864', 236, 114, 3, 1);
+  R(g, '#e45848', 236, 111, 1, 2); R(g, '#5286cc', 238, 110, 1, 3);
 
   // Clavier rétro beige devant le poste SIGB
   R(g, '#383430', 240, 116, 10, 2); R(g, '#d8cfb8', 241, 116, 8, 1);

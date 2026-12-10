@@ -1,5 +1,6 @@
 import { IDOL_X, IDOL_Y, NECRO, TOWER, TOWER_LIT, Y1_OFF } from '../../data/level1-config.js';
 import { P } from '../../data/palette.js';
+import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { S, WIN_ROWS } from '../../engine/runtime.js';
 import { RM, clamp, lerp, shade } from '../../engine/utils.js';
 import { gameMin, lostSlot } from '../../entities/level1-effects.js';
@@ -33,30 +34,52 @@ export function drawDoor(){
 export function drawCat(){ drawCatAt(268, 110, G.catWake > 0, G.catWig); }
 export function drawCatAt(x, y, awake, wig){
   const c = '#241e2e', d = '#120e1a', l = '#52486c';   // Pluton 16-bit, reflets bleu nuit & collier doré
-  const br = (!awake && !RM && Math.sin(G.clk * 2.1) > .45) ? -1 : 0; // douce respiration en dormant
-  const earTwitch = (!RM && ((G.clk * 1.1) % 6.2) < .14) ? 1 : 0;
-  R(ctx, 'rgba(14,8,10,.34)', x, y + 7, 13, 1);
-  R(ctx, c, x + 3, y + 3 + br, 10, 5 - br); R(ctx, c, x + 4, y + 2 + br, 8, 1);
-  R(ctx, l, x + 5, y + 2 + br, 5, 1);
-  R(ctx, d, x + 6, y + 3 + br, 1, 2); R(ctx, d, x + 8, y + 3 + br, 1, 2); R(ctx, d, x + 10, y + 3 + br, 1, 2);
-  // Tête + oreilles (dont une qui frétille)
-  R(ctx, c, x, y + 2, 6, 5); R(ctx, c, x + 1, y + 1, 4, 1);
-  R(ctx, c, x, y, 2, 2); R(ctx, c, x + 4, y + earTwitch, 2, 2 - earTwitch);
-  R(ctx, '#7a5272', x + 1, y + 1, 1, 1); R(ctx, '#7a5272', x + 4, y + 1, 1, 1);
-  // Pattes repliées & collier rouge + grelot doré
-  R(ctx, l, x + 1, y + 6, 3, 1);
-  R(ctx, '#c42c38', x + 3, y + 6, 3, 1); R(ctx, '#ffe072', x + 4, y + 6, 1, 1);
-  if (awake){
-    R(ctx, '#ffea68', x + 1, y + 3, 1, 1); R(ctx, '#ffea68', x + 4, y + 3, 1, 1);
-    R(ctx, '#ffffff', x + 1, y + 3, 1, 1); // éclat vif
+  const dance = isNightMode();
+  const isAwake = awake || dance;
+  const bt = G.clk * coolBeatHz();
+  const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 3) : 0;
+  const sway = dance && !RM ? Math.round(Math.sin(bt * .5)) : 0;
+  const pawUp = dance && !RM && Math.sin(bt) > 0;
+  const cx = x + sway, cy = y - hop;
+  const br = (!isAwake && !RM && Math.sin(G.clk * 2.1) > .45) ? -1 : 0; // douce respiration en dormant
+  const earTwitch = (!RM && (((G.clk * 1.1) % 6.2) < .14 || (dance && Math.sin(bt * 2) > .6))) ? 1 : 0;
+  R(ctx, 'rgba(14,8,10,.34)', x + (hop ? 1 : 0), y + 7, hop ? 11 : 13, 1);
+  R(ctx, c, cx + 3, cy + 3 + br, 10, 5 - br); R(ctx, c, cx + 4, cy + 2 + br, 8, 1);
+  R(ctx, l, cx + 5, cy + 2 + br, 5, 1);
+  R(ctx, d, cx + 6, cy + 3 + br, 1, 2); R(ctx, d, cx + 8, cy + 3 + br, 1, 2); R(ctx, d, cx + 10, cy + 3 + br, 1, 2);
+  // Tête + oreilles (qui frétillent sur le tempo)
+  const hb = dance && !RM ? (pawUp ? -1 : 0) : 0;
+  R(ctx, c, cx, cy + 2 + hb, 6, 5); R(ctx, c, cx + 1, cy + 1 + hb, 4, 1);
+  R(ctx, c, cx, cy + hb, 2, 2); R(ctx, c, cx + 4, cy + earTwitch + hb, 2, 2 - earTwitch);
+  R(ctx, '#7a5272', cx + 1, cy + 1 + hb, 1, 1); R(ctx, '#7a5272', cx + 4, cy + 1 + hb, 1, 1);
+  // Pattes dansantes (levées en alternance) ou repliées + collier rouge & grelot doré
+  if (dance && !RM){
+    R(ctx, l, cx - 1, cy + (pawUp ? 4 : 6), 2, 2);
+    R(ctx, l, cx + 5, cy + (pawUp ? 6 : 4), 2, 2);
   } else {
-    R(ctx, '#685e7a', x + 1, y + 4, 1, 1); R(ctx, '#685e7a', x + 4, y + 4, 1, 1);
+    R(ctx, l, cx + 1, cy + 6, 3, 1);
   }
-  R(ctx, '#f29ea8', x + 2, y + 5, 2, 1);
-  if (wig) drawItem('wig', x + 3, y + 1, wig);
-  const tw = Math.sin(G.clk * 2.2) > .55 ? 1 : 0;
-  R(ctx, c, x + 9, y + 7, 5, 1); R(ctx, d, x + 13, y + 6 - tw, 1, 2); R(ctx, l, x + 13, y + 5 - tw, 1, 1);
-  if (!awake){ const k = (G.clk * .5) % 1; ctx.globalAlpha = 1 - k; T(ctx, 'z', x + 7 + k * 4, y - 1 - k * 7, 3.5 + k * 2, '#fffdf5', 'center', '#16101e', '700'); ctx.globalAlpha = 1; }
+  R(ctx, '#c42c38', cx + 3, cy + 6, 3, 1); R(ctx, '#ffe072', cx + 4, cy + 6, 1, 1);
+  if (isAwake){
+    R(ctx, '#ffea68', cx + 1, cy + 3 + hb, 1, 1); R(ctx, '#ffea68', cx + 4, cy + 3 + hb, 1, 1);
+    R(ctx, '#ffffff', cx + 1, cy + 3 + hb, 1, 1); // éclat vif
+  } else {
+    R(ctx, '#685e7a', cx + 1, cy + 4, 1, 1); R(ctx, '#685e7a', cx + 4, cy + 4, 1, 1);
+  }
+  R(ctx, '#f29ea8', cx + 2, cy + 5 + hb, 2, 1);
+  if (wig) drawItem('wig', cx + 3, cy + 1 + hb, wig);
+  const tw = dance && !RM ? Math.round(Math.sin(bt * 1.5)) + 1 : (Math.sin(G.clk * 2.2) > .55 ? 1 : 0);
+  R(ctx, c, cx + 9, cy + 7, 5, 1); R(ctx, d, cx + 13, cy + 6 - tw, 1, 2); R(ctx, l, cx + 13, cy + 5 - tw, 1, 1);
+  if (dance){
+    const nk = (G.clk * 1.1) % 1;
+    ctx.globalAlpha = 1 - nk * .85;
+    T(ctx, Math.floor(G.clk * 2) % 2 ? '♫' : '♪', cx + 6 + Math.sin(bt) * 3, cy - 3 - nk * 8, 4.5, '#e8d8ff', 'center', '#16101e', '700');
+    ctx.globalAlpha = 1;
+  } else if (!isAwake){
+    const k = (G.clk * .5) % 1; ctx.globalAlpha = 1 - k;
+    T(ctx, 'z', x + 7 + k * 4, y - 1 - k * 7, 3.5 + k * 2, '#fffdf5', 'center', '#16101e', '700');
+    ctx.globalAlpha = 1;
+  }
 }
 /* ---------- Décor hanté ---------- */
 // La tour de l'Europe 16-bit… penchée comme la tour de Pise, et qui respire doucement.

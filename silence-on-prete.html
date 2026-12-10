@@ -2502,28 +2502,50 @@ R(ctx, 'rgba(255,255,255,.48)', 25 + open, 67, 1, 9); R(ctx, 'rgba(255,255,255,.
 function drawCat(){ drawCatAt(268, 110, G.catWake > 0, G.catWig); }
 function drawCatAt(x, y, awake, wig){
 const c = '#241e2e', d = '#120e1a', l = '#52486c';   // Pluton 16-bit, reflets bleu nuit & collier doré
-const br = (!awake && !RM && Math.sin(G.clk * 2.1) > .45) ? -1 : 0; // douce respiration en dormant
-const earTwitch = (!RM && ((G.clk * 1.1) % 6.2) < .14) ? 1 : 0;
-R(ctx, 'rgba(14,8,10,.34)', x, y + 7, 13, 1);
-R(ctx, c, x + 3, y + 3 + br, 10, 5 - br); R(ctx, c, x + 4, y + 2 + br, 8, 1);
-R(ctx, l, x + 5, y + 2 + br, 5, 1);
-R(ctx, d, x + 6, y + 3 + br, 1, 2); R(ctx, d, x + 8, y + 3 + br, 1, 2); R(ctx, d, x + 10, y + 3 + br, 1, 2);
-R(ctx, c, x, y + 2, 6, 5); R(ctx, c, x + 1, y + 1, 4, 1);
-R(ctx, c, x, y, 2, 2); R(ctx, c, x + 4, y + earTwitch, 2, 2 - earTwitch);
-R(ctx, '#7a5272', x + 1, y + 1, 1, 1); R(ctx, '#7a5272', x + 4, y + 1, 1, 1);
-R(ctx, l, x + 1, y + 6, 3, 1);
-R(ctx, '#c42c38', x + 3, y + 6, 3, 1); R(ctx, '#ffe072', x + 4, y + 6, 1, 1);
-if (awake){
-R(ctx, '#ffea68', x + 1, y + 3, 1, 1); R(ctx, '#ffea68', x + 4, y + 3, 1, 1);
-R(ctx, '#ffffff', x + 1, y + 3, 1, 1); // éclat vif
+const dance = isNightMode();
+const isAwake = awake || dance;
+const bt = G.clk * coolBeatHz();
+const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 3) : 0;
+const sway = dance && !RM ? Math.round(Math.sin(bt * .5)) : 0;
+const pawUp = dance && !RM && Math.sin(bt) > 0;
+const cx = x + sway, cy = y - hop;
+const br = (!isAwake && !RM && Math.sin(G.clk * 2.1) > .45) ? -1 : 0; // douce respiration en dormant
+const earTwitch = (!RM && (((G.clk * 1.1) % 6.2) < .14 || (dance && Math.sin(bt * 2) > .6))) ? 1 : 0;
+R(ctx, 'rgba(14,8,10,.34)', x + (hop ? 1 : 0), y + 7, hop ? 11 : 13, 1);
+R(ctx, c, cx + 3, cy + 3 + br, 10, 5 - br); R(ctx, c, cx + 4, cy + 2 + br, 8, 1);
+R(ctx, l, cx + 5, cy + 2 + br, 5, 1);
+R(ctx, d, cx + 6, cy + 3 + br, 1, 2); R(ctx, d, cx + 8, cy + 3 + br, 1, 2); R(ctx, d, cx + 10, cy + 3 + br, 1, 2);
+const hb = dance && !RM ? (pawUp ? -1 : 0) : 0;
+R(ctx, c, cx, cy + 2 + hb, 6, 5); R(ctx, c, cx + 1, cy + 1 + hb, 4, 1);
+R(ctx, c, cx, cy + hb, 2, 2); R(ctx, c, cx + 4, cy + earTwitch + hb, 2, 2 - earTwitch);
+R(ctx, '#7a5272', cx + 1, cy + 1 + hb, 1, 1); R(ctx, '#7a5272', cx + 4, cy + 1 + hb, 1, 1);
+if (dance && !RM){
+R(ctx, l, cx - 1, cy + (pawUp ? 4 : 6), 2, 2);
+R(ctx, l, cx + 5, cy + (pawUp ? 6 : 4), 2, 2);
 } else {
-R(ctx, '#685e7a', x + 1, y + 4, 1, 1); R(ctx, '#685e7a', x + 4, y + 4, 1, 1);
+R(ctx, l, cx + 1, cy + 6, 3, 1);
 }
-R(ctx, '#f29ea8', x + 2, y + 5, 2, 1);
-if (wig) drawItem('wig', x + 3, y + 1, wig);
-const tw = Math.sin(G.clk * 2.2) > .55 ? 1 : 0;
-R(ctx, c, x + 9, y + 7, 5, 1); R(ctx, d, x + 13, y + 6 - tw, 1, 2); R(ctx, l, x + 13, y + 5 - tw, 1, 1);
-if (!awake){ const k = (G.clk * .5) % 1; ctx.globalAlpha = 1 - k; T(ctx, 'z', x + 7 + k * 4, y - 1 - k * 7, 3.5 + k * 2, '#fffdf5', 'center', '#16101e', '700'); ctx.globalAlpha = 1; }
+R(ctx, '#c42c38', cx + 3, cy + 6, 3, 1); R(ctx, '#ffe072', cx + 4, cy + 6, 1, 1);
+if (isAwake){
+R(ctx, '#ffea68', cx + 1, cy + 3 + hb, 1, 1); R(ctx, '#ffea68', cx + 4, cy + 3 + hb, 1, 1);
+R(ctx, '#ffffff', cx + 1, cy + 3 + hb, 1, 1); // éclat vif
+} else {
+R(ctx, '#685e7a', cx + 1, cy + 4, 1, 1); R(ctx, '#685e7a', cx + 4, cy + 4, 1, 1);
+}
+R(ctx, '#f29ea8', cx + 2, cy + 5 + hb, 2, 1);
+if (wig) drawItem('wig', cx + 3, cy + 1 + hb, wig);
+const tw = dance && !RM ? Math.round(Math.sin(bt * 1.5)) + 1 : (Math.sin(G.clk * 2.2) > .55 ? 1 : 0);
+R(ctx, c, cx + 9, cy + 7, 5, 1); R(ctx, d, cx + 13, cy + 6 - tw, 1, 2); R(ctx, l, cx + 13, cy + 5 - tw, 1, 1);
+if (dance){
+const nk = (G.clk * 1.1) % 1;
+ctx.globalAlpha = 1 - nk * .85;
+T(ctx, Math.floor(G.clk * 2) % 2 ? '♫' : '♪', cx + 6 + Math.sin(bt) * 3, cy - 3 - nk * 8, 4.5, '#e8d8ff', 'center', '#16101e', '700');
+ctx.globalAlpha = 1;
+} else if (!isAwake){
+const k = (G.clk * .5) % 1; ctx.globalAlpha = 1 - k;
+T(ctx, 'z', x + 7 + k * 4, y - 1 - k * 7, 3.5 + k * 2, '#fffdf5', 'center', '#16101e', '700');
+ctx.globalAlpha = 1;
+}
 }
 /* ---------- Décor hanté ---------- */
 function drawTower(){
@@ -6795,16 +6817,22 @@ R(ctx, `rgba(255,246,210,${(Math.sin(t * Math.PI) * .48).toFixed(2)})`, mx, my, 
 }
 R(ctx, P.ink, 157, 3, 6, 7); R(ctx, '#333640', 152, 10, 16, 5); R(ctx, '#6c7284', 152, 10, 16, 1);
 R(ctx, '#a8dcf0', 157, 14, 6, 1); R(ctx, b.chart === 'hdmi' ? '#ff5a4f' : '#7dff8a', 165, 12, 2, 1);
-{ const px = 38, py = 156;
-const awake = M.catMeow > 0 || M.catPurr > 0 || M.speaker === 'Pluton';
-const tailWag = RM ? 0 : Math.round(Math.sin(G.clk * 3.2));
+{ const dance = isNightMode();
+const bt = G.clk * coolBeatHz();
+const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 3) : 0;
+const sway = dance && !RM ? Math.round(Math.sin(bt * .5)) : 0;
+const pawUp = dance && !RM && Math.sin(bt) > 0;
+const px = 38 + sway, py = 156 - hop;
+const awake = dance || M.catMeow > 0 || M.catPurr > 0 || M.speaker === 'Pluton';
+const tailWag = RM ? 0 : Math.round(Math.sin(dance ? bt * 1.6 : G.clk * 3.2) * (dance ? 2 : 1));
 const breath = !awake && !RM && Math.sin(G.clk * 2.1) > .4 ? -1 : 0;
 R(ctx, '#141016', px + 4, py - 7, 3, 2); R(ctx, '#141016', px + 6, py - 9 + tailWag, 2, 3); R(ctx, '#33293a', px + 6, py - 9 + tailWag, 1, 2);
 R(ctx, '#141016', px - 8, py - 6 + breath, 15, 8 - breath);
 R(ctx, '#26202b', px - 6, py - 5 + breath, 11, 5 - breath);
 R(ctx, '#41374a', px - 4, py - 5 + breath, 6, 2);
 R(ctx, '#f4e8c8', px - 7, py - 3, 4, 3);
-R(ctx, '#f4e8c8', px - 3, py, 3, 2); R(ctx, '#f4e8c8', px - 8, py, 3, 2);
+R(ctx, '#f4e8c8', px - 3, py - (dance && !pawUp ? 2 : 0), 3, 2);
+R(ctx, '#f4e8c8', px - 8, py - (dance && pawUp ? 2 : 0), 3, 2);
 R(ctx, '#141016', px - 10, py - 10, 7, 7); R(ctx, '#2d2634', px - 9, py - 9, 5, 3);
 R(ctx, '#141016', px - 10, py - 12, 2, 2); R(ctx, '#141016', px - 5, py - 12, 2, 2);
 R(ctx, '#dc7c94', px - 9, py - 11, 1, 1); R(ctx, '#dc7c94', px - 5, py - 11, 1, 1);
@@ -6816,8 +6844,8 @@ R(ctx, '#ffffff', px - 9, py - 8, 1, 1); R(ctx, '#ffffff', px - 4, py - 8, 1, 1)
 if (M.catMeow > 0 || M.speaker === 'Pluton') R(ctx, '#ec8e9c', px - 7, py - 5, 2, 2);
 else R(ctx, '#ec8e9c', px - 7, py - 5, 1, 1);
 const ph = (G.clk * 1.4) % 1;
-const sym = M.catMeow > 0 ? '♪' : M.speaker === 'Pluton' ? '!' : '♥';
-T(ctx, sym, px - 3, py - 14 - ph * 8, 5, sym === '♥' ? '#e66480' : '#ffd24a', 'center', P.ink, '700');
+const sym = (dance || M.catMeow > 0) ? (Math.floor(G.clk * 2) % 2 ? '♫' : '♪') : M.speaker === 'Pluton' ? '!' : '♥';
+T(ctx, sym, px - 3, py - 14 - ph * 8, 5, sym === '♥' ? '#e66480' : dance ? '#e8d8ff' : '#ffd24a', 'center', P.ink, '700');
 } else {
 if (!blink){ R(ctx, '#c9a038', px - 9, py - 7, 1, 1); R(ctx, '#c9a038', px - 5, py - 7, 1, 1); }
 const k = (G.clk * .5) % 1; ctx.globalAlpha = 1 - k;
@@ -7945,11 +7973,16 @@ T(ctx, '▼ SCEAU', sc.x, sc.y - sc.lift - 35 + bob, 5.4, '#fff290', 'center', '
 drawAuraPixels(hx, hy - 14, getAuraInfo().level, true);
 drawHeroine(hx, hy, { facing: 1, frame: 0, mood: P6.heroMood, wave: P6.heroMood === 'happy' });
 }
-{ const cx = 300, cy = 148;
+{ const dance = isNightMode();
+const bt = G.clk * coolBeatHz();
+const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 3.5) : 0;
+const sway = dance && !RM ? Math.round(Math.sin(bt * .5) * 1.5) : 0;
+const pawUp = dance && !RM && Math.sin(bt) > 0;
+const cx = 300 + sway, cy = 148 - hop;
 const purr = P6.catPurr > 0 && !RM ? Math.round(Math.sin(G.clk * 18)) : 0;
-const tail = RM ? 0 : Math.round(Math.sin(G.clk * 3.8) * 2);
-const blink = !RM && ((G.clk + 1.2) % 5.1) > 4.96;
-R(ctx, 'rgba(8,2,10,.42)', cx - 10, cy, 20, 3);
+const tail = RM ? 0 : Math.round(Math.sin(dance ? bt * 1.6 : G.clk * 3.8) * (dance ? 3 : 2));
+const blink = !RM && !dance && ((G.clk + 1.2) % 5.1) > 4.96;
+R(ctx, 'rgba(8,2,10,.42)', 290 + (hop ? 2 : 0), 148, hop ? 16 : 20, 3);
 R(ctx, '#120c18', cx + 5, cy - 8 + tail, 5, 3); R(ctx, '#2b2436', cx + 6, cy - 7 + tail, 3, 1);
 R(ctx, '#120c18', cx + 8, cy - 12 + tail, 3, 5);
 R(ctx, '#0c0810', cx - 9, cy - 11 + purr, 17, 12);
@@ -7957,16 +7990,26 @@ R(ctx, '#1e1928', cx - 8, cy - 10 + purr, 15, 10);
 R(ctx, '#352c46', cx - 6, cy - 9 + purr, 6, 4);
 R(ctx, '#0c0810', cx - 8, cy - 15 + purr, 5, 5); R(ctx, '#1e1928', cx - 7, cy - 14 + purr, 3, 4); R(ctx, '#e892a4', cx - 6, cy - 13 + purr, 2, 2);
 R(ctx, '#0c0810', cx + 2, cy - 15 + purr, 5, 5); R(ctx, '#1e1928', cx + 3, cy - 14 + purr, 3, 4); R(ctx, '#e892a4', cx + 3, cy - 13 + purr, 2, 2);
+if (dance && !RM){
+R(ctx, '#1e1928', cx - 11, cy - (pawUp ? 6 : 2), 3, 3);
+R(ctx, '#1e1928', cx + 7, cy - (pawUp ? 2 : 6), 3, 3);
+}
 if (P6.catPurr > 0 || blink){
 R(ctx, '#9ef068', cx - 6, cy - 8 + purr, 3, 1); R(ctx, '#9ef068', cx + 1, cy - 8 + purr, 3, 1);
 if (P6.catPurr > 0) T(ctx, '♥', cx, cy - 18 + purr, 5, '#ff88a8', 'center', '#16060c', '700');
 } else {
-R(ctx, '#92ee5e', cx - 6, cy - 9, 3, 3); R(ctx, '#92ee5e', cx + 1, cy - 9, 3, 3);
-R(ctx, '#0c0810', cx - 5, cy - 9, 1, 3); R(ctx, '#0c0810', cx + 2, cy - 9, 1, 3);
-R(ctx, '#ffffff', cx - 6, cy - 9, 1, 1); R(ctx, '#ffffff', cx + 1, cy - 9, 1, 1);
+R(ctx, '#92ee5e', cx - 6, cy - 9 + purr, 3, 3); R(ctx, '#92ee5e', cx + 1, cy - 9 + purr, 3, 3);
+R(ctx, '#0c0810', cx - 5, cy - 9 + purr, 1, 3); R(ctx, '#0c0810', cx + 2, cy - 9 + purr, 1, 3);
+R(ctx, '#ffffff', cx - 6, cy - 9 + purr, 1, 1); R(ctx, '#ffffff', cx + 1, cy - 9 + purr, 1, 1);
 }
 R(ctx, '#f298ac', cx - 2, cy - 5 + purr, 2, 1);
 R(ctx, '#f4c848', cx - 6, cy - 2 + purr, 10, 1); R(ctx, '#fffbe0', cx - 1, cy - 1 + purr, 2, 2);
+if (dance && P6.catPurr <= 0){
+const nk = (G.clk * 1.1) % 1;
+ctx.globalAlpha = 1 - nk * .85;
+T(ctx, Math.floor(G.clk * 2) % 2 ? '♫' : '♪', cx, cy - 18 - nk * 8, 5, '#e8d8ff', 'center', '#16060c', '700');
+ctx.globalAlpha = 1;
+}
 }
 if (!RM){
 for (let i = 0; i < 10; i++){

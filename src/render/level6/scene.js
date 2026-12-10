@@ -1,5 +1,6 @@
 import { H, W } from '../../data/level1-config.js';
 import { drawAuraPixels, getAuraInfo } from '../../engine/aura.js';
+import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp, rnd } from '../../engine/utils.js';
 import { p6SlotX } from '../../entities/level6-cups.js';
@@ -171,12 +172,17 @@ export function p6Render(){
     drawHeroine(hx, hy, { facing: 1, frame: 0, mood: P6.heroMood, wave: P6.heroMood === 'happy' });
   }
 
-  // 6. Pluton détaillé 16-bit au premier plan droit (ombre, clignement, queue animée)
-  { const cx = 300, cy = 148;
+  // 6. Pluton détaillé 16-bit au premier plan droit (ombre, clignement, queue animée, danse en Mode Nuit)
+  { const dance = isNightMode();
+    const bt = G.clk * coolBeatHz();
+    const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 3.5) : 0;
+    const sway = dance && !RM ? Math.round(Math.sin(bt * .5) * 1.5) : 0;
+    const pawUp = dance && !RM && Math.sin(bt) > 0;
+    const cx = 300 + sway, cy = 148 - hop;
     const purr = P6.catPurr > 0 && !RM ? Math.round(Math.sin(G.clk * 18)) : 0;
-    const tail = RM ? 0 : Math.round(Math.sin(G.clk * 3.8) * 2);
-    const blink = !RM && ((G.clk + 1.2) % 5.1) > 4.96;
-    R(ctx, 'rgba(8,2,10,.42)', cx - 10, cy, 20, 3);
+    const tail = RM ? 0 : Math.round(Math.sin(dance ? bt * 1.6 : G.clk * 3.8) * (dance ? 3 : 2));
+    const blink = !RM && !dance && ((G.clk + 1.2) % 5.1) > 4.96;
+    R(ctx, 'rgba(8,2,10,.42)', 290 + (hop ? 2 : 0), 148, hop ? 16 : 20, 3);
     R(ctx, '#120c18', cx + 5, cy - 8 + tail, 5, 3); R(ctx, '#2b2436', cx + 6, cy - 7 + tail, 3, 1);
     R(ctx, '#120c18', cx + 8, cy - 12 + tail, 3, 5);
     R(ctx, '#0c0810', cx - 9, cy - 11 + purr, 17, 12);
@@ -184,16 +190,26 @@ export function p6Render(){
     R(ctx, '#352c46', cx - 6, cy - 9 + purr, 6, 4);
     R(ctx, '#0c0810', cx - 8, cy - 15 + purr, 5, 5); R(ctx, '#1e1928', cx - 7, cy - 14 + purr, 3, 4); R(ctx, '#e892a4', cx - 6, cy - 13 + purr, 2, 2);
     R(ctx, '#0c0810', cx + 2, cy - 15 + purr, 5, 5); R(ctx, '#1e1928', cx + 3, cy - 14 + purr, 3, 4); R(ctx, '#e892a4', cx + 3, cy - 13 + purr, 2, 2);
+    if (dance && !RM){
+      R(ctx, '#1e1928', cx - 11, cy - (pawUp ? 6 : 2), 3, 3);
+      R(ctx, '#1e1928', cx + 7, cy - (pawUp ? 2 : 6), 3, 3);
+    }
     if (P6.catPurr > 0 || blink){
       R(ctx, '#9ef068', cx - 6, cy - 8 + purr, 3, 1); R(ctx, '#9ef068', cx + 1, cy - 8 + purr, 3, 1);
       if (P6.catPurr > 0) T(ctx, '♥', cx, cy - 18 + purr, 5, '#ff88a8', 'center', '#16060c', '700');
     } else {
-      R(ctx, '#92ee5e', cx - 6, cy - 9, 3, 3); R(ctx, '#92ee5e', cx + 1, cy - 9, 3, 3);
-      R(ctx, '#0c0810', cx - 5, cy - 9, 1, 3); R(ctx, '#0c0810', cx + 2, cy - 9, 1, 3);
-      R(ctx, '#ffffff', cx - 6, cy - 9, 1, 1); R(ctx, '#ffffff', cx + 1, cy - 9, 1, 1);
+      R(ctx, '#92ee5e', cx - 6, cy - 9 + purr, 3, 3); R(ctx, '#92ee5e', cx + 1, cy - 9 + purr, 3, 3);
+      R(ctx, '#0c0810', cx - 5, cy - 9 + purr, 1, 3); R(ctx, '#0c0810', cx + 2, cy - 9 + purr, 1, 3);
+      R(ctx, '#ffffff', cx - 6, cy - 9 + purr, 1, 1); R(ctx, '#ffffff', cx + 1, cy - 9 + purr, 1, 1);
     }
     R(ctx, '#f298ac', cx - 2, cy - 5 + purr, 2, 1);
     R(ctx, '#f4c848', cx - 6, cy - 2 + purr, 10, 1); R(ctx, '#fffbe0', cx - 1, cy - 1 + purr, 2, 2);
+    if (dance && P6.catPurr <= 0){
+      const nk = (G.clk * 1.1) % 1;
+      ctx.globalAlpha = 1 - nk * .85;
+      T(ctx, Math.floor(G.clk * 2) % 2 ? '♫' : '♪', cx, cy - 18 - nk * 8, 5, '#e8d8ff', 'center', '#16060c', '700');
+      ctx.globalAlpha = 1;
+    }
   }
 
   // 7. Poussières dorées flottantes dans le faisceau du lustre

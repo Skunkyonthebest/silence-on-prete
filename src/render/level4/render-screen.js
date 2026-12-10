@@ -1,5 +1,6 @@
 import { M_DAY, M_DEBATE, M_END, M_OPEN } from '../../data/level4-config.js';
 import { P } from '../../data/palette.js';
+import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM } from '../../engine/utils.js';
 import { G, M } from '../../entities/state.js';
@@ -154,17 +155,23 @@ export function mRenderScreen() {
   R(ctx, P.ink, 157, 3, 6, 7); R(ctx, '#333640', 152, 10, 16, 5); R(ctx, '#6c7284', 152, 10, 16, 1);
   R(ctx, '#a8dcf0', 157, 14, 6, 1); R(ctx, b.chart === 'hdmi' ? '#ff5a4f' : '#7dff8a', 165, 12, 2, 1);
 
-  // 6. Pluton en pixel art 16-bit détaillé sur son coussin capitonné (avec respiration douce)
-  { const px = 38, py = 156;
-    const awake = M.catMeow > 0 || M.catPurr > 0 || M.speaker === 'Pluton';
-    const tailWag = RM ? 0 : Math.round(Math.sin(G.clk * 3.2));
+  // 6. Pluton en pixel art 16-bit détaillé sur son coussin capitonné (danse en Mode Nuit)
+  { const dance = isNightMode();
+    const bt = G.clk * coolBeatHz();
+    const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 3) : 0;
+    const sway = dance && !RM ? Math.round(Math.sin(bt * .5)) : 0;
+    const pawUp = dance && !RM && Math.sin(bt) > 0;
+    const px = 38 + sway, py = 156 - hop;
+    const awake = dance || M.catMeow > 0 || M.catPurr > 0 || M.speaker === 'Pluton';
+    const tailWag = RM ? 0 : Math.round(Math.sin(dance ? bt * 1.6 : G.clk * 3.2) * (dance ? 2 : 1));
     const breath = !awake && !RM && Math.sin(G.clk * 2.1) > .4 ? -1 : 0;
     R(ctx, '#141016', px + 4, py - 7, 3, 2); R(ctx, '#141016', px + 6, py - 9 + tailWag, 2, 3); R(ctx, '#33293a', px + 6, py - 9 + tailWag, 1, 2);
     R(ctx, '#141016', px - 8, py - 6 + breath, 15, 8 - breath);
     R(ctx, '#26202b', px - 6, py - 5 + breath, 11, 5 - breath);
     R(ctx, '#41374a', px - 4, py - 5 + breath, 6, 2);
     R(ctx, '#f4e8c8', px - 7, py - 3, 4, 3);
-    R(ctx, '#f4e8c8', px - 3, py, 3, 2); R(ctx, '#f4e8c8', px - 8, py, 3, 2);
+    R(ctx, '#f4e8c8', px - 3, py - (dance && !pawUp ? 2 : 0), 3, 2);
+    R(ctx, '#f4e8c8', px - 8, py - (dance && pawUp ? 2 : 0), 3, 2);
     R(ctx, '#141016', px - 10, py - 10, 7, 7); R(ctx, '#2d2634', px - 9, py - 9, 5, 3);
     R(ctx, '#141016', px - 10, py - 12, 2, 2); R(ctx, '#141016', px - 5, py - 12, 2, 2);
     R(ctx, '#dc7c94', px - 9, py - 11, 1, 1); R(ctx, '#dc7c94', px - 5, py - 11, 1, 1);
@@ -176,8 +183,8 @@ export function mRenderScreen() {
       if (M.catMeow > 0 || M.speaker === 'Pluton') R(ctx, '#ec8e9c', px - 7, py - 5, 2, 2);
       else R(ctx, '#ec8e9c', px - 7, py - 5, 1, 1);
       const ph = (G.clk * 1.4) % 1;
-      const sym = M.catMeow > 0 ? '♪' : M.speaker === 'Pluton' ? '!' : '♥';
-      T(ctx, sym, px - 3, py - 14 - ph * 8, 5, sym === '♥' ? '#e66480' : '#ffd24a', 'center', P.ink, '700');
+      const sym = (dance || M.catMeow > 0) ? (Math.floor(G.clk * 2) % 2 ? '♫' : '♪') : M.speaker === 'Pluton' ? '!' : '♥';
+      T(ctx, sym, px - 3, py - 14 - ph * 8, 5, sym === '♥' ? '#e66480' : dance ? '#e8d8ff' : '#ffd24a', 'center', P.ink, '700');
     } else {
       if (!blink){ R(ctx, '#c9a038', px - 9, py - 7, 1, 1); R(ctx, '#c9a038', px - 5, py - 7, 1, 1); }
       const k = (G.clk * .5) % 1; ctx.globalAlpha = 1 - k;

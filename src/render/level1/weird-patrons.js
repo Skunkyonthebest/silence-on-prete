@@ -8,6 +8,7 @@ import { borisPhase } from '../../entities/level1-desk.js';
 import { COOL, G } from '../../entities/state.js';
 import { R, T, ctx } from '../canvas.js';
 import { drawPerson } from './characters.js';
+import { drawPatronMoodFX, drawPatronShadowHD2D } from './hd2d-actors.js';
 
 export function weirdLook(kind){
   if (kind === 'PUNK'){ const skin = pick(P.skins); return { kind, skin, shave: shade(skin, -.2), hair: pick(['#e0409a', '#6cc26a', '#3d9fe0', '#f2a93b']), hairStyle: 'mohawk', shirt: '#1f1f26', shirtS: '#121217', pants: '#3d5fa0', shoes: '#15151a', legH: 6 }; }
@@ -153,19 +154,18 @@ export function drawBoris(){
 export function patronMood(p){ if (p.errT > 0) return 'angry'; const r = p.pat / p.maxP; return r > .6 ? 'happy' : r > .3 ? 'ok' : 'angry'; }
 export function drawPatron(p, leaving){
   const dancing = COOL.playingLv > 0 && !p.zombified && !leaving;
+  const impatient = !leaving && G.state === 'play' && p.pat / p.maxP < .35;
   let frame = 0;
   if (dancing) frame = 1 + (Math.floor(G.clk * 8 + (p.id || 0)) % 2);
   else if (p.moving) frame = 1 + (Math.floor(p.anim * 7) % 2);
-  else if (!leaving && G.state === 'play' && p.pat / p.maxP < .3) frame = Math.floor(p.anim * 5) % 2;
+  else if (impatient) frame = Math.floor(G.clk * 7 + (p.id || 0)) % 2;
   const mood = dancing ? 'happy' : leaving ? (p.happy ? 'happy' : 'angry') : G.state === 'play' ? patronMood(p) : 'ok';
   const facing = dancing ? (Math.floor(G.clk * 3.5 + (p.id || 0)) % 2 ? 1 : -1) : p.facing;
   const hop = dancing ? Math.round(Math.abs(Math.sin(G.clk * coolBeatHz() + (p.id || 0))) * 3.8) : 0;
-  // Ombre de contact elliptique douce sous les pieds
-  const sx = Math.round(p.x), sy = Math.round(p.y);
-  R(ctx, 'rgba(16,6,8,.22)', sx - 6, sy - 1, 12, 2);
-  R(ctx, 'rgba(16,6,8,.38)', sx - 5, sy - 1, 10, 2);
-  R(ctx, 'rgba(16,6,8,.24)', sx - 4, sy + 1, 8, 1);
-  p.hy = drawPerson(p.look, p.x, p.y - hop, { facing, frame, mood, hold: p.hold, books: p.books, noArm: p.noArm });
+  const recoil = !RM && p.errT > .85 ? -2 : (!RM && p.errT > .6 ? -1 : 0);
+  drawPatronShadowHD2D(p, hop);
+  p.hy = drawPerson(p.look, p.x + recoil, p.y - hop, { facing, frame, mood, hold: p.hold, books: p.books, noArm: p.noArm });
+  drawPatronMoodFX(p, leaving);
 }
 export function drawPatronUI(p, leaving){
   const hy = p.hy; if (hy === undefined) return;

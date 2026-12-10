@@ -12,6 +12,7 @@ import { R, T, bgC, ctx, cv, dkC, lg } from '../canvas.js';
 import { drawHeroine } from './characters.js';
 import { drawCart, drawCounter, drawNetScreen } from './desk.js';
 import { drawClockHands, drawDoor, drawFlies, drawHeart, drawIdolGlow, drawLost, drawLostNecro, drawRain, drawRaven, drawRavenSay, drawSpider, drawTentacle } from './haunted.js';
+import { drawDeskActionHD2D, drawResaCubbyGlow } from './hd2d-actors.js';
 import { drawAtmosphereHD2D, drawCandlesHD2D, drawFloorLightHD2D, drawLivingProps1 } from './hd2d-light.js';
 import { drawBoris, drawPatron, drawPatronUI } from './weird-patrons.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
@@ -101,18 +102,20 @@ export function render(){
   ctx.translate(0, Y1_OFF * S);
   drawRain(); drawClockHands(); drawDoor();
   drawRaven(); drawSpider(); drawIdolGlow(); drawTentacle(); drawHeart();
-  drawLost(); drawLostNecro(); drawPortraitEyes(); drawPoltergeist(); drawLivingProps1();
+  drawLost(); drawLostNecro(); drawResaCubbyGlow(); drawPortraitEyes(); drawPoltergeist(); drawLivingProps1();
   drawFloorLightHD2D();
   drawTrails();
   const ag = agentState();
   const hDance = COOL.playingLv > 0 && !ag.moving && G.away <= 0;
   const hHop = hDance ? Math.round(Math.abs(Math.sin(G.clk * coolBeatHz())) * 2.5) : 0;
+  const hBusyBob = !hDance && G.busy > 0 && !RM && Math.floor(G.clk * 9) % 2 ? 1 : 0;
   drawAuraPixels(ag.x, ag.y - 13 - hHop, getAuraInfo().level, false);
-  drawHeroine(ag.x, ag.y - hHop, { facing: hDance ? (Math.floor(G.clk * 3) % 2 ? 1 : -1) : ag.face, frame: ag.moving || hDance ? 1 + (Math.floor(G.clk * 7) % 2) : 0, mood: hDance ? 'happy' : G.agentSad > 0 || G.netDown ? 'angry' : G.combo >= 3 ? 'happy' : 'ok',
+  drawHeroine(ag.x, ag.y - hHop + hBusyBob, { facing: hDance ? (Math.floor(G.clk * 3) % 2 ? 1 : -1) : ag.face, frame: ag.moving || hDance ? 1 + (Math.floor(G.clk * 7) % 2) : 0, mood: hDance ? 'happy' : G.agentSad > 0 || G.netDown ? 'angry' : G.combo >= 3 ? 'happy' : 'ok',
     hold: borisPhase() === 'call' ? 'phone' : null, wave: (G.waveT > 0 || (hDance && Math.floor(G.clk * 3.5) % 2)) && !ag.moving && G.away <= 0 });
   ctx.drawImage(dkC, 0, 0);
   drawNetScreen();
   drawCounter();
+  drawDeskActionHD2D();
   drawCart(ag.off + cartGhostOff());
   drawCartGhost();
   const q = G.queue.slice().sort((a, b) => a.x - b.x);

@@ -97,11 +97,11 @@ export const WEIRD = {
     thanks: ['Délicieusement efficace… à minuit !', 'Merci, créature de bon goût.'], angry: ['Je vais boire… un autre catalogue !'],
     books: ['#8a1226', '#26142e', '#d6285a'],
     reqs: [
-      { type: 'PRET', line: 'Bonsoir… Je voudrais emprunter ces romans gothiques avant l’aube.' },
-      { type: 'RETOUR', line: 'Je rapporte Dracula… enfin, mon autobiographie.' },
-      { type: 'EXPIRE_PRET', line: 'Emprunt de nuit, s’il vous plaît. Ma carte date de 1476, c’est encore bon ?', dateTxt: '1476' },
-      { type: 'ORIENT', space: 'MUSIQUE', line: 'Où rangez-vous vos vinyles de darkwave et de rock gothique ?' },
-      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Avez-vous des grimoires conservés dans le noir absolu ?' }
+      { type: 'PRET', line: 'Bonsoir… Je voudrais emprunter Salem de Stephen King et Le Horla de Maupassant avant l’aube.' },
+      { type: 'RETOUR', line: 'Je rapporte Les Livres de sang de Clive Barker… délicieusement saignant.' },
+      { type: 'EXPIRE_PRET', line: 'Je prends Le Masque de la Mort Rouge d’Edgar Poe. Ma carte date de 1476, c’est bon ?', dateTxt: '1476' },
+      { type: 'ORIENT', space: 'MUSIQUE', line: 'Où rangez-vous le DVD de Hellraiser de Clive Barker et vos vinyles gothiques ?' },
+      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Avez-vous une édition ancienne des Histoires extraordinaires d’Edgar Poe ?' }
     ]
   },
   WEREWOLF: {
@@ -110,101 +110,105 @@ export const WEIRD = {
     note: 'Remarque : rend parfois les livres avec des traces de crocs et des poils.',
     thanks: ['Aouuuuh ! Merci, super service !', 'Grrr… trop cool cette ambiance !'], angry: ['GRRR ! Trop d’attente, je file hurler ailleurs !'],
     reqs: [
-      { type: 'PRET', line: 'Aouuuh ! J’emprunte ça vite fait avant la fin de la pleine lune !' },
-      { type: 'RETOUR', line: 'Je rends ce polar… désolé pour les quelques coups de griffes.' },
-      { type: 'ORIENT', space: 'BD', line: 'Vous avez des BD de loups-garous ou de rock gothique ?' },
-      { type: 'RENOUV', line: 'Grrr… j’ai mangé mon ancienne carte de bibliothèque, faut la renouveler !' },
-      { type: 'INSCR_PRET', line: 'Nouveau dans la meute ! Je peux m’inscrire et prendre ce livre ?' }
+      { type: 'PRET', line: 'Aouuuh ! J’emprunte Peur bleue de Stephen King et L’Arrache-cœur de Boris Vian !' },
+      { type: 'RETOUR', line: 'Je rends Le Cauchemar d’Innsmouth de Lovecraft… désolé pour les traces de crocs.' },
+      { type: 'ORIENT', space: 'BD', line: 'Vous avez des adaptations BD de Lovecraft ou de Stephen King ?' },
+      { type: 'RENOUV', line: 'Grrr… j’ai mangé ma carte en lisant Simetierre, il faut la renouveler !' },
+      { type: 'INSCR_PRET', line: 'Nouveau dans la meute ! Je m’inscris pour emprunter Cabal de Clive Barker !' }
     ]
   }
 };
 export const WEIRD_KINDS = ['PUNK', 'MUMMY', 'ZOMBIE', 'CREATURE', 'VAMPIRE', 'WEREWOLF'];
 export const NIGHT_CREATURES = ['VAMPIRE', 'WEREWOLF', 'MUMMY', 'CREATURE', 'ZOMBIE'];
 
-/* ---------- Demandes 100 % fantastique & horreur (Mode Nuit) ---------- */
+/* ---------- Demandes 100 % œuvres fantastiques & horreur (Dark Library) ---------- */
 export const NIGHT_LINES = {
   PRET: [
-    'Bonsoir… je voudrais emprunter ces romans d’horreur et de maisons hantées.',
-    'Je prends cette intégrale de Lovecraft et ces films d’épouvante, s’il vous plaît.',
-    'C’est pour emprunter ces classiques gothiques et ce DVD de Nosferatu !',
-    'Je peux emprunter ces romans de vampires et de dark fantasy ?',
-    'Un prêt nocturne pour ces récits fantastiques, merci !'
+    'Bonsoir… je voudrais emprunter Shining et Simetierre de Stephen King.',
+    'Je prends Les Livres de sang de Clive Barker et le DVD de Hellraiser !',
+    'Je peux emprunter La Chute de la maison Usher et Le Chat noir d’Edgar Poe ?',
+    'Un prêt pour L’Appel de Cthulhu et Les Montagnes hallucinées de Lovecraft !',
+    'Je voudrais emprunter Le Horla de Maupassant et L’Écume des jours de Boris Vian.',
+    'Je prends Ça de Stephen King et L’Arrache-cœur de Boris Vian, merci !'
   ],
   RETOUR: [
-    'Je rapporte Dracula et Shining… je n’ai pas fermé l’œil de la semaine.',
-    'C’est pour un retour : ces DVD de films d’horreur étaient terrifiants !',
-    'Je rends mes romans fantastiques avant minuit !',
-    'J’ai fini ces mangas d’épouvante, je vous les rends.',
-    'Un retour de grimoires et de films fantastiques, s’il vous plaît !'
+    'Je rapporte Shining et Carrie de Stephen King… impossible de fermer l’œil !',
+    'C’est pour un retour : le DVD de Hellraiser de Clive Barker m’a glacé le sang.',
+    'Je vous rends Le Horla et La Main d’écorché de Maupassant avant minuit.',
+    'J’ai fini L’Appel de Cthulhu et La Couleur tombée du ciel de Lovecraft !',
+    'Je rapporte Le Cœur révélateur d’Edgar Poe et J’irai cracher sur vos tombes de Boris Vian.'
   ],
   RETOUR_PRET: [
-    'Je rends Frankenstein et j’emprunte ces films de vampires !',
-    'Un retour de romans gothiques, et je repars avec cette anthologie d’horreur.',
-    'Je rapporte mes contes macabres et j’emprunte la suite de cette saga fantastique !'
+    'Je rends Misery de Stephen King et j’emprunte Cabal de Clive Barker !',
+    'Je rapporte Le Horla de Maupassant et je repars avec L’Écume des jours de Boris Vian.',
+    'Un retour pour Les Montagnes hallucinées de Lovecraft, et j’emprunte Histoires extraordinaires de Poe !'
   ],
   INSCR: [
-    'Bonsoir, je voudrais m’inscrire pour accéder au rayon horreur et fantastique.',
-    'On m’a dit que vous aviez un fonds incroyable de films d’épouvante : je peux m’abonner ?',
-    'Je viens d’arriver en ville et je cherche une carte pour vos romans gothiques !'
+    'Bonsoir, je veux m’inscrire pour lire tout Stephen King et Clive Barker !',
+    'On m’a dit que vous aviez l’intégrale d’Edgar Poe et de Lovecraft : je peux m’abonner ?',
+    'Je voudrais une carte pour emprunter vos contes fantastiques de Maupassant et Boris Vian.'
   ],
   INSCR_PRET: [
-    'C’est ma première nuit ici : je voudrais m’inscrire et emprunter ce recueil de Poe.',
-    'Je n’ai pas encore de carte, mais il me faut absolument ce DVD de film fantastique !'
+    'Première visite : je voudrais m’inscrire et emprunter Le Chat noir d’Edgar Poe.',
+    'Je n’ai pas encore de carte, mais il me faut absolument Christine de Stephen King !',
+    'Je peux m’abonner pour emprunter L’Herbe rouge de Boris Vian et Le Horla ?'
   ],
   RENOUV: [
-    'Ma carte a expiré depuis la dernière pleine lune, je peux la renouveler ?',
-    'Je voudrais réabonner mon dossier pour continuer mes emprunts d’horreur !',
-    'On m’a dit que ma carte était morte… pouvez-vous la ressusciter ?'
+    'Ma carte a expiré… je voudrais la renouveler pour finir Ça de Stephen King !',
+    'Je viens réabonner mon dossier : j’ai encore tout Clive Barker et Lovecraft à découvrir.',
+    'Pouvez-vous renouveler ma carte ? Je veux relire Boris Vian et Edgar Allan Poe !'
   ],
   RESA: [
-    'On m’a prévenu que ma réservation de roman gothique m’attendait.',
-    'J’ai reçu un message pour un film d’épouvante mis de côté dans les casiers.',
-    'Je viens chercher ma réservation fantastique !'
+    'On m’a prévenu que ma réservation d’un roman de Stephen King ou Lovecraft m’attendait.',
+    'J’ai reçu un SMS pour le film Hellraiser de Clive Barker mis de côté !',
+    'Je viens chercher ma réservation fantastique dans les casiers.'
   ],
   RESA_RETOUR: [
-    'Je rends ce coffret d’horreur et je viens chercher ma réservation fantastique !',
-    'Un retour de roman de fantômes, et j’ai un grimoire réservé qui m’attend.'
+    'Je rends Carrie de Stephen King et je viens chercher ma réservation !',
+    'Un retour pour L’Arrache-cœur de Boris Vian, et j’ai une réservation qui m’attend.'
   ]
 };
 NIGHT_LINES.EXPIRE_PRET = NIGHT_LINES.PRET;
 
 export const NIGHT_ASK = {
   JEUNESSE: [
-    'Vous avez des histoires de fantômes et des albums de monstres pour enfants ?',
-    'Où sont les Chair de Poule et les contes de sorcières ?',
-    'Je cherche des romans fantastiques jeunesse avec des vampires gentils !'
+    'Vous avez des contes fantastiques jeunesse pour initier ma fille à Edgar Poe ou Maupassant ?',
+    'Où sont Les Yeux du dragon de Stephen King et vos albums de fantômes ?',
+    'Je cherche des récits étranges accessibles aux jeunes lecteurs, comme du Boris Vian ou du Poe.'
   ],
   BD: [
-    'Où sont les mangas d’horreur de Junji Ito et les comics gothiques ?',
-    'Je cherche des BD de dark fantasy et de loups-garous !',
-    'Avez-vous des romans graphiques adaptés de Lovecraft ou d’Edgar Allan Poe ?'
+    'Où sont les mangas adaptés de Lovecraft (Gou Tanabe) et les comics Hellraiser de Clive Barker ?',
+    'Je cherche la BD adaptée de L’Écume des jours de Boris Vian ou du Horla de Maupassant !',
+    'Avez-vous des romans graphiques adaptés de Stephen King ou d’Edgar Allan Poe ?'
   ],
   MUSIQUE: [
-    'Où sont les DVD de films d’horreur classiques, Dracula et Nosferatu ?',
-    'Vous avez les bandes originales de films fantastiques et des vinyles gothiques ?',
-    'Je cherche des Blu-ray de cinéma d’épouvante des années 70-80 !'
+    'Où sont les DVD de Shining, Christine, Hellraiser et Candyman ?',
+    'Vous avez les films adaptés d’Edgar Poe (La Chute de la maison Usher) et Re-Animator de Lovecraft ?',
+    'Je cherche la BO de L’Écume des jours, les chansons de Boris Vian et des films d’horreur !'
   ],
   PRESSE: [
-    'Vous avez le dernier numéro de Mad Movies ou de L’Écran Fantastique ?',
-    'Où trouve-t-on vos revues sur le cinéma d’horreur et la littérature de l’étrange ?',
-    'Avez-vous des magazines spécialisés en fantastique et légendes urbaines ?'
+    'Vous avez le hors-série de Mad Movies sur Stephen King et Clive Barker ?',
+    'Où sont les revues spécialisées avec un dossier sur Lovecraft et Edgar Allan Poe ?',
+    'Avez-vous un numéro de L’Écran Fantastique sur le cinéma d’épouvante ?'
   ],
   PATRIMOINE: [
-    'Peut-on consulter vos anciens grimoires et éditions gothiques du XIXe siècle ?',
-    'Où sont les manuscrits rares sur les légendes de fantômes et d’alchimie ?',
-    'Avez-vous des éditions anciennes de Mary Shelley et de Bram Stoker ?'
+    'Peut-on consulter une édition ancienne des contes fantastiques de Maupassant ou d’Edgar Poe ?',
+    'Où sont les éditions rares de Boris Vian et les vieux recueils de Lovecraft ?',
+    'Avez-vous dans le fonds ancien les premières traductions de Poe par Baudelaire ?'
   ],
   NUMERIQUE: [
-    'Vos postes donnent-ils accès à la VOD de films d’horreur et fantastiques ?',
-    'Je voudrais consulter en ligne les archives des films muets d’épouvante !',
-    'Où utiliser un ordinateur pour mes recherches sur les mythes vampiriques ?'
+    'Vos postes donnent-ils accès à la VOD pour voir Shining, Hellraiser ou The Mist ?',
+    'Je voudrais consulter en ligne les nouvelles de Maupassant, Poe et Lovecraft en ebook !',
+    'Où utiliser un ordinateur pour faire des recherches sur l’œuvre de Boris Vian et Clive Barker ?'
   ]
 };
 
 export const NIGHT_TITLES = [
-  'Dracula', 'Carmilla', 'Frankenstein ou le Prométhée moderne', 'Le Horla',
-  'L’Appel de Cthulhu', 'Les Montagnes hallucinées', 'La Chute de la maison Usher',
-  'Nosferatu (DVD)', 'Suspiria (Blu-ray)', 'Shining', 'Entretien avec un vampire',
-  'Le Château d’Otrante', 'La Maison des feuilles', 'L’Écran Fantastique (hors-série)',
+  'Shining — Stephen King', 'Ça — Stephen King', 'Simetierre — Stephen King', 'Carrie — Stephen King',
+  'Hellraiser (DVD) — Clive Barker', 'Les Livres de sang — Clive Barker', 'Cabal — Clive Barker',
+  'La Chute de la maison Usher — Edgar Poe', 'Le Cœur révélateur — Edgar Poe', 'Le Chat noir — Edgar Poe',
+  'L’Appel de Cthulhu — H. P. Lovecraft', 'Les Montagnes hallucinées — H. P. Lovecraft', 'Re-Animator (DVD)',
+  'Le Horla — Guy de Maupassant', 'La Main d’écorché — Guy de Maupassant',
+  'L’Écume des jours — Boris Vian', 'L’Arrache-cœur — Boris Vian', 'J’irai cracher sur vos tombes — Boris Vian',
   'Le Necronomicon (exemplaire unique)'
 ];

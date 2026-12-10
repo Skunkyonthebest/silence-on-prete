@@ -5,19 +5,38 @@ import { borisPhase, mult } from '../../entities/level1-desk.js';
 import { gameMin } from '../../entities/level1-effects.js';
 import { D, G, HC } from '../../entities/state.js';
 
-export function setHint(text, kind){ const h = $('dHint'); h.textContent = text ? fr(text) : ''; h.className = 'hint' + (kind ? ' ' + kind : ''); }
+export function syncL1Bubble(p){
+  const el = $('l1Bubble'); if (!el) return;
+  const active = G.state === 'play' && (Boolean(G.cur) || G.idleT > 0);
+  el.hidden = !active;
+  if (!active) return;
+  const target = p || G.cur;
+  if (target) G.bubbleX = target.x;
+  const px = G.bubbleX || 190;
+  const st = $('stage'), sw = st ? st.clientWidth : 0;
+  if (sw > 0){
+    const bw = el.offsetWidth || Math.min(sw * .88, 320);
+    const tx = (px / 320) * sw;
+    const leftPx = Math.max(6, Math.min(Math.max(6, sw - bw - 6), tx - bw * .56));
+    el.style.left = Math.round(leftPx) + 'px';
+    el.style.setProperty('--tail', Math.round(Math.max(14, Math.min(bw - 14, tx - leftPx))) + 'px');
+  }
+}
+export function setHint(text, kind){ const h = $('dHint'); h.textContent = text ? fr(text) : ''; h.className = 'hint' + (kind ? ' ' + kind : ''); syncL1Bubble(); }
 export function renderChips(p){ $('dChips').innerHTML = p.done.map(s => `<span>✓ ${STEP_LABEL[s]}</span>`).join(''); }
 export function dlgIdle(text){
   D.text = ''; D.shown = 0; G.idleT = 0;
   $('dName').textContent = 'Guichet'; $('dState').textContent = G.state === 'play' ? 'Libre' : 'Fermé';
   const s = $('dSpeech'); s.classList.add('muted'); s.textContent = fr(text);
   $('dChips').innerHTML = ''; setHint('', '');
+  syncL1Bubble();
 }
 export function dlgBye(p, text){
   $('dName').textContent = p.name; $('dState').textContent = 'Départ';
   const s = $('dSpeech'); s.classList.remove('muted'); s.textContent = '';
-  D.text = fr('« ' + text + ' »'); D.shown = 0; G.idleT = 2.6;
+  D.text = fr('« ' + text + ' »'); D.shown = 0; G.idleT = 2.0;
   $('dChips').innerHTML = ''; setHint('', '');
+  syncL1Bubble(p);
 }
 export function rows(list){ return list.map(([k, v]) => `<div class="row"><span class="k">${k}</span><span class="v">${v}</span></div>`).join(''); }
 export function deskDocs(p){
@@ -89,4 +108,5 @@ export function hud(){
   const cs = G.chariot >= CAP ? 'full' : G.chariot >= 7 ? 'warn' : '';
   if (HC.cs !== cs){ HC.cs = cs; const b = $('btnCart'); b.classList.toggle('full', cs === 'full'); b.classList.toggle('warn', cs === 'warn'); }
   updateAuraHud();
+  syncL1Bubble();
 }

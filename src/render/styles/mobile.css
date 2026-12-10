@@ -55,16 +55,16 @@
   /* Masquer tous les indices clavier et le pied de page bureau */
   .act .key, .m4pal-k, .p6cup-btn .key, .keys, .foot{display:none}
   .act small:not(.cnt):not(.stock){display:none}
-  /* Niveau 1 mobile plein écran : demande + SIGB au centre, pavé d'actions ancré en bas */
-  .page.lvl1 .console{order:2; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:6px; padding:6px 8px; overflow-y:auto}
-  .page.lvl1 #actions, .page.lvl1 #spaces{order:3; flex:0 0 auto; padding:6px 6px max(8px, env(safe-area-inset-bottom)); background:rgba(12,26,20,.92); border-top:2px solid rgba(224,176,74,.3)}
-  .page.lvl1 .dialog{flex:1 1 auto; padding:6px 9px; gap:3px; margin:0; justify-content:center}
-  .page.lvl1 .nametag{font-size:11px; padding:1px 6px}
-  .page.lvl1 .dlg-state{font-size:9.5px}
-  .page.lvl1 .speech{font-size:14px; line-height:1.28; min-height:0}
-  .page.lvl1 .chips{gap:4px}
-  .page.lvl1 .chip{font-size:10.5px; padding:1px 5px}
-  .page.lvl1 .hint{font-size:11.5px; line-height:1.22}
+  /* Niveau 1 mobile plein écran : bulle usager dans la scène, SIGB compact au centre, actions en bas */
+  .page.lvl1 .l1-bubble{bottom:32%; max-width:calc(100% - 12px); min-width:136px; padding:5px 8px 6px; gap:2px}
+  .page.lvl1 .l1-bubble .nametag{font-size:10px; padding:1px 5px}
+  .page.lvl1 .l1-bubble .dlg-state{font-size:8.5px}
+  .page.lvl1 .l1-bubble .speech{font-size:12px; line-height:1.18; min-height:0}
+  .page.lvl1 .l1-bubble .chips{gap:3px}
+  .page.lvl1 .l1-bubble .chips span{font-size:9.5px; padding:0 4px}
+  .page.lvl1 .l1-bubble .hint{font-size:10.5px; line-height:1.15}
+  .page.lvl1 .console{order:2; flex:1 1 auto; min-height:0; display:flex; flex-direction:column; gap:4px; padding:4px 8px; overflow-y:auto}
+  .page.lvl1 #actions, .page.lvl1 #spaces{order:3; flex:0 0 auto; padding:5px 6px max(7px, env(safe-area-inset-bottom)); background:rgba(12,26,20,.92); border-top:2px solid rgba(224,176,74,.3)}
   .page.lvl1 .sigb{flex:1 1 auto; font-size:15px; margin:0; display:flex; flex-direction:column}
   .page.lvl1 .sigb-bar{font-size:13px; padding:2px 8px}
   .page.lvl1 .sigb-body{flex:1 1 auto; padding:5px 8px; line-height:1.24}

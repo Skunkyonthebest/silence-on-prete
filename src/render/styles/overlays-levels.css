@@ -135,8 +135,7 @@ kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5p
   .page.lvl1 .act svg{width:24px; height:20px; margin-top:1px}
   .page.lvl1 .act b{font-size:14px}
   .page.lvl1 .act small{font-size:10.5px}
-  .page.side.lvl1 .console .dialog, .page.side.lvl1 .console .sigb{min-height:0}
-  .page:not(.side).lvl1 .console .dialog, .page:not(.side).lvl1 .console .sigb{min-height:110px}
+  .page.side.lvl1 .console .sigb, .page:not(.side).lvl1 .console .sigb{min-height:0}
   .page:not(.side).lvl2 .k2hint{min-height:2.2em}
   .page.lvl3 .q3panel{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:8px; padding-inline:2px}
   .page.lvl3 .q3panel .dialog{min-height:0; padding:5px 9px; gap:2px; margin:2px}
@@ -157,11 +156,13 @@ kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5p
   .page.side.lvl1 #spaces{grid-template-columns:repeat(3,minmax(0,1fr))}
   .page.side.lvl1 #spaces .back{grid-column:1/-1}
 }
-.page.side.lvl1 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(240px,295px); column-gap:12px; row-gap:6px; align-items:start}
+.page.side.lvl1 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(225px,265px); column-gap:10px; row-gap:5px; align-items:start}
 .page.side.lvl1 .game > .stage{grid-column:1; grid-row:1}
-.page.side.lvl1 .game > .busyline{grid-column:1; grid-row:2}
+.page.side.lvl1 .game > .busyline{grid-column:1; grid-row:2; margin-top:6px}
 .page.side.lvl1 .game > #actions, .page.side.lvl1 .game > #spaces{grid-column:1; grid-row:3}
-.page.side.lvl1 .game > .console{grid-column:2; grid-row:1 / span 3; grid-template-columns:1fr; gap:8px; margin-top:2px}
+.page.side.lvl1 .game > .console{grid-column:2; grid-row:1 / span 3; grid-template-columns:1fr; gap:6px; margin-top:2px}
+.page.side.lvl1 .sigb{font-size:16.5px}
+.page.side.lvl1 .sigb .row{grid-template-columns:9ch minmax(0,1fr); gap:6px}
 /* niveau 2 : la scène à gauche, les livres et les outils à droite */
 .page.side.lvl2 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,315px); column-gap:14px; row-gap:8px; align-items:start}
 .page.side.lvl2 .game > .stage{grid-column:1; grid-row:1 / span 3}

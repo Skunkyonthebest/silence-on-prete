@@ -162,4 +162,12 @@ body.night-mode{
 .btn.primary.dark-yes:hover{
   background:linear-gradient(180deg, #ab2652 0%, #6d1534 100%);
 }
+.page.night-mode .l1-bubble{
+  border-color:#7d1b3e;
+  background:linear-gradient(180deg, #241430 0%, #160c1f 100%);
+  box-shadow:3px 3px 0 rgba(6,3,10,.78);
+}
+.page.night-mode .l1-bubble::before{border-top-color:#7d1b3e}
+.page.night-mode .l1-bubble::after{border-top-color:#160c1f}
+
 

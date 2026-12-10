@@ -56,23 +56,23 @@
   <main class="game" id="game">
     <div class="stage" id="stage">
       <canvas id="cv" width="960" height="576" aria-label="Le hall de la médiathèque et la banque d’accueil"></canvas>
-      <div class="m4bubbles l4only" id="m4Bubbles" aria-hidden="true" hidden></div>
-      <div class="banner" id="banner" hidden></div>
-    </div>
-    <div class="d5shelf l5only" id="d5Shelf" aria-label="Ouvrages patrimoniaux à protéger"></div>
-
-    <!-- Niveau 1 : les actions juste sous la scène, puis la demande et le dossier SIGB -->
-    <div class="busyline l1only" id="busyline"><span id="busyLbl">Guichet fermé</span><button class="call" id="btnBoris2" type="button">Appeler Boris</button><div class="busybar"><i id="busyBar"></i></div></div>
-    <div class="actions l1only" id="actions"></div>
-    <div class="actions spaces l1only" id="spaces" hidden></div>
-
-    <section class="console l1only">
-      <div class="dialog" aria-live="polite">
+      <div class="l1-bubble dialog l1only" id="l1Bubble" aria-live="polite" hidden>
         <div class="dlg-head"><span class="nametag" id="dName">Guichet</span><span class="dlg-state" id="dState">Fermé</span></div>
         <p class="speech muted" id="dSpeech">La médiathèque ouvre à 9&#8239;h.</p>
         <div class="chips" id="dChips"></div>
         <p class="hint" id="dHint"></p>
       </div>
+      <div class="m4bubbles l4only" id="m4Bubbles" aria-hidden="true" hidden></div>
+      <div class="banner" id="banner" hidden></div>
+    </div>
+    <div class="d5shelf l5only" id="d5Shelf" aria-label="Ouvrages patrimoniaux à protéger"></div>
+
+    <!-- Niveau 1 : actions juste sous la scène, puis dossier SIGB compact -->
+    <div class="busyline l1only" id="busyline"><span id="busyLbl">Guichet fermé</span><button class="call" id="btnBoris2" type="button">Appeler Boris</button><div class="busybar"><i id="busyBar"></i></div></div>
+    <div class="actions l1only" id="actions"></div>
+    <div class="actions spaces l1only" id="spaces" hidden></div>
+
+    <section class="console l1only">
       <div class="sigb">
         <div class="sigb-bar"><span>SIGB · Circulation</span><span id="sClock">09:00</span></div>
         <div class="sigb-body" id="sBody"></div>

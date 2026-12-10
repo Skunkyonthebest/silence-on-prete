@@ -11,7 +11,7 @@ import { float, fly, later, sendToLost } from './level1-effects.js';
 import { D, G } from './state.js';
 import { randLook } from '../render/level1/characters.js';
 import { weirdLook } from '../render/level1/weird-patrons.js';
-import { banner, dlgBye, dlgIdle, renderChips, renderSigb, setHint, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
+import { banner, dlgBye, dlgIdle, renderChips, renderSigb, setHint, syncL1Bubble, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
 
 export function reset(){
   Object.assign(G, {
@@ -175,7 +175,7 @@ export function arrive(p){
   if (p.weird && !G.weirdTip){ G.weirdTip = true; G.seen[p.type] = true; setHint('Créature de la nuit : sa demande reste classique. Bien servie en Mode Nuit, elle rapporte +75 points !', 'tip'); }
   else if (!G.seen[p.type]){ G.seen[p.type] = true; setHint(TIPS[p.type] || '', 'tip'); } else setHint('', '');
   if (G.netDown && !G.boris) setHint('Panne réseau : appelez Boris (touche B) avant de le servir.', 'warn');
-  renderSigb(); updateHighlight();
+  renderSigb(); updateHighlight(); syncL1Bubble(p);
   // gag : le zombie perd un bras sur le comptoir
   if (p.weird === 'ZOMBIE' && G.state === 'play' && (!G.gagArm || rnd() < .4)){
     later(1.4, () => {

@@ -1,6 +1,7 @@
 // Métamorphose visuelle 16-bit « Monde de la Nuit · Gothique »
 import { H, H1, H4, W, Y1_OFF } from '../../data/level1-config.js';
 import { K_LIB } from '../../data/level2-config.js';
+import { thunder } from '../../engine/audio.js';
 import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { LEVEL, S } from '../../engine/runtime.js';
 import { RM, rnd } from '../../engine/utils.js';
@@ -10,7 +11,21 @@ import { R, ctx } from '../canvas.js';
 
 export function updateNightFx(dt){
   if (COOL.nightFlash > 0) COOL.nightFlash = Math.max(0, COOL.nightFlash - dt * 1.9);
-  if (!isNightMode()) return;
+  if (!isNightMode()){ COOL.bolt = null; return; }
+  // Éclairs d'orage gothiques périodiques derrière les fenêtres (N1 & N2)
+  if (COOL.bolt){
+    COOL.bolt.t -= dt;
+    if (COOL.bolt.t <= 0) COOL.bolt = null;
+  } else {
+    COOL.nextBolt -= dt;
+    if (COOL.nextBolt <= 0){
+      COOL.bolt = { t: .52, dur: .52, sx: .28 + rnd() * .44, side: rnd() < .5 ? -1 : 1 };
+      COOL.nextBolt = 5.5 + rnd() * 6.5;
+      if (!RM && G.state === 'play' && (LEVEL === 1 || LEVEL === 2)){
+        try { thunder(.32); } catch {}
+      }
+    }
+  }
   while (COOL.bats.length < 5){
     const dir = rnd() < .5 ? 1 : -1;
     COOL.bats.push({
@@ -26,6 +41,47 @@ export function updateNightFx(dt){
     b.ph += dt * 7;
     if (b.dir > 0 && b.x > W + 12) b.x = -12;
     if (b.dir < 0 && b.x < -12) b.x = W + 12;
+  }
+}
+
+function boltIntensity(){
+  const b = COOL.bolt;
+  if (!b) return 0;
+  const u = b.t / b.dur;
+  if (u > .64) return 1;
+  if (u > .46) return .25;
+  if (u > .24) return .82;
+  return u / .24 * .3;
+}
+
+function drawWindowLightning(x0, y0, w, h){
+  const inten = boltIntensity();
+  if (inten <= 0) return;
+  const b = COOL.bolt;
+  // Lueur d'orage dans le ciel derrière la fenêtre
+  R(ctx, `rgba(218,224,255,${(inten * (RM ? .2 : .42)).toFixed(3)})`, x0, y0, w, h);
+  if (inten < .35) return;
+  // Éclair pixel art principal en zigzag + 2 ramifications
+  let bx = Math.round(x0 + w * b.sx), by = y0;
+  const stepY = Math.max(4, Math.floor(h / 9));
+  for (let i = 0; i < 9 && by < y0 + h; i++){
+    const dx = ((i % 2 === 0 ? 1 : -1) * (2 + (i % 3))) * b.side;
+    const ny = Math.min(y0 + h, by + stepY);
+    for (let y = by; y < ny; y++){
+      const px = bx + Math.round(dx * (y - by) / Math.max(1, ny - by));
+      R(ctx, 'rgba(176,158,255,.55)', px - 1, y, 3, 1);
+      R(ctx, '#ffffff', px, y, 1, 1);
+    }
+    bx += dx;
+    // Petite branche latérale sur 2 segments
+    if (i === 2 || i === 5){
+      const brDir = i === 2 ? -b.side : b.side;
+      for (let k = 1; k <= 5; k++){
+        R(ctx, 'rgba(190,180,255,.45)', bx + brDir * k, by + k * 2, 2, 1);
+        R(ctx, '#eef2ff', bx + brDir * k, by + k * 2, 1, 1);
+      }
+    }
+    by = ny;
   }
 }
 
@@ -64,6 +120,7 @@ function drawGothicMoonInRect(x0, y0, w, h, cx, cy, rad){
   const drift = RM ? 0 : Math.round((G.clk * 2.4) % (w + 18)) - 12;
   R(ctx, 'rgba(18,12,32,.55)', x0 + drift - 8, cy + Math.floor(rad * .4), 22, 3);
   R(ctx, 'rgba(26,18,44,.45)', x0 + ((drift + 18) % (w + 10)) - 10, cy - Math.floor(rad * .5), 18, 2);
+  drawWindowLightning(x0, y0, w, h);
 }
 
 export function drawNightWindowBg(){
@@ -88,14 +145,12 @@ function drawNightWindows(pulse){
 function drawGothicMist(yBottom, pulse){
   const topY = yBottom - 26;
   ctx.save();
-  // Brume nocturne argent-pourpre rampant lentement au ras du sol
   const mg = ctx.createLinearGradient(0, topY * S, 0, yBottom * S);
   mg.addColorStop(0, 'rgba(42,26,64,0)');
   mg.addColorStop(.52, `rgba(74,52,108,${(.14 + pulse * .05).toFixed(3)})`);
   mg.addColorStop(1, `rgba(168,154,205,${(.18 + pulse * .06).toFixed(3)})`);
   ctx.fillStyle = mg;
   ctx.fillRect(0, topY * S, W * S, 26 * S);
-  // Volutes pixel art de brouillard glissant doucement
   for (let i = 0; i < 6; i++){
     const sp = 5 + (i % 3) * 2.5;
     const mx = RM ? (i * 54) : ((G.clk * sp + i * 58) % (W + 48)) - 24;
@@ -150,7 +205,7 @@ export function drawNightOverlay(){
   ctx.fillStyle = vg;
   ctx.fillRect(0, y0 * S, W * S, ch * S);
   ctx.restore();
-  // 2. Fenêtre clair de lune sur N2
+  // 2. Fenêtre clair de lune + éclairs sur N2
   drawNightWindows(pulse);
   // 3. Faisceaux lune argentée & velours cramoisi pulsés sur le tempo darkwave
   if (!RM){
@@ -159,13 +214,18 @@ export function drawNightOverlay(){
     R(ctx, `rgba(148,26,72,${(.04 + pulse * .06).toFixed(3)})`, s1, y0, 72, ch);
     R(ctx, `rgba(186,198,238,${(.03 + pulse * .05).toFixed(3)})`, s2, y0, 72, ch);
   }
-  // 4. Brume nocturne rampante au ras du sol
+  // 4. Reflet d'éclair dans la salle lorsque la foudre tombe par la fenêtre (N1 & N2)
+  const bi = boltIntensity();
+  if (bi > .1 && (LEVEL === 1 || LEVEL === 2)){
+    R(ctx, `rgba(220,226,255,${(bi * (RM ? .06 : .15)).toFixed(3)})`, 0, y0, W, ch);
+  }
+  // 5. Brume nocturne rampante au ras du sol
   drawGothicMist(yBot, pulse);
-  // 5. Aura lunaire & améthyste autour de la bibliothécaire
+  // 6. Aura lunaire & améthyste autour de la bibliothécaire
   drawGothicHeroAura(pulse);
-  // 6. Chauves-souris gothiques sous le plafond
+  // 7. Chauves-souris gothiques sous le plafond
   drawBats(y0);
-  // 7. Flash doux velours pourpre à l'entrée dans la Nuit
+  // 8. Flash doux velours pourpre à l'entrée dans la Nuit
   if (COOL.nightFlash > 0 && !RM){
     R(ctx, `rgba(138,32,82,${(COOL.nightFlash * .28).toFixed(3)})`, 0, y0, W, ch);
   }

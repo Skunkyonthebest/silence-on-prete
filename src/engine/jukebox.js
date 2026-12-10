@@ -54,6 +54,8 @@ export function coolStop(fromEnd){
 }
 export function coolAnnounceDance(tr){
   COOL.nightFlash = 1;
+  COOL.bolt = { t: .55, dur: .55, sx: .34, side: 1 };
+  COOL.nextBolt = 5.5;
   if (typeof refreshQueueRequestsForNight === 'function') refreshQueueRequestsForNight();
   if (typeof sqSpawnNote === 'function'){
     for (let i = 0; i < 12; i++) sqSpawnNote(45 + rnd() * 230, 56 + rnd() * 64, pick(['#d93860', '#d8cce8', '#cfa86a', '#9c6ec4']));

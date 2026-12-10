@@ -9,6 +9,8 @@ export const COOL = {
   noteCd: 0,
   nightFlash: 0,
   bats: [],
+  bolt: null,
+  nextBolt: 4,
   prevState: null,
   prevOv: null
 };

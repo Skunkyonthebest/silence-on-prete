@@ -1814,6 +1814,8 @@ step: 0,
 noteCd: 0,
 nightFlash: 0,
 bats: [],
+bolt: null,
+nextBolt: 4,
 prevState: null,
 prevOv: null
 };
@@ -2284,7 +2286,20 @@ D5.parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 10, t: 0, dur
 }
 function updateNightFx(dt){
 if (COOL.nightFlash > 0) COOL.nightFlash = Math.max(0, COOL.nightFlash - dt * 1.9);
-if (!isNightMode()) return;
+if (!isNightMode()){ COOL.bolt = null; return; }
+if (COOL.bolt){
+COOL.bolt.t -= dt;
+if (COOL.bolt.t <= 0) COOL.bolt = null;
+} else {
+COOL.nextBolt -= dt;
+if (COOL.nextBolt <= 0){
+COOL.bolt = { t: .52, dur: .52, sx: .28 + rnd() * .44, side: rnd() < .5 ? -1 : 1 };
+COOL.nextBolt = 5.5 + rnd() * 6.5;
+if (!RM && G.state === 'play' && (LEVEL === 1 || LEVEL === 2)){
+try { thunder(.32); } catch {}
+}
+}
+}
 while (COOL.bats.length < 5){
 const dir = rnd() < .5 ? 1 : -1;
 COOL.bats.push({
@@ -2300,6 +2315,42 @@ b.x += b.vx * dt;
 b.ph += dt * 7;
 if (b.dir > 0 && b.x > W + 12) b.x = -12;
 if (b.dir < 0 && b.x < -12) b.x = W + 12;
+}
+}
+function boltIntensity(){
+const b = COOL.bolt;
+if (!b) return 0;
+const u = b.t / b.dur;
+if (u > .64) return 1;
+if (u > .46) return .25;
+if (u > .24) return .82;
+return u / .24 * .3;
+}
+function drawWindowLightning(x0, y0, w, h){
+const inten = boltIntensity();
+if (inten <= 0) return;
+const b = COOL.bolt;
+R(ctx, `rgba(218,224,255,${(inten * (RM ? .2 : .42)).toFixed(3)})`, x0, y0, w, h);
+if (inten < .35) return;
+let bx = Math.round(x0 + w * b.sx), by = y0;
+const stepY = Math.max(4, Math.floor(h / 9));
+for (let i = 0; i < 9 && by < y0 + h; i++){
+const dx = ((i % 2 === 0 ? 1 : -1) * (2 + (i % 3))) * b.side;
+const ny = Math.min(y0 + h, by + stepY);
+for (let y = by; y < ny; y++){
+const px = bx + Math.round(dx * (y - by) / Math.max(1, ny - by));
+R(ctx, 'rgba(176,158,255,.55)', px - 1, y, 3, 1);
+R(ctx, '#ffffff', px, y, 1, 1);
+}
+bx += dx;
+if (i === 2 || i === 5){
+const brDir = i === 2 ? -b.side : b.side;
+for (let k = 1; k <= 5; k++){
+R(ctx, 'rgba(190,180,255,.45)', bx + brDir * k, by + k * 2, 2, 1);
+R(ctx, '#eef2ff', bx + brDir * k, by + k * 2, 1, 1);
+}
+}
+by = ny;
 }
 }
 function drawGothicMoonInRect(x0, y0, w, h, cx, cy, rad){
@@ -2332,6 +2383,7 @@ R(ctx, '#d8d0e8', cx - 1, cy + 3, 2, 1);
 const drift = RM ? 0 : Math.round((G.clk * 2.4) % (w + 18)) - 12;
 R(ctx, 'rgba(18,12,32,.55)', x0 + drift - 8, cy + Math.floor(rad * .4), 22, 3);
 R(ctx, 'rgba(26,18,44,.45)', x0 + ((drift + 18) % (w + 10)) - 10, cy - Math.floor(rad * .5), 18, 2);
+drawWindowLightning(x0, y0, w, h);
 }
 function drawNightWindowBg(){
 if (!isNightMode()) return;
@@ -2414,6 +2466,10 @@ const s1 = Math.round((Math.sin(G.clk * .95) * .5 + .5) * (W - 72));
 const s2 = Math.round((Math.cos(G.clk * .75) * .5 + .5) * (W - 72));
 R(ctx, `rgba(148,26,72,${(.04 + pulse * .06).toFixed(3)})`, s1, y0, 72, ch);
 R(ctx, `rgba(186,198,238,${(.03 + pulse * .05).toFixed(3)})`, s2, y0, 72, ch);
+}
+const bi = boltIntensity();
+if (bi > .1 && (LEVEL === 1 || LEVEL === 2)){
+R(ctx, `rgba(220,226,255,${(bi * (RM ? .06 : .15)).toFixed(3)})`, 0, y0, W, ch);
 }
 drawGothicMist(yBot, pulse);
 drawGothicHeroAura(pulse);
@@ -9091,6 +9147,8 @@ if ($('coolMenu') && !$('coolMenu').hidden) coolRenderMenu();
 }
 function coolAnnounceDance(tr){
 COOL.nightFlash = 1;
+COOL.bolt = { t: .55, dur: .55, sx: .34, side: 1 };
+COOL.nextBolt = 5.5;
 if (typeof refreshQueueRequestsForNight === 'function') refreshQueueRequestsForNight();
 if (typeof sqSpawnNote === 'function'){
 for (let i = 0; i < 12; i++) sqSpawnNote(45 + rnd() * 230, 56 + rnd() * 64, pick(['#d93860', '#d8cce8', '#cfa86a', '#9c6ec4']));

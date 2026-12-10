@@ -8,6 +8,7 @@ import { RM, rnd } from '../../engine/utils.js';
 import { agentState } from '../../entities/level1-patrons.js';
 import { COOL, D5, G, P3 } from '../../entities/state.js';
 import { R, ctx } from '../canvas.js';
+import { drawNightFloorHand } from './night-hand.js';
 
 export function updateNightFx(dt){
   if (COOL.nightFlash > 0) COOL.nightFlash = Math.max(0, COOL.nightFlash - dt * 1.9);
@@ -219,8 +220,9 @@ export function drawNightOverlay(){
   if (bi > .1 && (LEVEL === 1 || LEVEL === 2)){
     R(ctx, `rgba(220,226,255,${(bi * (RM ? .06 : .15)).toFixed(3)})`, 0, y0, W, ch);
   }
-  // 5. Brume nocturne rampante au ras du sol
+  // 5. Brume nocturne rampante au ras du sol + main gothique sortant du plancher
   drawGothicMist(yBot, pulse);
+  drawNightFloorHand();
   // 6. Aura lunaire & améthyste autour de la bibliothécaire
   drawGothicHeroAura(pulse);
   // 7. Chauves-souris gothiques sous le plafond

@@ -53,7 +53,7 @@ export function kShh(){
   if (G.state !== 'play') return;
   if (K.shhCharge < 1){ float('Pas encore…', 160, 60, P.paper, 5); return; }
   const aura = getAuraInfo().level;
-  K.freeze = K_FREEZE + aura * .7; K.shhCharge = 0; K.ghostX = 330; K.shhUsed++; SFX.shush(); K.nextCaw = Math.min(K.nextCaw, .9);
+  K.freeze = K_FREEZE + aura * .7; K.shhCharge = 0; K.ghostX = 330; K.ghostHit = false; K.shhUsed++; SFX.shush(); K.nextCaw = Math.min(K.nextCaw, .9);
   if (aura >= 1){
     let shown = 0;
     for (const k of K.kids){

@@ -166,5 +166,32 @@ export function sqTryClickCanvas(e){
       return true;
     }
   }
+  // 5. Fantômes cliquables (N1, N2, N3) -> points pour le pouvoir Necronomicon !
+  const hitGhost = (gx, gy, label) => {
+    sqSfxPower();
+    sqSpawnAsh(gx, gy + 6, 16, ['#9cf07c', '#cfe6ff', '#7ac8ff', '#4b8a58']);
+    if (LEVEL === 1) G.score += 30; else if (LEVEL === 2) K.score += 30; else if (LEVEL === 3) Q.score += 30;
+    if (!sqProgress('necro', gx, gy - 6, label)){
+      if (SQ.necroCd > 0) SQ.necroCd = Math.max(0, SQ.necroCd - 5);
+      float('Fantôme +30 · 📖', clamp(gx, 52, W - 52), Math.max(18, gy - 6), '#9cf07c', 5.2);
+    }
+    return true;
+  };
+  if (LEVEL === 1 && G.ghost && !G.ghost.necroHit){
+    const gx = G.ghost.x + 6, gy = 63 + Math.sin(G.clk * 2) * 3;
+    if (Math.abs(x - gx) <= pad + 4 && Math.abs(y - gy) <= pad + 4){ G.ghost.necroHit = true; return hitGhost(gx, gy, 'Fantôme !'); }
+  }
+  if (LEVEL === 2){
+    if (K.ghostX !== null && !K.ghostHit && Math.abs(x - (K.ghostX + 6)) <= pad + 6 && Math.abs(y - 63) <= pad + 6){
+      K.ghostHit = true; return hitGhost(K.ghostX + 6, 63, 'Fantôme !');
+    }
+    if (K.ghostX === null) K.ghostHit = false;
+    const fk = (K.kids || []).find(k => k.kind === 'FANTOME' && !k._sqGhost && Math.abs(x - k.x) <= pad + 2 && Math.abs(y - (k.y - 9)) <= pad + 2);
+    if (fk){ fk._sqGhost = true; return hitGhost(fk.x, fk.y - 12, 'Petit fantôme !'); }
+  }
+  if (LEVEL === 3 && Q.ghosts){
+    const qg = Q.ghosts.find(g => g.mode !== 'home' && !g._sqGhost && Math.abs(x - (g.x * 8 + 4)) <= pad + 2 && Math.abs(y - (g.y * 8 + 4)) <= pad + 2);
+    if (qg){ qg._sqGhost = true; return hitGhost(qg.x * 8 + 4, qg.y * 8 + 2, 'Fantôme du sous-sol !'); }
+  }
   return false;
 }

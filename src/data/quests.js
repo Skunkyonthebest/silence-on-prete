@@ -15,7 +15,7 @@ export const SIDE_QUESTS = [
   {
     id: 'necro', icon: '📖', title: 'Malédiction du Necronomicon', goal: 5, power: 'necro',
     powerName: '📖 Malédiction Zombie',
-    clue: 'Cliquez 5 fois sur le Necronomicon (N1) ou les grimoires lumineux cachés (N2, N5).',
+    clue: 'Cliquez 5 fois sur le Necronomicon (N1), les fantômes qui apparaissent (N1, N2, N3) ou les grimoires lumineux cachés (N2, N5).',
     desc: 'Pouvoir ACTIF (bouton 📖 Necro ou touche N · recharge 40 s, déclenché dès le 5e clic !) : transforme tous les usagers à l’écran en zombies qui s’arrêtent net et tombent en poussière ! (+ passifs : chariot 2× plus rapide N1, Chuuut ! +35 % N2, double jet permanent N5).'
   }
 ];

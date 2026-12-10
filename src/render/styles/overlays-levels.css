@@ -156,11 +156,12 @@ kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5p
   .page.side.lvl1 #spaces{grid-template-columns:repeat(3,minmax(0,1fr))}
   .page.side.lvl1 #spaces .back{grid-column:1/-1}
 }
-.page.side.lvl1 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(225px,265px); column-gap:10px; row-gap:5px; align-items:start}
+.page.side.lvl1 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(225px,265px); column-gap:10px; row-gap:4px; align-items:start}
 .page.side.lvl1 .game > .stage{grid-column:1; grid-row:1}
 .page.side.lvl1 .game > .busyline{grid-column:1; grid-row:2; margin-top:6px}
-.page.side.lvl1 .game > #actions, .page.side.lvl1 .game > #spaces{grid-column:1; grid-row:3}
-.page.side.lvl1 .game > .console{grid-column:2; grid-row:1 / span 3; grid-template-columns:1fr; gap:6px; margin-top:2px}
+.page.side.lvl1 .game > .l1-hint{grid-column:1; grid-row:3}
+.page.side.lvl1 .game > #actions, .page.side.lvl1 .game > #spaces{grid-column:1; grid-row:4}
+.page.side.lvl1 .game > .console{grid-column:2; grid-row:1 / span 4; grid-template-columns:1fr; gap:6px; margin-top:2px}
 .page.side.lvl1 .sigb{font-size:16.5px}
 .page.side.lvl1 .sigb .row{grid-template-columns:9ch minmax(0,1fr); gap:6px}
 /* niveau 2 : la scène à gauche, les livres et les outils à droite */

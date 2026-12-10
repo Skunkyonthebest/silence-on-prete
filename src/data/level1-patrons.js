@@ -1,37 +1,37 @@
 export const LINES = {
-  PRET: ['Bonjour ! Je voudrais emprunter ces documents.', 'Je prends ceux-là, s’il vous plaît.', 'C’est pour emprunter, merci !', 'Je peux emprunter ces livres ?', 'Bonjour, un prêt s’il vous plaît.'],
-  RETOUR: ['Bonjour, je vous rends ça.', 'C’est pour un retour.', 'Je rapporte mes livres, merci !', 'J’ai fini ces BD, je les rends.', 'Un retour, s’il vous plaît !'],
-  RETOUR_PRET: ['Je rends ceux-là et j’emprunte ceux-ci.', 'Un retour et un prêt, s’il vous plaît.', 'Je vous rends ça, et je repars avec ça !'],
-  INSCR: ['Bonjour, je voudrais m’inscrire.', 'Je viens d’emménager, je peux avoir une carte ?', 'Comment on fait pour s’abonner ?', 'C’est ici pour s’inscrire ?'],
-  INSCR_PRET: ['C’est ma première fois ici, je voudrais emprunter ce livre.', 'Je n’ai pas encore de carte, mais j’aimerais emprunter ça.'],
-  RENOUV: ['Ma carte arrive à échéance, je peux la renouveler ?', 'Je voudrais renouveler mon abonnement.', 'On m’a dit que ma carte avait expiré…'],
-  RESA: ['On m’a prévenu qu’un livre m’attendait.', 'J’ai reçu un SMS pour une réservation.', 'Je viens chercher ma réservation.'],
-  RESA_RETOUR: ['Je rends ça, et je viens chercher ma réservation.', 'Un retour, et j’ai une réservation qui m’attend !']
+  PRET: ['J’emprunte ces livres.', 'Je prends ceux-là !', 'Pour emprunter, merci !', 'Un prêt, s’il vous plaît.'],
+  RETOUR: ['Je vous rends ça.', 'C’est pour un retour.', 'Je rapporte mes livres !', 'Un retour, merci !'],
+  RETOUR_PRET: ['Je rends ça et j’emprunte ça.', 'Un retour et un prêt !', 'Retour ici, prêt là !'],
+  INSCR: ['Je voudrais m’inscrire.', 'Je peux avoir une carte ?', 'C’est ici pour s’abonner ?'],
+  INSCR_PRET: ['Je m’inscris pour emprunter ça.', 'Pas de carte, je veux emprunter ce livre.'],
+  RENOUV: ['Ma carte expire, à renouveler ?', 'Je renouvelle mon abonnement.', 'Ma carte a expiré…'],
+  RESA: ['J’ai une réservation.', 'SMS reçu pour ma réservation.', 'Je viens chercher ma résa.'],
+  RESA_RETOUR: ['Je rends ça + ma réservation !', 'Un retour et ma réservation.']
 };
 LINES.EXPIRE_PRET = LINES.PRET;
 export const ASK = {
-  JEUNESSE: ['Mon fils de 5 ans veut des histoires de dinosaures.', 'Vous avez des albums pour les tout-petits ?', 'Où se passe l’heure du conte ?', 'Je cherche des romans pour ma fille de 10 ans.'],
-  BD: ['Où sont les mangas ?', 'Je cherche le dernier tome d’une série de BD.', 'Vous avez des romans graphiques ?', 'Les comics, c’est par où ?'],
-  MUSIQUE: ['Je voudrais emprunter des DVD.', 'Vous avez des vinyles ?', 'Je cherche des partitions de piano.', 'Où sont les CD de jazz ?'],
-  PRESSE: ['Vous avez le journal d’aujourd’hui ?', 'Je cherche un magazine de jardinage.', 'Où peut-on lire la presse locale ?', 'Vous êtes abonnés à des revues de cuisine ?'],
-  PATRIMOINE: ['Je voudrais consulter un vieux plan de la ville.', 'Vous avez des cartes postales anciennes d’Alsace ?', 'Je fais ma généalogie, où chercher ?', 'On peut voir des manuscrits anciens ?'],
-  NUMERIQUE: ['Je dois imprimer mon billet de train.', 'Je voudrais utiliser un ordinateur.', 'C’est quoi, le code du wifi ?', 'Vous proposez des ateliers d’initiation à l’informatique ?']
+  JEUNESSE: ['Des livres de dinosaures ?', 'Des albums tout-petits ?', 'Où est l’heure du conte ?', 'Des romans jeunesse ?'],
+  BD: ['Où sont les mangas ?', 'Le dernier tome de cette BD ?', 'Vous avez des comics ?'],
+  MUSIQUE: ['Où sont les DVD ?', 'Vous avez des vinyles ?', 'Des partitions de piano ?', 'Où sont les CD de jazz ?'],
+  PRESSE: ['Le journal du jour ?', 'Un magazine de jardinage ?', 'Où est la presse locale ?'],
+  PATRIMOINE: ['Un vieux plan de la ville ?', 'Cartes postales d’Alsace ?', 'Où faire sa généalogie ?', 'Des manuscrits anciens ?'],
+  NUMERIQUE: ['Imprimer mon billet de train ?', 'Un ordinateur libre ?', 'Le code du wifi ?', 'Ateliers informatique ?']
 };
 export const TIPS = {
-  PRET: 'Astuce : il veut emprunter. Cliquez sur Prêt (touche 1).',
-  RETOUR: 'Astuce : un retour, touche 2. Les documents partent sur le chariot.',
-  ORIENT: 'Astuce : une question. Cliquez sur Orienter (touche 6), puis choisissez l’espace.',
-  INSCR: 'Astuce : pas encore de carte ? Inscription (touche 3).',
-  INSCR_PRET: 'Nouveau lecteur qui veut emprunter : inscrivez-le d’abord, puis faites le prêt.',
-  EXPIRE_PRET: 'Nouveau cas : vérifiez bien la validité de la carte dans le SIGB !',
-  RENOUV: 'Astuce : pour renouveler une carte, Réabonnement (touche 4).',
-  RESA: 'Astuce : une réservation l’attend dans les casiers. Réservation (touche 5).',
-  RETOUR_PRET: 'Deux demandes à la fois : faites le retour et le prêt.',
-  RESA_RETOUR: 'Deux demandes : le retour, puis la réservation.'
+  PRET: 'Astuce : il veut emprunter → Prêt (touche 1).',
+  RETOUR: 'Astuce : retour → Retour (touche 2).',
+  ORIENT: 'Astuce : question → Orienter (touche 6), puis l’espace.',
+  INSCR: 'Astuce : pas de carte → Inscription (touche 3).',
+  INSCR_PRET: 'Nouveau lecteur : Inscription (3), puis Prêt (1).',
+  EXPIRE_PRET: 'Vérifiez la validité de la carte dans le SIGB !',
+  RENOUV: 'Astuce : carte expirée → Réabonnement (touche 4).',
+  RESA: 'Astuce : livre en casier → Réservation (touche 5).',
+  RETOUR_PRET: 'Deux actions : Retour (2) puis Prêt (1).',
+  RESA_RETOUR: 'Deux actions : Retour (2) puis Réservation (5).'
 };
-export const REACT = ['Euh… ce n’est pas ce que j’ai demandé.', 'Pardon ? Je crois qu’on s’est mal compris.', 'Hmm, non, ce n’est pas ça…', 'Vous êtes sûr ?'];
-export const THANKS = ['Merci, bonne journée !', 'Parfait, merci !', 'Super, à bientôt !', 'Merci beaucoup !', 'Génial, merci !'];
-export const ANGRY = ['Bon, je reviendrai… ou pas !', 'C’est trop long, j’abandonne.', 'Je vais écrire au maire !', 'Tant pis, j’ai autre chose à faire.'];
+export const REACT = ['Euh… ce n’est pas ça.', 'On s’est mal compris…', 'Hmm, non…', 'Vous êtes sûr ?'];
+export const THANKS = ['Merci, bonne journée !', 'Parfait, merci !', 'Super, à bientôt !', 'Merci !'];
+export const ANGRY = ['Je reviendrai… ou pas !', 'Trop long, j’abandonne.', 'J’écris au maire !'];
 export const NAMES = ['Muller', 'Schmitt', 'Meyer', 'Weber', 'Klein', 'Wagner', 'Fischer', 'Kieffer', 'Haas', 'Zimmermann', 'Martin', 'Bernard', 'Dubois', 'Petit', 'Nguyen', 'Benali', 'Diallo', 'Rossi', 'Da Silva', 'Yilmaz', 'Durand', 'Lefèvre', 'Koch', 'Hartmann', 'Roth', 'Gerber', 'Bauer', 'Moreau', 'Garcia', 'Kaya'];
 export const TITLES = ['Germinal', 'Madame Bovary', 'Les Misérables', 'Candide', 'Bel-Ami', 'Notre-Dame de Paris', 'Le Comte de Monte-Cristo', 'Vingt mille lieues sous les mers', 'Cuisine alsacienne facile', 'Excel sans larmes', 'Atlas des oiseaux d’Alsace',
   'Histoires extraordinaires', 'Le Corbeau', 'Le Chat noir', 'La Chute de la maison Usher', 'L’Appel de Cthulhu', 'Les Montagnes hallucinées', 'Frankenstein ou le Prométhée moderne', 'Le Necronomicon (exemplaire unique)'];
@@ -44,50 +44,50 @@ export const WEIRD = {
     note: 'Remarque : a collé des autocollants sur la borne de prêt.',
     thanks: ['Merci, t’es au top !', 'Nickel, merci !'], angry: ['Pfff, trop long, je me casse !'],
     reqs: [
-      { type: 'ORIENT', space: 'MUSIQUE', line: 'Salut ! Vous avez des vinyles de punk, ou que du jazz ?' },
-      { type: 'RETOUR', line: 'J’rends ça. Il est un peu corné, mais il a vécu, hein !' },
-      { type: 'PRET', line: 'J’prends ces BD. Et vite, j’ai un concert ce soir !' },
-      { type: 'EXPIRE_PRET', line: 'Allez, j’emprunte ça. Ma carte ? Ouais, elle marche, t’inquiète.' },
-      { type: 'ORIENT', space: 'NUMERIQUE', line: 'Faut que j’imprime les affiches de mon groupe, c’est où ?' }
+      { type: 'ORIENT', space: 'MUSIQUE', line: 'Des vinyles de punk ?' },
+      { type: 'RETOUR', line: 'J’rends ça, il a vécu !' },
+      { type: 'PRET', line: 'J’prends ces BD, vite !' },
+      { type: 'EXPIRE_PRET', line: 'J’emprunte ça. Ma carte passe !' },
+      { type: 'ORIENT', space: 'NUMERIQUE', line: 'Où imprimer mes affiches ?' }
     ]
   },
   MUMMY: {
     names: ['Nefer-Ânkh', 'Ramosé-Hotep', 'Ânkh-Isis'], speed: 20, patience: 2.2,
     intro: 'Une momie entre… très lentement.',
     note: 'Remarque : dernière visite sous le Nouvel Empire.',
-    thanks: ['Merci. Je repasserai dans mille ans.', 'Que les dieux vous bénissent.'], angry: ['Que la malédiction s’abatte sur ce guichet !'],
+    thanks: ['À dans mille ans !', 'Merci !'], angry: ['Malédiction sur ce guichet !'],
     books: ['#d9c48a', '#c9b070', '#e0d09a'],
     reqs: [
-      { type: 'RETOUR', line: 'Je rapporte ce papyrus… avec quelques siècles de retard.' },
-      { type: 'EXPIRE_PRET', line: 'Je voudrais emprunter ces livres d’égyptologie. Pour vérifier deux ou trois détails.', dateTxt: '1323 av. J.-C.' },
-      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Où sont vos manuscrits anciens ? J’en ai connu certains tout neufs.' },
-      { type: 'INSCR', line: 'Je voudrais m’inscrire. Adresse : Vallée des Rois, tombe n° 7.' }
+      { type: 'RETOUR', line: 'Je rends ce papyrus… en retard.' },
+      { type: 'EXPIRE_PRET', line: 'J’emprunte ces livres d’égyptologie.', dateTxt: '1323 av. J.-C.' },
+      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Où sont vos manuscrits anciens ?' },
+      { type: 'INSCR', line: 'Inscription : Vallée des Rois, tombe 7.' }
     ]
   },
   ZOMBIE: {
     names: ['M. Durand (feu)', 'Mme Klein (feue)', 'M. Roth (ex-vivant)'], speed: 18, patience: 2.2,
     intro: 'Un zombie traîne des pieds vers l’accueil.',
     note: 'Remarque : lecteur déclaré décédé. Il a l’air d’aller bien.',
-    thanks: ['Grrr… merci…', 'Mmmh… gentil… humain…'], angry: ['GRRRAAAAH !'],
+    thanks: ['Grrr… merci…', 'Mmmh… gentil…'], angry: ['GRRRAAAAH !'],
     reqs: [
-      { type: 'RETOUR', line: 'Grrraaa… rendre… livres…' },
-      { type: 'PRET', line: 'Mmmh… emprunter… cerv… euh… livres.' },
-      { type: 'ORIENT', space: 'NUMERIQUE', line: 'Brrraaa… wiii… fiii…' },
-      { type: 'ORIENT', space: 'JEUNESSE', line: 'Grrr… histoires… pour… petits… zombies…' },
-      { type: 'RENOUV', line: 'Aaargh… carte… morte… comme… moi…' }
+      { type: 'RETOUR', line: 'Grrr… rendre… livres…' },
+      { type: 'PRET', line: 'Mmmh… emprunter… livres…' },
+      { type: 'ORIENT', space: 'NUMERIQUE', line: 'Brrr… wiii… fiii…' },
+      { type: 'ORIENT', space: 'JEUNESSE', line: 'Grrr… contes… petits zombies…' },
+      { type: 'RENOUV', line: 'Aaargh… carte… morte…' }
     ]
   },
   CREATURE: {
     names: ['La créature'], sigbName: 'SANS NOM', speed: 32, patience: 1.4,
     intro: 'Orage ! La créature de Frankenstein entre.',
     note: 'Remarque : aucun nom connu. Arrivée d’Ingolstadt.',
-    thanks: ['Merci. Vous êtes la première personne à me sourire.', 'Merci. Ces livres seront mes amis.'], angry: ['Même ici, on me rejette…'],
+    thanks: ['Merci pour votre sourire.', 'Ces livres seront mes amis.'], angry: ['Même ici, on me rejette…'],
     reqs: [
-      { type: 'PRET', borrow: 3, line: 'Bonjour. J’aimerais emprunter Le Paradis perdu, les Vies de Plutarque et Les Souffrances du jeune Werther.' },
-      { type: 'INSCR', line: 'Je n’ai pas de nom. Puis-je tout de même m’inscrire ?' },
-      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Possédez-vous les écrits de Cornelius Agrippa ? Mon créateur les lisait.' },
-      { type: 'RETOUR', line: 'Je vous rends ce livre. Il m’a appris ce qu’est la solitude.' },
-      { type: 'INSCR_PRET', line: 'Je n’ai ni nom ni carte, mais je voudrais emprunter ce traité sur l’électricité.' }
+      { type: 'PRET', borrow: 3, line: 'J’emprunte Le Paradis perdu et Werther.' },
+      { type: 'INSCR', line: 'Puis-je m’inscrire sans nom ?' },
+      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Avez-vous Cornelius Agrippa ?' },
+      { type: 'RETOUR', line: 'Je rends ce livre sur la solitude.' },
+      { type: 'INSCR_PRET', line: 'Je m’inscris pour ce traité électrique.' }
     ]
   },
   VAMPIRE: {
@@ -97,11 +97,11 @@ export const WEIRD = {
     thanks: ['Délicieusement efficace… à minuit !', 'Merci, créature de bon goût.'], angry: ['Je vais boire… un autre catalogue !'],
     books: ['#8a1226', '#26142e', '#d6285a'],
     reqs: [
-      { type: 'PRET', line: 'Bonsoir… Je voudrais emprunter Salem et Le Horla avant l’aube.' },
-      { type: 'RETOUR', line: 'Je rapporte Les Livres de sang… délicieusement saignant.' },
-      { type: 'EXPIRE_PRET', line: 'Je prends Le Masque de la Mort Rouge. Ma carte date de 1476, c’est encore bon ?', dateTxt: '1476' },
-      { type: 'ORIENT', space: 'MUSIQUE', line: 'Où rangez-vous le DVD de Hellraiser et vos vinyles gothiques ?' },
-      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Avez-vous une édition ancienne des Histoires extraordinaires ?' }
+      { type: 'PRET', line: 'J’emprunte Salem et Le Horla avant l’aube.' },
+      { type: 'RETOUR', line: 'Je rapporte Les Livres de sang… délicieux.' },
+      { type: 'EXPIRE_PRET', line: 'Je prends Le Masque de la Mort Rouge. Ma carte de 1476 passe ?', dateTxt: '1476' },
+      { type: 'ORIENT', space: 'MUSIQUE', line: 'Où est le DVD de Hellraiser ?' },
+      { type: 'ORIENT', space: 'PATRIMOINE', line: 'Avez-vous une vieille édition des Histoires extraordinaires ?' }
     ]
   },
   WEREWOLF: {
@@ -111,10 +111,10 @@ export const WEIRD = {
     thanks: ['Aouuuuh ! Merci, super service !', 'Grrr… trop cool cette ambiance !'], angry: ['GRRR ! Trop d’attente, je file hurler ailleurs !'],
     reqs: [
       { type: 'PRET', line: 'Aouuuh ! J’emprunte Peur bleue et L’Arrache-cœur !' },
-      { type: 'RETOUR', line: 'Je rends Le Cauchemar d’Innsmouth… désolé pour les traces de crocs.' },
-      { type: 'ORIENT', space: 'BD', line: 'Vous avez les adaptations BD des Montagnes hallucinées ou de Hellraiser ?' },
-      { type: 'RENOUV', line: 'Grrr… j’ai mangé ma carte en lisant Simetierre, il faut la renouveler !' },
-      { type: 'INSCR_PRET', line: 'Nouveau dans la meute ! Je m’inscris pour emprunter Cabal !' }
+      { type: 'RETOUR', line: 'Je rends Le Cauchemar d’Innsmouth… désolé pour les crocs.' },
+      { type: 'ORIENT', space: 'BD', line: 'Où sont les BD des Montagnes hallucinées ?' },
+      { type: 'RENOUV', line: 'J’ai mangé ma carte en lisant Simetierre, à renouveler !' },
+      { type: 'INSCR_PRET', line: 'Je m’inscris pour emprunter Cabal !' }
     ]
   }
 };
@@ -124,82 +124,82 @@ export const NIGHT_CREATURES = ['VAMPIRE', 'WEREWOLF', 'MUMMY', 'CREATURE', 'ZOM
 /* ---------- Demandes 100 % œuvres fantastiques & horreur (Dark Library) ---------- */
 export const NIGHT_LINES = {
   PRET: [
-    'Bonsoir… je voudrais emprunter Shining et Simetierre.',
-    'Je prends Les Livres de sang et le DVD de Hellraiser !',
-    'Je peux emprunter La Chute de la maison Usher et Le Chat noir ?',
-    'Un prêt pour L’Appel de Cthulhu et Les Montagnes hallucinées, merci !',
-    'Je voudrais emprunter Le Horla et L’Écume des jours.',
-    'Je prends Ça et L’Arrache-cœur, s’il vous plaît !'
+    'J’emprunte Shining et Simetierre.',
+    'Je prends Les Livres de sang et Hellraiser !',
+    'Un prêt : La Chute de la maison Usher et Le Chat noir.',
+    'J’emprunte L’Appel de Cthulhu, merci !',
+    'Je prends Le Horla et L’Écume des jours.',
+    'J’emprunte Ça et L’Arrache-cœur !'
   ],
   RETOUR: [
-    'Je rapporte Shining et Carrie… impossible de fermer l’œil de la nuit !',
-    'C’est pour un retour : le DVD de Hellraiser m’a glacé le sang.',
-    'Je vous rends Le Horla et La Main d’écorché avant minuit.',
-    'J’ai fini L’Appel de Cthulhu et La Couleur tombée du ciel !',
-    'Je rapporte Le Cœur révélateur et J’irai cracher sur vos tombes.'
+    'Je rapporte Shining et Carrie…',
+    'Retour : le DVD de Hellraiser !',
+    'Je rends Le Horla et La Main d’écorché.',
+    'Retour : L’Appel de Cthulhu !',
+    'Je rends Le Cœur révélateur et J’irai cracher sur vos tombes.'
   ],
   RETOUR_PRET: [
     'Je rends Misery et j’emprunte Cabal !',
-    'Je rapporte Le Horla et je repars avec L’Écume des jours.',
-    'Un retour pour Les Montagnes hallucinées, et j’emprunte Histoires extraordinaires !'
+    'Je rends Le Horla, je prends L’Écume des jours.',
+    'Retour Les Montagnes hallucinées, prêt Histoires extraordinaires !'
   ],
   INSCR: [
-    'Bonsoir, je veux m’inscrire pour lire tout Stephen King et Clive Barker !',
-    'On m’a dit que vous aviez plein de classiques fantastiques : je peux m’abonner ?',
-    'Je voudrais une carte pour emprunter Le Horla, Shining et L’Écume des jours.'
+    'Je veux m’inscrire pour lire tout Stephen King !',
+    'Je peux m’abonner pour vos romans fantastiques ?',
+    'Une carte pour emprunter Le Horla et Shining ?'
   ],
   INSCR_PRET: [
-    'Première visite : je voudrais m’inscrire et emprunter Le Chat noir.',
-    'Je n’ai pas encore de carte, mais il me faut absolument Christine !',
-    'Je peux m’abonner pour emprunter L’Herbe rouge et La Main d’écorché ?'
+    'Je m’inscris pour emprunter Le Chat noir.',
+    'Pas de carte, mais il me faut Christine !',
+    'Abonnement + prêt pour L’Herbe rouge !'
   ],
   RENOUV: [
-    'Ma carte a expiré… je voudrais la renouveler pour finir Ça !',
-    'Je viens réabonner mon dossier : j’ai encore Les Livres de sang à dévorer.',
-    'Pouvez-vous renouveler ma carte ? Je veux relire Boris Vian et Edgar Poe !'
+    'Carte expirée… à renouveler pour finir Ça !',
+    'Je réabonne mon dossier pour Les Livres de sang.',
+    'Renouvellement de carte pour relire Boris Vian !'
   ],
   RESA: [
-    'On m’a prévenu que ma réservation m’attendait dans les casiers.',
-    'J’ai reçu un SMS pour le DVD de Hellraiser mis de côté !',
-    'Je viens chercher ma réservation fantastique.'
+    'Je viens chercher ma réservation.',
+    'J’ai réservé le DVD de Hellraiser !',
+    'Une réservation m’attend dans les casiers.'
   ],
   RESA_RETOUR: [
-    'Je rends Carrie et je viens chercher ma réservation !',
-    'Un retour pour L’Arrache-cœur, et j’ai une réservation qui m’attend.'
+    'Je rends Carrie et je prends ma réservation !',
+    'Retour L’Arrache-cœur + ma réservation.'
   ]
 };
 NIGHT_LINES.EXPIRE_PRET = NIGHT_LINES.PRET;
 
 export const NIGHT_ASK = {
   JEUNESSE: [
-    'Vous avez des contes fantastiques jeunesse ou Les Yeux du dragon ?',
-    'Où sont vos albums de fantômes et vos récits étranges pour enfants ?',
-    'Je cherche un premier roman fantastique pour initier ma fille à l’étrange.'
+    'Vous avez Les Yeux du dragon pour ma fille ?',
+    'Où sont les albums de fantômes jeunesse ?',
+    'Des contes étranges pour enfants ?'
   ],
   BD: [
-    'Où sont les mangas adaptés de Lovecraft et les comics Hellraiser ?',
-    'Je cherche la BD adaptée de L’Écume des jours ou du Horla !',
-    'Avez-vous des romans graphiques adaptés du Corbeau ou de La Chute de la maison Usher ?'
+    'Où sont les mangas Lovecraft et comics Hellraiser ?',
+    'Où est la BD de L’Écume des jours ou du Horla ?',
+    'Des BD adaptées du Corbeau ?'
   ],
   MUSIQUE: [
-    'Où sont les DVD de Shining, Christine, Hellraiser et Candyman ?',
-    'Vous avez les films La Chute de la maison Usher et Re-Animator ?',
-    'Je cherche la BO de L’Écume des jours et vos disques de Boris Vian !'
+    'Où sont les DVD de Shining, Christine et Hellraiser ?',
+    'Vous avez les films Re-Animator et Candyman ?',
+    'Où sont la BO de L’Écume des jours et Boris Vian ?'
   ],
   PRESSE: [
-    'Vous avez le hors-série de Mad Movies sur le cinéma d’horreur ?',
-    'Où sont les revues spécialisées en littérature fantastique ?',
-    'Avez-vous le dernier numéro de L’Écran Fantastique ?'
+    'Vous avez le dernier Mad Movies ?',
+    'Où sont vos revues fantastiques ?',
+    'Avez-vous L’Écran Fantastique ?'
   ],
   PATRIMOINE: [
-    'Peut-on consulter une édition ancienne du Horla ou des Histoires extraordinaires ?',
-    'Où sont vos éditions rares de L’Écume des jours et vos vieux grimoires ?',
-    'Avez-vous dans le fonds ancien les premières traductions de Poe par Baudelaire ?'
+    'Une édition ancienne du Horla ?',
+    'Où sont les vieilles éditions de L’Écume des jours ?',
+    'Avez-vous Poe traduit par Baudelaire ?'
   ],
   NUMERIQUE: [
-    'Vos postes donnent-ils accès à la VOD pour voir Shining, Hellraiser ou The Mist ?',
-    'Je voudrais lire en ligne Le Horla, Le Chat noir et L’Appel de Cthulhu en ebook !',
-    'Où utiliser un ordinateur pour faire des recherches sur le cinéma fantastique ?'
+    'Peut-on voir Shining ou The Mist en VOD ?',
+    'Où lire Le Horla et Cthulhu en ebook ?',
+    'Un PC pour chercher des films fantastiques ?'
   ]
 };
 

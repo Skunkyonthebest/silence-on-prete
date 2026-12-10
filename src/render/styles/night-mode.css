@@ -130,9 +130,9 @@ body.night-mode{
   background:linear-gradient(90deg, #8e2448, #cfa86a);
 }
 .page.night-mode .banner{
-  background:linear-gradient(180deg, #2d1228 0%, #160a18 100%);
+  background:rgba(28,12,28,.88);
   color:#f0d6a4;
-  box-shadow:0 0 0 2px #09060c, 0 0 0 4px #8c2648, 0 4px 16px rgba(0,0,0,.65);
+  box-shadow:0 0 0 2px #8c2648, 0 3px 10px rgba(0,0,0,.55);
 }
 .page.night-mode .foot{
   color:#9c8ead;
@@ -164,10 +164,14 @@ body.night-mode{
 }
 .page.night-mode .l1-bubble{
   border-color:#7d1b3e;
-  background:linear-gradient(180deg, #241430 0%, #160c1f 100%);
-  box-shadow:3px 3px 0 rgba(6,3,10,.78);
+  background:rgba(28,15,38,.88);
+  box-shadow:2px 2px 0 rgba(6,3,10,.68);
 }
 .page.night-mode .l1-bubble::before{border-top-color:#7d1b3e}
-.page.night-mode .l1-bubble::after{border-top-color:#160c1f}
+.page.night-mode .l1-bubble::after{border-top-color:rgba(28,15,38,.90)}
+.page.night-mode .l1-hint{background:rgba(28,15,38,.86); color:#e2d4f0}
+.page.night-mode .l1-hint.err{color:#ff8a9e}
+.page.night-mode .l1-hint.tip{color:#9ae6b4}
+.page.night-mode .l1-hint.warn{color:#f6cf78}
 
 

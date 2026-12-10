@@ -22,7 +22,7 @@ export function syncL1Bubble(p){
     el.style.setProperty('--tail', Math.round(Math.max(14, Math.min(bw - 14, tx - leftPx))) + 'px');
   }
 }
-export function setHint(text, kind){ const h = $('dHint'); h.textContent = text ? fr(text) : ''; h.className = 'hint' + (kind ? ' ' + kind : ''); syncL1Bubble(); }
+export function setHint(text, kind){ const h = $('dHint'); h.textContent = text ? fr(text) : ''; h.className = 'hint l1-hint l1only' + (kind ? ' ' + kind : ''); }
 export function renderChips(p){ $('dChips').innerHTML = p.done.map(s => `<span>✓ ${STEP_LABEL[s]}</span>`).join(''); }
 export function dlgIdle(text){
   D.text = ''; D.shown = 0; G.idleT = 0;
@@ -84,7 +84,7 @@ let bannerT = 0;
 export function banner(text){
   const b = $('banner'); b.textContent = fr(text); b.hidden = false;
   b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
-  clearTimeout(bannerT); bannerT = setTimeout(() => { b.hidden = true; }, 2600);
+  clearTimeout(bannerT); bannerT = setTimeout(() => { b.hidden = true; }, 1900);
 }
 
 export function setT(id, v){ if (HC[id] !== v){ HC[id] = v; $(id).textContent = v; } }

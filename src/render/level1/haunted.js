@@ -179,7 +179,8 @@ export function drawTentacle(){
   }
 }
 export function drawHeart(){
-  // « Le Cœur révélateur » : une latte du parquet bat par moments
+  // « Le Cœur révélateur » : une latte du parquet bat par moments (en Mode Nuit, la main l'ouvre)
+  if (isNightMode()) return;
   const c = G.clk % 9;
   if (![0, .28, 1.1, 1.38].some(b => c >= b && c < b + .13)) return;
   R(ctx, '#cf8e52', 78, 151, 25, 4); R(ctx, '#f2c07a', 78, 151, 25, 1); R(ctx, 'rgba(140,14,14,.78)', 78, 155, 25, 1);

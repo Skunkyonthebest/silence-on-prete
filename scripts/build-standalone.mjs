@@ -12,11 +12,16 @@ const OUT_FILES = [
 
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
-// 1. Collecter les feuilles CSS dans l'ordre exact de index.html
+// 1. Collecter et minifier les feuilles CSS dans l'ordre exact de index.html
 const cssLinks = [...indexHtml.matchAll(/<link\s+rel="stylesheet"\s+href="(src\/[^"]+)">/g)].map(m => m[1]);
 const combinedCss = cssLinks
-  .map(rel => `/* === ${rel} === */\n` + fs.readFileSync(path.join(ROOT, rel), 'utf8').trim())
-  .join('\n\n');
+  .map(rel => fs.readFileSync(path.join(ROOT, rel), 'utf8'))
+  .join('\n')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{};,>~])\s*/g, '$1')
+  .replace(/:\s+/g, ':')
+  .trim();
 
 // 2. Construire le graphe de dépendances des modules ES depuis src/main.js
 const visited = new Set();
@@ -62,28 +67,34 @@ function stripModuleSyntax(code) {
 }
 
 const AUDIO_MIMES = { '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
-function inlineAudioAssets(code) {
-  if (args.includes('--no-embed-audio')) return code;
-  return code.replace(/mp3:\s*['"](assets\/audio\/[^'"]+)['"]/g, (m, rel) => {
+function collectAudioTags(code) {
+  if (args.includes('--no-embed-audio')) return '';
+  const seen = new Set();
+  const tags = [];
+  for (const m of code.matchAll(/mp3:\s*['"](assets\/audio\/[^'"]+)['"]/g)) {
+    const rel = m[1];
+    if (seen.has(rel)) continue;
+    seen.add(rel);
     const ext = path.extname(rel), base = rel.slice(0, -ext.length);
     const liteAbs = path.join(ROOT, `${base}-lite${ext}`);
     const fullAbs = path.join(ROOT, rel);
     const chosen = (!args.includes('--full-audio') && fs.existsSync(liteAbs)) ? liteAbs : fullAbs;
-    if (!fs.existsSync(chosen)) return m;
+    if (!fs.existsSync(chosen)) continue;
     const mime = AUDIO_MIMES[ext.toLowerCase()] || 'audio/mpeg';
-    const b64 = fs.readFileSync(chosen).toString('base64');
-    return `mp3: 'data:${mime};base64,${b64}'`;
-  });
+    const b64 = fs.readFileSync(chosen).toString('base64').replace(/.{1,120}/g, '$&\n').trim();
+    tags.push(`<script type="text/plain" data-audio="${rel}" data-mime="${mime}">\n${b64}\n</script>`);
+  }
+  return tags.join('\n');
 }
 
-const rawJs = order
+const combinedJs = order
   .map(abs => stripModuleSyntax(fs.readFileSync(abs, 'utf8')))
   .join('\n')
   .replace(/^\s*\/\/.*$/gm, '')
   .replace(/^[ \t]+/gm, '')
   .replace(/\n{2,}/g, '\n');
 
-const combinedJs = inlineAudioAssets(rawJs);
+const audioTags = collectAudioTags(combinedJs);
 
 // 3. Produire le fichier HTML autonome
 let outHtml = indexHtml;
@@ -94,12 +105,12 @@ let styleInjected = false;
 outHtml = outHtml.replace(/<link\s+rel="stylesheet"\s+href="src\/[^"]+">\n?/g, () => {
   if (styleInjected) return '';
   styleInjected = true;
-  return `<style>\n${combinedCss}\n</style>\n`;
+  return `<style>${combinedCss}</style>\n`;
 });
-// Remplacer <script type="module" src="src/main.js"></script> par l'IIFE assemblée
+// Remplacer <script type="module" src="src/main.js"></script> par les blocs audio paresseux + l'IIFE assemblée
 outHtml = outHtml.replace(
   /<script\s+type="module"\s+src="src\/main\.js"><\/script>/,
-  () => `<script>\n(() => {\n'use strict';\n${combinedJs}\n})();\n</script>`
+  () => `${audioTags ? audioTags + '\n' : ''}<script>\n(() => {\n'use strict';\n${combinedJs}\n})();\n</script>`
 );
 
 for (const dest of OUT_FILES) {

@@ -64,16 +64,26 @@ export function coolAnnounceDance(tr){
 }
 const audioBlobCache = {};
 function resolveAudioSrc(src){
-  if (!src || !src.startsWith('data:')) return src;
+  if (!src) return src;
   if (audioBlobCache[src]) return audioBlobCache[src];
+  let dataUri = src.startsWith('data:') ? src : null;
+  if (!dataUri){
+    const tag = document.querySelector(`script[data-audio="${src}"]`);
+    if (tag){
+      const mime = tag.getAttribute('data-mime') || 'audio/mp4';
+      const b64 = (tag.textContent || '').replace(/\s+/g, '');
+      if (b64) dataUri = `data:${mime};base64,${b64}`;
+    }
+  }
+  if (!dataUri) return src;
   try {
-    const [head, b64] = src.split(',');
+    const [head, b64] = dataUri.split(',');
     const mime = (head.match(/^data:([^;]+)/) || [])[1] || 'audio/mp4';
     const bin = atob(b64), bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     audioBlobCache[src] = URL.createObjectURL(new Blob([bytes], { type: mime }));
     return audioBlobCache[src];
-  } catch { return src; }
+  } catch { return dataUri; }
 }
 export function coolPlayTrack(lvl){
   const maxLv = getMaxAuraUnlocked();

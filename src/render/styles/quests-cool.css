@@ -61,7 +61,7 @@
   .sq-card{padding:8px 10px; gap:4px}
   .sq-head b{font-size:14px}
   .sq-clue, .sq-power{font-size:12px}
-  .cool-menu{width:220px}
+  .cool-menu{position:fixed; top:50px; left:8px; right:8px; width:auto; max-width:none}
 }
 @media (prefers-reduced-motion: reduce){
   .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cool-btn.playing{animation:none}

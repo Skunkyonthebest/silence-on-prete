@@ -117,6 +117,7 @@ export function serve(p){
 }
 export function emptyCart(){
   toggleSpaces(false);
+  if (G.cartGhost && G.cartGhost.phase !== 'leave'){ float('Le fantôme range déjà le chariot !', 268, 98, '#d8ecff', 5.2); SFX.click(); return; }
   if (G.chariot === 0){ float('Le chariot est déjà vide', 272, 100, P.paper, 5.5); SFX.click(); return; }
   G.away = G.awayMax = 2.2 + .25 * G.chariot; G.awayN = G.chariot; G.awayDone = false;
   SFX.cart(); updateHighlight();

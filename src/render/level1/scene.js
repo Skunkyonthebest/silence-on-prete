@@ -4,6 +4,7 @@ import { drawAuraPixels, getAuraInfo } from '../../engine/aura.js';
 import { coolBeatHz } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp, rnd } from '../../engine/utils.js';
+import { cartGhostOff } from '../../entities/level1-cart-ghost.js';
 import { borisPhase } from '../../entities/level1-desk.js';
 import { agentState } from '../../entities/level1-patrons.js';
 import { COOL, G } from '../../entities/state.js';
@@ -49,6 +50,32 @@ export function drawGhostAt(gx, talk){
   R(ctx, P.ink, x + 4, y + 10, 2, 2); R(ctx, c2, x + 5, y + 8, 1, 4);
   ctx.globalAlpha = 1;
   if (talk) T(ctx, 'Chuuut !', x + 6, y - 5, 5, '#eef4ff', 'center', P.ink, '700');
+}
+function drawCartGhost(){
+  const cg = G.cartGhost;
+  if (!cg || cg.phase === 'shelve' || cg.alpha <= .02) return;
+  const x = Math.round(cg.x), y = Math.round(cg.y + (RM ? 0 : Math.sin(G.clk * 5) * 1.6));
+  const c = '#e8f4ff', c2 = '#a8c2e4', w = Math.floor(G.clk * 7) % 2;
+  const pushing = cg.phase === 'push' || cg.phase === 'return';
+  ctx.save();
+  ctx.globalAlpha = cg.alpha * .88;
+  const gg = ctx.createRadialGradient((x + 5) * S, (y + 7) * S, 1 * S, (x + 5) * S, (y + 7) * S, 11 * S);
+  gg.addColorStop(0, 'rgba(184,224,255,.32)'); gg.addColorStop(1, 'rgba(184,224,255,0)');
+  ctx.fillStyle = gg; ctx.fillRect((x - 6) * S, (y - 4) * S, 22 * S, 22 * S);
+  R(ctx, c2, x + 3, y, 4, 2);
+  R(ctx, c, x + 2, y + 2, 7, 2); R(ctx, c, x + 1, y + 4, 9, 9);
+  R(ctx, '#ffffff', x + 2, y + 3, 3, 2);
+  for (let i = 0; i < 3; i++) R(ctx, c, x + 1 + i * 3 + w, y + 13, 2, 1);
+  // Petites lunettes de bibliothécaire + yeux
+  R(ctx, '#5a5070', x + 3, y + 5, 3, 2); R(ctx, '#5a5070', x + 7, y + 5, 3, 2);
+  R(ctx, P.ink, x + 4, y + 5, 1, 1); R(ctx, P.ink, x + 8, y + 5, 1, 1);
+  // Bras tendus vers la poignée du chariot quand il le pousse
+  if (pushing){
+    R(ctx, c, x + 9, y + 6, 4, 2); R(ctx, '#ffffff', x + 12, y + 6, 2, 2);
+  } else {
+    R(ctx, c, x - 1, y + 7, 2, 2); R(ctx, c, x + 10, y + 7, 2, 2);
+  }
+  ctx.restore();
 }
 export function drawPoltergeist(){
   const b = G.book; if (!b) return;
@@ -148,7 +175,8 @@ export function render(){
   ctx.drawImage(dkC, 0, 0);
   drawNetScreen();
   drawCounter();
-  drawCart(ag.off);
+  drawCart(ag.off + cartGhostOff());
+  drawCartGhost();
   const q = G.queue.slice().sort((a, b) => a.x - b.x);
   q.forEach(p => drawPatron(p, false));
   G.leaving.forEach(p => drawPatron(p, true));

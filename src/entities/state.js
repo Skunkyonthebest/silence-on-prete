@@ -40,7 +40,7 @@ export const G = {
   state: 'title', clk: 0, t: 0, queue: [], leaving: [], floats: [], flies: [],
   door: 0, catWake: 0, bell: 0, shake: 0, chariot: 0, inFlight: 0, away: 0, busy: 0, combo: 0,
   flash: 0, nextBolt: 6, ravenSay: 0, ravenFlap: 0, nextCaw: 12, tentT: 0, nextTent: 7,
-  timers: [], lost: [], lostN: 0, gust: 0, ghost: null, nextGhost: 20, book: null, nextBook: 30, necroT: 0, nextNecro: 20
+  timers: [], lost: [], lostN: 0, gust: 0, ghost: null, nextGhost: 20, cartGhost: null, cartGhostCd: 1.2, book: null, nextBook: 30, necroT: 0, nextNecro: 20
 };
 export const D = { text: '', shown: 0 };
 export const K = {};

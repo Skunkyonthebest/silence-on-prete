@@ -27,7 +27,7 @@ export function reset(){
     weirdCount: {}, weirdTotal: 0, weirdServed: 0, lastWeird: false, weirdTip: false,
     flash: 0, nextBolt: 8, ravenSay: 0, ravenFlap: 0, nextCaw: 16, tentT: 0, nextTent: 9,
     timers: [], gagArm: false, gagRoll: false, gagWig: 0, counterArm: null, catWig: null, lost: [], lostN: 0,
-    gust: 0, ghost: null, nextGhost: 20, book: null, nextBook: 30, necroT: 0, nextNecro: 22 + rnd() * 15,
+    gust: 0, ghost: null, nextGhost: 20, cartGhost: null, cartGhostCd: 1.2, book: null, nextBook: 30, necroT: 0, nextNecro: 22 + rnd() * 15,
     netDown: false, netT: 0, netCount: 0, netFixed: 0, nextNet: 62 + rnd() * 22, boris: null, auraGazeCd: 0
   });
   toggleSpaces(false); syncNet();

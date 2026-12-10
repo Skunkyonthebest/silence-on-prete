@@ -181,6 +181,10 @@ export function sqTryClickCanvas(e){
     const gx = G.ghost.x + 6, gy = 63 + Math.sin(G.clk * 2) * 3;
     if (Math.abs(x - gx) <= pad + 4 && Math.abs(y - gy) <= pad + 4){ G.ghost.necroHit = true; return hitGhost(gx, gy, 'Fantôme !'); }
   }
+  if (LEVEL === 1 && G.cartGhost && !G.cartGhost.necroHit && G.cartGhost.phase !== 'shelve'){
+    const gx = G.cartGhost.x + 6, gy = G.cartGhost.y + 8;
+    if (Math.abs(x - gx) <= pad + 5 && Math.abs(y - gy) <= pad + 6){ G.cartGhost.necroHit = true; return hitGhost(gx, gy, 'Fantôme rangeur !'); }
+  }
   if (LEVEL === 2){
     if (K.ghostX !== null && !K.ghostHit && Math.abs(x - (K.ghostX + 6)) <= pad + 6 && Math.abs(y - 63) <= pad + 6){
       K.ghostHit = true; return hitGhost(K.ghostX + 6, 63, 'Fantôme !');

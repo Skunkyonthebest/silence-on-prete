@@ -6,6 +6,7 @@ import { sqUpdate } from './quests-world.js';
 import { LEVEL, last, setLast } from './runtime.js';
 import { endDay } from './screens.js';
 import { $, clamp, pick, rnd } from './utils.js';
+import { updateCartGhost } from '../entities/level1-cart-ghost.js';
 import { caw, lightning, updateBoris } from '../entities/level1-desk.js';
 import { necroWake, updateFlies, updateFloats } from '../entities/level1-effects.js';
 import { spawner, updateAway, updateQueue } from '../entities/level1-patrons.js';
@@ -31,6 +32,7 @@ export function update(dt){
     if (G.timers.length){ for (const tm of G.timers) tm.t -= dt; const due = G.timers.filter(tm => tm.t <= 0); G.timers = G.timers.filter(tm => tm.t > 0); due.forEach(tm => tm.fn()); }
     if (G.busy > 0){ G.busy -= dt; if (G.busy <= 0){ G.busy = 0; const fn = G.onBusyEnd; G.onBusyEnd = null; G.busyKind = null; if (fn) fn(); updateHighlight(); } }
     updateAway(dt);
+    updateCartGhost(dt);
     updateBoris(dt);
     updateQueue(dt);
     if (!G.b1 && G.t >= 55){ G.b1 = true; banner('10 h · Lisez bien les dossiers !'); }

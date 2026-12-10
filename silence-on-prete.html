@@ -1843,7 +1843,7 @@ const G = {
 state: 'title', clk: 0, t: 0, queue: [], leaving: [], floats: [], flies: [],
 door: 0, catWake: 0, bell: 0, shake: 0, chariot: 0, inFlight: 0, away: 0, busy: 0, combo: 0,
 flash: 0, nextBolt: 6, ravenSay: 0, ravenFlap: 0, nextCaw: 12, tentT: 0, nextTent: 7,
-timers: [], lost: [], lostN: 0, gust: 0, ghost: null, nextGhost: 20, book: null, nextBook: 30, necroT: 0, nextNecro: 20
+timers: [], lost: [], lostN: 0, gust: 0, ghost: null, nextGhost: 20, cartGhost: null, cartGhostCd: 1.2, book: null, nextBook: 30, necroT: 0, nextNecro: 20
 };
 const D = { text: '', shown: 0 };
 const K = {};
@@ -5018,6 +5018,10 @@ if (LEVEL === 1 && G.ghost && !G.ghost.necroHit){
 const gx = G.ghost.x + 6, gy = 63 + Math.sin(G.clk * 2) * 3;
 if (Math.abs(x - gx) <= pad + 4 && Math.abs(y - gy) <= pad + 4){ G.ghost.necroHit = true; return hitGhost(gx, gy, 'Fantôme !'); }
 }
+if (LEVEL === 1 && G.cartGhost && !G.cartGhost.necroHit && G.cartGhost.phase !== 'shelve'){
+const gx = G.cartGhost.x + 6, gy = G.cartGhost.y + 8;
+if (Math.abs(x - gx) <= pad + 5 && Math.abs(y - gy) <= pad + 6){ G.cartGhost.necroHit = true; return hitGhost(gx, gy, 'Fantôme rangeur !'); }
+}
 if (LEVEL === 2){
 if (K.ghostX !== null && !K.ghostHit && Math.abs(x - (K.ghostX + 6)) <= pad + 6 && Math.abs(y - 63) <= pad + 6){
 K.ghostHit = true; return hitGhost(K.ghostX + 6, 63, 'Fantôme !');
@@ -5031,6 +5035,66 @@ const qg = Q.ghosts.find(g => g.mode !== 'home' && !g._sqGhost && Math.abs(x - (
 if (qg){ qg._sqGhost = true; return hitGhost(qg.x * 8 + 4, qg.y * 8 + 2, 'Fantôme du sous-sol !'); }
 }
 return false;
+}
+function cartGhostOff(){
+return G.cartGhost ? G.cartGhost.off : 0;
+}
+function updateCartGhost(dt){
+const cg = G.cartGhost;
+if (cg){
+cg.t += dt;
+if (cg.phase === 'arrive'){
+const u = Math.min(1, cg.t / .85);
+const e = 1 - (1 - u) * (1 - u);
+cg.x = lerp(324, CART_X - 8, e);
+cg.y = lerp(74, 108, e);
+cg.alpha = Math.min(1, u * 1.6);
+if (u >= 1){
+if (G.chariot <= 0 || G.away > 0){
+cg.phase = 'leave'; cg.t = 0;
+} else {
+cg.taken = Math.max(1, G.chariot - G.inFlight);
+cg.phase = 'push'; cg.t = 0;
+SFX.cart();
+float('Le fantôme range le chariot !', CART_X - 28, 95, '#d8ecff', 5);
+}
+}
+} else if (cg.phase === 'push'){
+const u = Math.min(1, cg.t / 1.0);
+cg.off = lerp(0, 56, u * u * (3 - 2 * u));
+cg.x = CART_X - 8 + cg.off; cg.y = 108; cg.alpha = 1;
+if (u >= 1){
+cg.phase = 'shelve'; cg.t = 0;
+G.chariot = Math.max(0, G.chariot - cg.taken);
+G.trips++;
+updateHighlight();
+}
+} else if (cg.phase === 'shelve'){
+cg.off = 56; cg.x = CART_X + 48; cg.y = 108;
+if (cg.t >= .45){ cg.phase = 'return'; cg.t = 0; }
+} else if (cg.phase === 'return'){
+const u = Math.min(1, cg.t / .95);
+cg.off = lerp(56, 0, u * u * (3 - 2 * u));
+cg.x = CART_X - 8 + cg.off; cg.y = 108; cg.alpha = 1;
+if (u >= 1){ cg.off = 0; cg.phase = 'leave'; cg.t = 0; SFX.click(); }
+} else {
+const u = Math.min(1, cg.t / .75);
+cg.off = 0;
+cg.x = CART_X - 8 + u * 20;
+cg.y = 108 - u * 44;
+cg.alpha = 1 - u;
+if (u >= 1){ G.cartGhost = null; G.cartGhostCd = 2.0; }
+}
+return;
+}
+if (!isNightMode() || G.away > 0 || G.chariot <= 0 || G.inFlight > 0){
+G.cartGhostCd = Math.min(G.cartGhostCd || 1.2, 1.2);
+return;
+}
+G.cartGhostCd -= dt;
+if (G.cartGhostCd <= 0){
+G.cartGhost = { phase: 'arrive', t: 0, x: 324, y: 74, off: 0, alpha: 0, taken: 0, necroHit: false };
+}
 }
 function qReset(){
 const titles = Q_TITLES.slice().sort(() => rnd() - .5).slice(0, 3);
@@ -5772,6 +5836,30 @@ R(ctx, P.ink, x + 4, y + 10, 2, 2); R(ctx, c2, x + 5, y + 8, 1, 4);
 ctx.globalAlpha = 1;
 if (talk) T(ctx, 'Chuuut !', x + 6, y - 5, 5, '#eef4ff', 'center', P.ink, '700');
 }
+function drawCartGhost(){
+const cg = G.cartGhost;
+if (!cg || cg.phase === 'shelve' || cg.alpha <= .02) return;
+const x = Math.round(cg.x), y = Math.round(cg.y + (RM ? 0 : Math.sin(G.clk * 5) * 1.6));
+const c = '#e8f4ff', c2 = '#a8c2e4', w = Math.floor(G.clk * 7) % 2;
+const pushing = cg.phase === 'push' || cg.phase === 'return';
+ctx.save();
+ctx.globalAlpha = cg.alpha * .88;
+const gg = ctx.createRadialGradient((x + 5) * S, (y + 7) * S, 1 * S, (x + 5) * S, (y + 7) * S, 11 * S);
+gg.addColorStop(0, 'rgba(184,224,255,.32)'); gg.addColorStop(1, 'rgba(184,224,255,0)');
+ctx.fillStyle = gg; ctx.fillRect((x - 6) * S, (y - 4) * S, 22 * S, 22 * S);
+R(ctx, c2, x + 3, y, 4, 2);
+R(ctx, c, x + 2, y + 2, 7, 2); R(ctx, c, x + 1, y + 4, 9, 9);
+R(ctx, '#ffffff', x + 2, y + 3, 3, 2);
+for (let i = 0; i < 3; i++) R(ctx, c, x + 1 + i * 3 + w, y + 13, 2, 1);
+R(ctx, '#5a5070', x + 3, y + 5, 3, 2); R(ctx, '#5a5070', x + 7, y + 5, 3, 2);
+R(ctx, P.ink, x + 4, y + 5, 1, 1); R(ctx, P.ink, x + 8, y + 5, 1, 1);
+if (pushing){
+R(ctx, c, x + 9, y + 6, 4, 2); R(ctx, '#ffffff', x + 12, y + 6, 2, 2);
+} else {
+R(ctx, c, x - 1, y + 7, 2, 2); R(ctx, c, x + 10, y + 7, 2, 2);
+}
+ctx.restore();
+}
 function drawPoltergeist(){
 const b = G.book; if (!b) return;
 const u = 1 - b.t / b.dur, ang = u * Math.PI * 2;
@@ -5859,7 +5947,8 @@ hold: borisPhase() === 'call' ? 'phone' : null, wave: (G.waveT > 0 || (hDance &&
 ctx.drawImage(dkC, 0, 0);
 drawNetScreen();
 drawCounter();
-drawCart(ag.off);
+drawCart(ag.off + cartGhostOff());
+drawCartGhost();
 const q = G.queue.slice().sort((a, b) => a.x - b.x);
 q.forEach(p => drawPatron(p, false));
 G.leaving.forEach(p => drawPatron(p, true));
@@ -8113,6 +8202,7 @@ spawner(dt);
 if (G.timers.length){ for (const tm of G.timers) tm.t -= dt; const due = G.timers.filter(tm => tm.t <= 0); G.timers = G.timers.filter(tm => tm.t > 0); due.forEach(tm => tm.fn()); }
 if (G.busy > 0){ G.busy -= dt; if (G.busy <= 0){ G.busy = 0; const fn = G.onBusyEnd; G.onBusyEnd = null; G.busyKind = null; if (fn) fn(); updateHighlight(); } }
 updateAway(dt);
+updateCartGhost(dt);
 updateBoris(dt);
 updateQueue(dt);
 if (!G.b1 && G.t >= 55){ G.b1 = true; banner('10 h · Lisez bien les dossiers !'); }
@@ -8561,7 +8651,7 @@ cartTip: false, b1: false, b2: false, b3: false, spacesOpen: false,
 weirdCount: {}, weirdTotal: 0, weirdServed: 0, lastWeird: false, weirdTip: false,
 flash: 0, nextBolt: 8, ravenSay: 0, ravenFlap: 0, nextCaw: 16, tentT: 0, nextTent: 9,
 timers: [], gagArm: false, gagRoll: false, gagWig: 0, counterArm: null, catWig: null, lost: [], lostN: 0,
-gust: 0, ghost: null, nextGhost: 20, book: null, nextBook: 30, necroT: 0, nextNecro: 22 + rnd() * 15,
+gust: 0, ghost: null, nextGhost: 20, cartGhost: null, cartGhostCd: 1.2, book: null, nextBook: 30, necroT: 0, nextNecro: 22 + rnd() * 15,
 netDown: false, netT: 0, netCount: 0, netFixed: 0, nextNet: 62 + rnd() * 22, boris: null, auraGazeCd: 0
 });
 toggleSpaces(false); syncNet();
@@ -8855,6 +8945,7 @@ leave(p, true);
 }
 function emptyCart(){
 toggleSpaces(false);
+if (G.cartGhost && G.cartGhost.phase !== 'leave'){ float('Le fantôme range déjà le chariot !', 268, 98, '#d8ecff', 5.2); SFX.click(); return; }
 if (G.chariot === 0){ float('Le chariot est déjà vide', 272, 100, P.paper, 5.5); SFX.click(); return; }
 G.away = G.awayMax = 2.2 + .25 * G.chariot; G.awayN = G.chariot; G.awayDone = false;
 SFX.cart(); updateHighlight();

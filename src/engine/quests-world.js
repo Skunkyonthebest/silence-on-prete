@@ -120,7 +120,8 @@ export function sqTryClickCanvas(e){
       else if (LEVEL === 5) D5.score += 40;
       else if (LEVEL === 6) P6.score += 40;
       if (!sqProgress('ufo', SQ.ufo.x, uy, 'OVNI capturé !')){
-        float('OVNI +40 !', clamp(SQ.ufo.x, 42, W - 42), Math.max(18, uy), '#8cffd0', 5.2);
+        if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
+        float('OVNI +40 · ⚡', clamp(SQ.ufo.x, 42, W - 42), Math.max(18, uy), '#8cffd0', 5.2);
       }
       return true;
     }
@@ -132,7 +133,8 @@ export function sqTryClickCanvas(e){
     sqSpawnAsh(177, 42, 16);
     G.score += 30;
     if (!sqProgress('ufo', 177, 36, 'Soucoupe Tour !')){
-      float('Œil de la Tour +30 !', 177, 36, '#8cffd0', 5);
+      if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
+      float('Œil de la Tour +30 · ⚡', 177, 36, '#8cffd0', 5);
     }
     return true;
   }
@@ -147,7 +149,8 @@ export function sqTryClickCanvas(e){
         sqSpawnAsh(sx, sy + 8, 16);
         K.score += 40;
         if (!sqProgress('ufo', sx, sy, 'OVNI fenêtre !')){
-          float('OVNI +40 !', sx, sy, '#8cffd0', 5);
+          if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
+          float('OVNI +40 · ⚡', sx, sy, '#8cffd0', 5);
         }
         return true;
       }

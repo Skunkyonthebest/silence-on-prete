@@ -209,7 +209,7 @@ export function sqResetLevel(){
   SQ.notes = [];
   SQ.tapCd = { cat: 0, raven: 0 };
   SQ.laserCd = sqHas('laser') ? 12 : 0;
-  SQ.necroCd = sqHas('necro') ? 18 : 0;
+  SQ.necroCd = sqHas('necro') ? 12 : 0;
   SQ.zCurses = [];
   SQ.dustPiles = [];
   SQ.necroFlash = 0;

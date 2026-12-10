@@ -2966,7 +2966,7 @@ desc: 'Les animaux viennent vous prêter main-forte régulièrement ! Le Corbeau
 id: 'necro', icon: '📖', title: 'Malédiction du Necronomicon', goal: 5, power: 'necro',
 powerName: '📖 Malédiction Zombie',
 clue: 'Cliquez 5 fois sur le Necronomicon (N1), les fantômes qui apparaissent (N1, N2, N3) ou les grimoires lumineux cachés (N2, N5).',
-desc: 'Pouvoir ACTIF (bouton 📖 Necro ou touche N · recharge 40 s, déclenché dès le 5e clic !) : transforme tous les usagers à l’écran en zombies qui s’arrêtent net et tombent en poussière ! (+ passifs : chariot 2× plus rapide N1, Chuuut ! +35 % N2, double jet permanent N5).'
+desc: 'Pouvoir ACTIF (bouton 📖 Necro ou touche N · recharge 30 s, déclenché dès le 5e clic !) : transforme tous les usagers à l’écran en zombies qui s’arrêtent net et tombent en poussière ! (+ passifs : chariot 2× plus rapide N1, Chuuut ! +35 % N2, double jet permanent N5).'
 }
 ];
 const P = {
@@ -3514,7 +3514,7 @@ prevOv: null
 const SQ = {
 data: { ufo: 0, cat: 0, raven: 0, necro: 0 },
 laserCd: 0, laserMax: 30,
-necroCd: 0, necroMax: 40, necroFlash: 0, necroClickCd: 0, necroTapChain: 0,
+necroCd: 0, necroMax: 30, necroFlash: 0, necroClickCd: 0, necroTapChain: 0,
 tapCd: { cat: 0, raven: 0 },
 notes: [],
 zCurses: [],
@@ -6729,7 +6729,8 @@ else if (LEVEL === 4){ M.rawScore += 40; M.score = Math.round(M.rawScore); }
 else if (LEVEL === 5) D5.score += 40;
 else if (LEVEL === 6) P6.score += 40;
 if (!sqProgress('ufo', SQ.ufo.x, uy, 'OVNI capturé !')){
-float('OVNI +40 !', clamp(SQ.ufo.x, 42, W - 42), Math.max(18, uy), '#8cffd0', 5.2);
+if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
+float('OVNI +40 · ⚡', clamp(SQ.ufo.x, 42, W - 42), Math.max(18, uy), '#8cffd0', 5.2);
 }
 return true;
 }
@@ -6740,7 +6741,8 @@ sqSfxUfo();
 sqSpawnAsh(177, 42, 16);
 G.score += 30;
 if (!sqProgress('ufo', 177, 36, 'Soucoupe Tour !')){
-float('Œil de la Tour +30 !', 177, 36, '#8cffd0', 5);
+if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
+float('Œil de la Tour +30 · ⚡', 177, 36, '#8cffd0', 5);
 }
 return true;
 }
@@ -6754,7 +6756,8 @@ sqSfxUfo();
 sqSpawnAsh(sx, sy + 8, 16);
 K.score += 40;
 if (!sqProgress('ufo', sx, sy, 'OVNI fenêtre !')){
-float('OVNI +40 !', sx, sy, '#8cffd0', 5);
+if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
+float('OVNI +40 · ⚡', sx, sy, '#8cffd0', 5);
 }
 return true;
 }
@@ -11334,7 +11337,7 @@ SQ.ash = [];
 SQ.notes = [];
 SQ.tapCd = { cat: 0, raven: 0 };
 SQ.laserCd = sqHas('laser') ? 12 : 0;
-SQ.necroCd = sqHas('necro') ? 18 : 0;
+SQ.necroCd = sqHas('necro') ? 12 : 0;
 SQ.zCurses = [];
 SQ.dustPiles = [];
 SQ.necroFlash = 0;

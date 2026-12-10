@@ -141,3 +141,25 @@ body.night-mode{
   background:#241630;
   color:#e4c48a;
 }
+.card.dark-card{
+  background:linear-gradient(180deg, #24132d 0%, #120919 100%);
+  color:#f0e6f5;
+  box-shadow:0 0 0 2px #09060c, 0 0 0 4px #7d1b3e, 0 12px 32px rgba(0,0,0,.78);
+}
+.card.dark-card .cote{
+  background:#7d1b3e;
+  color:#f6dfaa;
+}
+.card.dark-card .eyebrow{color:#cfa86a}
+.card.dark-card h2{color:#f8eefc}
+.card.dark-card .lede{color:#d3c5e2}
+.card.dark-card .lede b{color:#f4d694}
+.btn.primary.dark-yes{
+  background:linear-gradient(180deg, #8e1e44 0%, #561028 100%);
+  color:#fff4dc;
+  border-color:#cfa86a;
+}
+.btn.primary.dark-yes:hover{
+  background:linear-gradient(180deg, #ab2652 0%, #6d1534 100%);
+}
+

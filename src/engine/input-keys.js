@@ -5,7 +5,7 @@ import { kFront, kSelect, kShh, kThrow } from './collisions-l2.js';
 import { closeMusicMenu, coolSyncUI, toggleMusicMenu } from './jukebox.js';
 import { closeQuests, openQuests, sqHas } from './quests.js';
 import { LEVEL, muted, qHeld, setMuted, setQHeld, setQPad } from './runtime.js';
-import { pause, resume, setLevel, show, start, toTitle } from './screens.js';
+import { answerDarkPrompt, pause, resume, setLevel, show, start, toTitle } from './screens.js';
 import { fireLaserPower } from './superpowers-laser.js';
 import { fireNecroPower } from './superpowers-necro.js';
 import { $, fr } from './utils.js';
@@ -41,6 +41,8 @@ export function initKeyInput() {
   $('btnBack').addEventListener('click', () => toTitle());
   $('btnGo').addEventListener('click', start);
   $('btnResume').addEventListener('click', resume);
+  $('btnDarkYes').addEventListener('click', () => answerDarkPrompt(true));
+  $('btnDarkNo').addEventListener('click', () => answerDarkPrompt(false));
   $('btnQuit').addEventListener('click', () => toTitle());
   $('btnRetry').addEventListener('click', () => { if (LEVEL === 6) start6(); else if (LEVEL === 5) start5(); else if (LEVEL === 4) start4(); else if (LEVEL === 3) start3(); else if (LEVEL === 2) start2(); else start(); });
   $('btnMenu').addEventListener('click', () => toTitle());

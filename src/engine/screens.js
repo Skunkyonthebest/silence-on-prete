@@ -1,6 +1,7 @@
 import { DESK_X, GAP, GOAL_N, GOAL_SAT } from '../data/level1-config.js';
-import { SFX, audio } from './audio.js';
+import { SFX, audio, thunder } from './audio.js';
 import { getAuraInfo, getMaxAuraUnlocked, notifyParentMedals, syncMedalsFromProgress, unlockMedal, updateAuraHud } from './aura.js';
+import { coolPlayTrack } from './jukebox.js';
 import { sqResetLevel, sqSyncUI } from './quests.js';
 import { LEVEL, setLast, setLevelVar } from './runtime.js';
 import { $, fr, store } from './utils.js';
@@ -8,7 +9,7 @@ import { refit } from './viewport.js';
 import { syncNet } from '../entities/level1-desk.js';
 import { makePatron, reset } from '../entities/level1-patrons.js';
 import { d5ClearInput } from '../entities/level5-waves.js';
-import { G, HC } from '../entities/state.js';
+import { COOL, G, HC } from '../entities/state.js';
 import { cv } from '../render/canvas.js';
 import { banner, dlgIdle, renderSigb, satisfaction, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
 import { starsHTML } from '../render/ui/icons.js';
@@ -16,7 +17,7 @@ import { starsHTML } from '../render/ui/icons.js';
 /* =========================================================
    Écrans et déroulement
    ========================================================= */
-export const OVERLAYS = ['ovTitle', 'ovBrief', 'ovBrief2', 'ovBrief3', 'ovBrief4', 'ovBrief5', 'ovBrief6', 'ovPause', 'ovEnd', 'ovQuests'];
+export const OVERLAYS = ['ovTitle', 'ovBrief', 'ovBrief2', 'ovBrief3', 'ovBrief4', 'ovBrief5', 'ovBrief6', 'ovPause', 'ovDark', 'ovEnd', 'ovQuests'];
 export function setLevel(n){
   setLevelVar(n);
   const pg = $('page');
@@ -42,9 +43,9 @@ export function refreshBest(){
   const info = getAuraInfo(), maxLv = getMaxAuraUnlocked(), box = $('titleAura');
   if (box){
     const nextHint = info.level < 3
-      ? `Débloquez des quêtes annexes, des étoiles (${info.stars}/18 ★) ou un combo · 🎧 ${maxLv}/3 musiques (cliquez sur 🎧 en haut pour choisir)`
-      : `Rang maximal atteint (${info.stars}/18 ★) · 🎧 3/3 musiques débloquées — cliquez sur 🎧 en haut pour lancer !`;
-    box.innerHTML = `<div class="aura-head"><b>Aura de Cool Attitude · ${fr(info.name)}</b><span class="aura-tag">Nv. ${info.level} / 3 · 🎧 ${maxLv}/3</span></div>`
+      ? `Enchaînez 5 usagers sans erreur au Niveau 1 pour activer la Dark Library · 🎧 ${maxLv}/3 musiques`
+      : `Rang maximal atteint (${info.stars}/18 ★) · 🎧 3/3 musiques Dark Library débloquées !`;
+    box.innerHTML = `<div class="aura-head"><b>Dark Library · ${fr(info.name)}</b><span class="aura-tag">Nv. ${info.level} / 3 · 🎧 ${maxLv}/3</span></div>`
       + `<div>${fr(info.desc)}</div><small>${fr(nextHint)}</small>`;
   }
   updateAuraHud();
@@ -75,7 +76,30 @@ export function pause(){
     'Le Président repose ses mains sur le tapis vert. Aucun gobelet ne bouge tant que la pause dure.'][LEVEL]);
   show('ovPause');
 }
-export function resume(){ if (G.state !== 'pause') return; G.state = 'play'; show(null); setLast(performance.now()); }
+export function resume(){ if (G.state !== 'pause' || G.darkPrompt) return; G.state = 'play'; show(null); setLast(performance.now()); }
+export function openDarkPrompt(){
+  if (G.state !== 'play') return;
+  G.state = 'pause';
+  G.darkPrompt = true;
+  if (COOL.maxLv < 1){ COOL.maxLv = 1; store.set('sop.auraMax', 1); }
+  try { thunder(.38); } catch {}
+  show('ovDark');
+}
+export function answerDarkPrompt(enter){
+  if (!G.darkPrompt) return;
+  G.darkPrompt = false;
+  G.state = 'play';
+  show(null);
+  setLast(performance.now());
+  if (enter){
+    audio();
+    if (COOL.maxLv < 1){ COOL.maxLv = 1; store.set('sop.auraMax', 1); }
+    coolPlayTrack(1);
+  } else {
+    SFX.click();
+    banner('☀️ Trop effrayant ! Mode Bibliothèque normale conservé.');
+  }
+}
 export function endDay(){
   G.state = 'end';
   G.queue.forEach(p => { p.happy = true; p.bubble = null; p.bubbleT = 0; G.leaving.push(p); });

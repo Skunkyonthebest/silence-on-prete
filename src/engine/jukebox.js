@@ -25,8 +25,8 @@ export function coolSyncUI(){
     btn.classList.toggle('playing', night);
     btn.textContent = night ? '🌙 ♪' : maxLv > 0 ? `🎧 ${maxLv}/3` : '🎧';
     btn.title = fr(night
-      ? `🌙 Monde de la Nuit : ${AURA_TRACKS[COOL.playingLv - 1].title} — pouvoirs & créatures actifs ! (touche M)`
-      : `Mode Normal · Musiques Cool Attitude (${maxLv}/3 débloquées · touche M)`);
+      ? `🌙 Dark Library : ${AURA_TRACKS[COOL.playingLv - 1].title} — pouvoirs & créatures actifs ! (touche M)`
+      : `Mode Normal · Dark Library (${maxLv}/3 pistes · touche M)`);
     if (menu) btn.setAttribute('aria-expanded', String(!menu.hidden));
   }
   const aud = $('auraAudio');
@@ -48,7 +48,7 @@ export function coolStop(fromEnd){
   COOL.bats = [];
   coolSyncUI();
   if (wasNight && typeof banner === 'function'){
-    banner(fromEnd ? '☀️ Fin de la chanson — retour en mode Bibliothèque normale.' : '☀️ Retour en mode Bibliothèque normale.');
+    banner(fromEnd ? '☀️ Fin de la chanson — retour en Bibliothèque normale.' : '☀️ Retour en Bibliothèque normale.');
   }
   if ($('coolMenu') && !$('coolMenu').hidden) coolRenderMenu();
 }
@@ -60,7 +60,7 @@ export function coolAnnounceDance(tr){
   if (typeof sqSpawnNote === 'function'){
     for (let i = 0; i < 12; i++) sqSpawnNote(45 + rnd() * 230, 56 + rnd() * 64, pick(['#d93860', '#d8cce8', '#cfa86a', '#9c6ec4']));
   }
-  if (typeof banner === 'function') banner(`🌙 MONDE DE LA NUIT · « ${tr.title} » — ambiance gothique, horreur & fantastique !`);
+  if (typeof banner === 'function') banner(`🌙 DARK LIBRARY · « ${tr.title} » — ambiance gothique, horreur & fantastique !`);
 }
 const audioBlobCache = {};
 function resolveAudioSrc(src){
@@ -172,7 +172,7 @@ export function coolRenderMenu(){
       ? `<button class="cool-synth-btn${playing && COOL.mode === 'synth' ? ' active' : ''}" type="button" data-cool-synth="${tr.lvl}" title="Version synthé EBM intégrée (hors ligne)">🎹</button>`
       : '';
     return `<div class="cool-row">
-      <button class="cool-item${playing ? ' active' : ''}" type="button" role="menuitem" data-cool-play="${tr.lvl}" ${unlocked ? '' : 'disabled'} title="${fr(unlocked ? tr.title + ' ' + tr.tags + ' — active le Monde de la Nuit' : 'Débloqué à l’Aura Cool Attitude Nv. ' + tr.lvl)}">
+      <button class="cool-item${playing ? ' active' : ''}" type="button" role="menuitem" data-cool-play="${tr.lvl}" ${unlocked ? '' : 'disabled'} title="${fr(unlocked ? tr.title + ' ' + tr.tags + ' — active la Dark Library' : 'Enchaînez un combo de 5 usagers sans erreur pour ouvrir la Dark Library')}">
         <span class="cool-item-t">${icon} ${fr(tr.title)}</span>
         <span class="cool-item-lv">Nv.${tr.lvl}</span>
       </button>${synthBtn}
@@ -180,8 +180,8 @@ export function coolRenderMenu(){
   }).join('');
   const stopRow = night
     ? '<button class="cool-stop" type="button" role="menuitem" data-cool-stop="1">☀️ Retour Bibliothèque normale</button>'
-    : `<div class="cool-mode-hint">${fr(maxLv > 0 ? '🌙 Lancez une piste pour activer le Monde de la Nuit !' : '🔒 Débloquez l’Aura Nv. 1 (étoiles ou quêtes) pour ouvrir la Nuit.')}</div>`;
-  menu.innerHTML = `<div class="cool-menu-hd"><span>${night ? '🌙 Monde de la Nuit' : '☀️ Bibliothèque normale'}</span><span>${maxLv}/3</span></div>${rows}${stopRow}`;
+    : `<div class="cool-mode-hint">${fr(maxLv > 0 ? '🌙 Lancez une piste pour activer la Dark Library !' : '🔒 Combo ×5 sans erreur au Niveau 1 pour ouvrir la Dark Library.')}</div>`;
+  menu.innerHTML = `<div class="cool-menu-hd"><span>${night ? '🌙 Dark Library' : '☀️ Bibliothèque normale'}</span><span>${maxLv}/3</span></div>${rows}${stopRow}`;
   menu.querySelectorAll('[data-cool-play]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); coolPlayTrack(+b.dataset.coolPlay); }));
   menu.querySelectorAll('[data-cool-synth]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); coolPlaySynth(+b.dataset.coolSynth); }));
   menu.querySelectorAll('[data-cool-stop]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); coolStop(); closeMusicMenu(); }));

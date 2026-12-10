@@ -5,6 +5,7 @@ import { unlockMedal } from '../engine/aura.js';
 import { isNightMode } from '../engine/jukebox.js';
 import { sqActive } from '../engine/quests.js';
 import { LEVEL } from '../engine/runtime.js';
+import { openDarkPrompt } from '../engine/screens.js';
 import { $, RM, TODAY, addDays, clamp, pick, rnd } from '../engine/utils.js';
 import { float, fly } from './level1-effects.js';
 import { cardNo, leave } from './level1-patrons.js';
@@ -60,7 +61,7 @@ export function whyWrong(p, a){
   return 'Ce n’est pas sa demande.';
 }
 export function wrong(p, a){
-  p.errors++; p.pat -= 3; p.errT = 1.2; G.errors++; G.combo = 0;
+  p.errors++; p.pat -= 3; p.errT = 1.2; G.errors++; G.combo = 0; G.darkStreak = 0;
   G.score = Math.max(0, G.score - 20);
   G.catWake = 1.4; G.shake = RM ? 0 : .22; G.agentSad = 1.2;
   float('Erreur −20', p.x, p.y - 36, P.red, 6); SFX.err();
@@ -101,7 +102,14 @@ export function doStep(p, a){
 }
 export function serve(p){
   const ratio = clamp(p.pat / p.maxP, 0, 1);
-  if (p.errors === 0){ G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo); } else G.combo = 0;
+  let askDark = false;
+  if (p.errors === 0){
+    G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
+    if (!isNightMode()){
+      G.darkStreak = (G.darkStreak || 0) + 1;
+      if (G.darkStreak >= 5){ G.darkStreak = 0; askDark = true; }
+    }
+  } else { G.combo = 0; G.darkStreak = 0; }
   const pts = Math.round((100 + 50 * ratio) * mult() * (sqActive('cat') ? 1.15 : 1));
   G.score += pts; G.served++;
   G.notes.push(Math.round(clamp(55 + 45 * ratio - 15 * p.errors, 10, 100)));
@@ -114,6 +122,7 @@ export function serve(p){
   else if (G.combo >= 3) float('Combo ×' + mult().toFixed(1).replace('.', ','), p.x + 6, p.y - 46, P.brass, 5.5);
   SFX.ok();
   leave(p, true);
+  if (askDark) openDarkPrompt();
 }
 export function emptyCart(){
   toggleSpaces(false);

@@ -60,9 +60,20 @@ function stripModuleSyntax(code) {
     .trim();
 }
 
-const combinedJs = order
+const AUDIO_MIMES = { '.mp3': 'audio/mpeg', '.m4a': 'audio/mp4', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
+function inlineAudioAssets(code) {
+  return code.replace(/mp3:\s*['"](assets\/audio\/[^'"]+)['"]/g, (m, rel) => {
+    const abs = path.join(ROOT, rel);
+    if (!fs.existsSync(abs)) return m;
+    const mime = AUDIO_MIMES[path.extname(rel).toLowerCase()] || 'audio/mpeg';
+    const b64 = fs.readFileSync(abs).toString('base64');
+    return `mp3: 'data:${mime};base64,${b64}'`;
+  });
+}
+
+const combinedJs = inlineAudioAssets(order
   .map(abs => `// === ${path.relative(ROOT, abs)} ===\n` + stripModuleSyntax(fs.readFileSync(abs, 'utf8')))
-  .join('\n\n');
+  .join('\n\n'));
 
 // 3. Produire le fichier HTML autonome
 let outHtml = indexHtml;

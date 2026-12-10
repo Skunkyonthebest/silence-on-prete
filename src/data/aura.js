@@ -6,7 +6,7 @@ export const AURA_RANKS = [
   { name: 'Légende de Cool Attitude', desc: '🎧 Débloque le morceau ultime Nv. 3 · N1 : zéro clochette · N2 : onde maximale · N3 : rats rapporteurs et bouclier · N4 : score ×1,45 !' }
 ];
 export const AURA_TRACKS = [
-  { lvl: 1, title: 'Take Back The Night', tags: '#EBM #Gothic', ytId: 'q4HCqs7JOoM', url: 'https://www.youtube.com/shorts/q4HCqs7JOoM', bpm: 124, bass: [55, 55, 65, 55, 73, 65, 55, 49], lead: [220, 0, 261, 247, 220, 0, 196, 220] },
+  { lvl: 1, title: 'Take Back The Night', tags: '#EBM #Gothic', mp3: 'assets/audio/take-back-the-night.m4a', ytId: 'q4HCqs7JOoM', url: 'https://www.youtube.com/shorts/q4HCqs7JOoM', bpm: 124, bass: [55, 55, 65, 55, 73, 65, 55, 49], lead: [220, 0, 261, 247, 220, 0, 196, 220] },
   { lvl: 2, title: 'Monster Tragedy', tags: '#darkwave #gothmusic', ytId: 'qHPMQ5k6tCQ', url: 'https://www.youtube.com/shorts/qHPMQ5k6tCQ', bpm: 116, bass: [65, 65, 58, 58, 52, 52, 62, 62], lead: [261, 311, 293, 261, 233, 261, 196, 233] },
   { lvl: 3, title: 'Cool Attitude (Ultime)', tags: '#darkwave #goth', ytId: 'hWDibaoJNiY', url: 'https://www.youtube.com/shorts/hWDibaoJNiY', bpm: 128, bass: [49, 49, 65, 55, 73, 73, 65, 58], lead: [293, 349, 329, 293, 261, 329, 392, 349] }
 ];

@@ -69,6 +69,8 @@ export function coolPlayTrack(lvl){
     if (frEl) frEl.src = 'about:blank';
     COOL.playingLv = lvl;
     COOL.mode = 'mp3';
+    aud.loop = true;
+    aud.volume = .85;
     aud.src = tr.mp3;
     aud.muted = muted;
     aud.play().catch(() => {});

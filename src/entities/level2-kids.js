@@ -50,8 +50,8 @@ export function kMakeKid(kind, lane, opts = {}){
     case 'BEBE': wish = 'IMAGIER'; speed = 9 + rnd() * 2; break;
     case 'ALIEN': wish = pick(BOOKS.map(b => b.id)); speed = 15 + rnd() * 4; break;
     case 'VAMPIRE': case 'FANTOME': wish = 'FRISSON'; speed = 21 + rnd() * 4; break;
-    case 'WEREWOLF': wish = pick(['FRISSON', 'BD']); speed = 22 + rnd() * 4; break;
-    default: wish = opts.wish || pick(['DINO', 'CONTE', 'BD']); speed = 14 + rnd() * 5;
+    case 'WEREWOLF': wish = pick(['FRISSON', 'FRISSON', 'CONTE']); speed = 22 + rnd() * 4; break;
+    default: wish = opts.wish || (isNightMode() ? pick(['FRISSON', 'FRISSON', 'CONTE']) : pick(['DINO', 'CONTE', 'BD'])); speed = 14 + rnd() * 5;
   }
   speed *= K_SPEED;                                                          // tous les enfants un peu moins vite
   return { id: ++K.idc, kind, look: kidLook(kind, opts.hair), wish, speed, lane, x: opts.x ?? -10, y: K_LANES[lane], ty: K_LANES[lane],

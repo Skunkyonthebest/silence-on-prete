@@ -1,5 +1,5 @@
 import { DESK_X, GAP, LANE, MAXQ, SPACES, STEPS } from '../data/level1-config.js';
-import { ANGRY, ASK, LINES, NAMES, NIGHT_CREATURES, THANKS, TIPS, TITLES, WEIRD, WEIRD_KINDS } from '../data/level1-patrons.js';
+import { ANGRY, ASK, LINES, NAMES, NIGHT_ASK, NIGHT_CREATURES, NIGHT_LINES, NIGHT_TITLES, THANKS, TIPS, TITLES, WEIRD } from '../data/level1-patrons.js';
 import { P } from '../data/palette.js';
 import { SFX } from '../engine/audio.js';
 import { getAuraInfo } from '../engine/aura.js';
@@ -48,8 +48,8 @@ export function pickType(){
   return 'PRET';
 }
 export function makePatron(type, tuto){
-  const ph = phase();
-  const maxP = tuto ? 70 : (ph === 1 ? 62 : ph === 2 ? 54 : 46) + rnd() * 8 - 4;      // usagers plus patients
+  const ph = phase(), night = isNightMode();
+  const maxP = tuto ? 70 : (ph === 1 ? 62 : ph === 2 ? 54 : 46) + rnd() * 8 - 4;
   const p = {
     id: ++G.idc, type, tuto: !!tuto, look: randLook(), name: randName(), steps: STEPS[type].slice(), done: [],
     errors: 0, x: -14, y: LANE, facing: 1, moving: true, anim: rnd(), pat: maxP, maxP, rang: false,
@@ -70,11 +70,12 @@ export function makePatron(type, tuto){
   }
   const n = p.borrow + p.ret;
   if (n){ p.hold = 'books'; for (let i = 0; i < n; i++) p.books.push(pick(P.spines)); }
-  p.speech = type === 'ORIENT' ? pick(ASK[p.space]) : pick(LINES[type]);
+  const askPool = night ? NIGHT_ASK : ASK, linePool = night ? NIGHT_LINES : LINES;
+  p.speech = type === 'ORIENT' ? pick(askPool[p.space]) : pick(linePool[type]);
   return p;
 }
 export function makeResa(){
-  const titre = pick(TITLES), necro = titre.startsWith('Le Necronomicon');
+  const titre = pick(isNightMode() ? NIGHT_TITLES : TITLES), necro = titre.startsWith('Le Necronomicon');
   let casier = 'C2';
   if (!necro) do { casier = pick('ABCDE') + rint(1, 3); } while (casier === 'C2');
   return { casier, titre, color: necro ? '#3a2448' : pick(P.spines) };
@@ -82,9 +83,15 @@ export function makeResa(){
 export function pickWeird(){
   if (!isNightMode()) return null;
   if (G.t < 4 || rnd() > .76) return null;
-  const pool = rnd() < .82 ? NIGHT_CREATURES : WEIRD_KINDS;
-  const unseen = pool.filter(k => !G.weirdCount[k]);
-  return pick(unseen.length ? unseen : pool);
+  const unseen = NIGHT_CREATURES.filter(k => !G.weirdCount[k]);
+  return pick(unseen.length ? unseen : NIGHT_CREATURES);
+}
+export function refreshQueueRequestsForNight(){
+  for (const p of G.queue){
+    if (p === G.cur || p.weird) continue;
+    p.speech = p.type === 'ORIENT' ? pick(NIGHT_ASK[p.space]) : pick(NIGHT_LINES[p.type]);
+    if (p.resa && !p.resa.done) p.resa.titre = pick(NIGHT_TITLES);
+  }
 }
 export function makeWeird(kind){
   const w = WEIRD[kind], req = pick(w.reqs);

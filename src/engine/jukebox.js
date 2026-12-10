@@ -4,6 +4,7 @@ import { getMaxAuraUnlocked } from './aura.js';
 import { sqSpawnNote, sqSyncUI } from './quests.js';
 import { muted } from './runtime.js';
 import { $, fr, pick, rnd } from './utils.js';
+import { refreshQueueRequestsForNight } from '../entities/level1-patrons.js';
 import { COOL } from '../entities/state.js';
 import { banner } from '../render/ui/hud-l1.js';
 
@@ -53,10 +54,11 @@ export function coolStop(fromEnd){
 }
 export function coolAnnounceDance(tr){
   COOL.nightFlash = 1;
+  if (typeof refreshQueueRequestsForNight === 'function') refreshQueueRequestsForNight();
   if (typeof sqSpawnNote === 'function'){
     for (let i = 0; i < 12; i++) sqSpawnNote(45 + rnd() * 230, 56 + rnd() * 64, pick(['#d93860', '#d8cce8', '#cfa86a', '#9c6ec4']));
   }
-  if (typeof banner === 'function') banner(`🌙 MONDE DE LA NUIT · « ${tr.title} » — ambiance gothique, pouvoirs & créatures éveillés !`);
+  if (typeof banner === 'function') banner(`🌙 MONDE DE LA NUIT · « ${tr.title} » — ambiance gothique, horreur & fantastique !`);
 }
 const audioBlobCache = {};
 function resolveAudioSrc(src){

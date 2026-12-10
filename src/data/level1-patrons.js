@@ -119,4 +119,92 @@ export const WEIRD = {
   }
 };
 export const WEIRD_KINDS = ['PUNK', 'MUMMY', 'ZOMBIE', 'CREATURE', 'VAMPIRE', 'WEREWOLF'];
-export const NIGHT_CREATURES = ['VAMPIRE', 'WEREWOLF', 'MUMMY', 'CREATURE'];
+export const NIGHT_CREATURES = ['VAMPIRE', 'WEREWOLF', 'MUMMY', 'CREATURE', 'ZOMBIE'];
+
+/* ---------- Demandes 100 % fantastique & horreur (Mode Nuit) ---------- */
+export const NIGHT_LINES = {
+  PRET: [
+    'Bonsoir… je voudrais emprunter ces romans d’horreur et de maisons hantées.',
+    'Je prends cette intégrale de Lovecraft et ces films d’épouvante, s’il vous plaît.',
+    'C’est pour emprunter ces classiques gothiques et ce DVD de Nosferatu !',
+    'Je peux emprunter ces romans de vampires et de dark fantasy ?',
+    'Un prêt nocturne pour ces récits fantastiques, merci !'
+  ],
+  RETOUR: [
+    'Je rapporte Dracula et Shining… je n’ai pas fermé l’œil de la semaine.',
+    'C’est pour un retour : ces DVD de films d’horreur étaient terrifiants !',
+    'Je rends mes romans fantastiques avant minuit !',
+    'J’ai fini ces mangas d’épouvante, je vous les rends.',
+    'Un retour de grimoires et de films fantastiques, s’il vous plaît !'
+  ],
+  RETOUR_PRET: [
+    'Je rends Frankenstein et j’emprunte ces films de vampires !',
+    'Un retour de romans gothiques, et je repars avec cette anthologie d’horreur.',
+    'Je rapporte mes contes macabres et j’emprunte la suite de cette saga fantastique !'
+  ],
+  INSCR: [
+    'Bonsoir, je voudrais m’inscrire pour accéder au rayon horreur et fantastique.',
+    'On m’a dit que vous aviez un fonds incroyable de films d’épouvante : je peux m’abonner ?',
+    'Je viens d’arriver en ville et je cherche une carte pour vos romans gothiques !'
+  ],
+  INSCR_PRET: [
+    'C’est ma première nuit ici : je voudrais m’inscrire et emprunter ce recueil de Poe.',
+    'Je n’ai pas encore de carte, mais il me faut absolument ce DVD de film fantastique !'
+  ],
+  RENOUV: [
+    'Ma carte a expiré depuis la dernière pleine lune, je peux la renouveler ?',
+    'Je voudrais réabonner mon dossier pour continuer mes emprunts d’horreur !',
+    'On m’a dit que ma carte était morte… pouvez-vous la ressusciter ?'
+  ],
+  RESA: [
+    'On m’a prévenu que ma réservation de roman gothique m’attendait.',
+    'J’ai reçu un message pour un film d’épouvante mis de côté dans les casiers.',
+    'Je viens chercher ma réservation fantastique !'
+  ],
+  RESA_RETOUR: [
+    'Je rends ce coffret d’horreur et je viens chercher ma réservation fantastique !',
+    'Un retour de roman de fantômes, et j’ai un grimoire réservé qui m’attend.'
+  ]
+};
+NIGHT_LINES.EXPIRE_PRET = NIGHT_LINES.PRET;
+
+export const NIGHT_ASK = {
+  JEUNESSE: [
+    'Vous avez des histoires de fantômes et des albums de monstres pour enfants ?',
+    'Où sont les Chair de Poule et les contes de sorcières ?',
+    'Je cherche des romans fantastiques jeunesse avec des vampires gentils !'
+  ],
+  BD: [
+    'Où sont les mangas d’horreur de Junji Ito et les comics gothiques ?',
+    'Je cherche des BD de dark fantasy et de loups-garous !',
+    'Avez-vous des romans graphiques adaptés de Lovecraft ou d’Edgar Allan Poe ?'
+  ],
+  MUSIQUE: [
+    'Où sont les DVD de films d’horreur classiques, Dracula et Nosferatu ?',
+    'Vous avez les bandes originales de films fantastiques et des vinyles gothiques ?',
+    'Je cherche des Blu-ray de cinéma d’épouvante des années 70-80 !'
+  ],
+  PRESSE: [
+    'Vous avez le dernier numéro de Mad Movies ou de L’Écran Fantastique ?',
+    'Où trouve-t-on vos revues sur le cinéma d’horreur et la littérature de l’étrange ?',
+    'Avez-vous des magazines spécialisés en fantastique et légendes urbaines ?'
+  ],
+  PATRIMOINE: [
+    'Peut-on consulter vos anciens grimoires et éditions gothiques du XIXe siècle ?',
+    'Où sont les manuscrits rares sur les légendes de fantômes et d’alchimie ?',
+    'Avez-vous des éditions anciennes de Mary Shelley et de Bram Stoker ?'
+  ],
+  NUMERIQUE: [
+    'Vos postes donnent-ils accès à la VOD de films d’horreur et fantastiques ?',
+    'Je voudrais consulter en ligne les archives des films muets d’épouvante !',
+    'Où utiliser un ordinateur pour mes recherches sur les mythes vampiriques ?'
+  ]
+};
+
+export const NIGHT_TITLES = [
+  'Dracula', 'Carmilla', 'Frankenstein ou le Prométhée moderne', 'Le Horla',
+  'L’Appel de Cthulhu', 'Les Montagnes hallucinées', 'La Chute de la maison Usher',
+  'Nosferatu (DVD)', 'Suspiria (Blu-ray)', 'Shining', 'Entretien avec un vampire',
+  'Le Château d’Otrante', 'La Maison des feuilles', 'L’Écran Fantastique (hors-série)',
+  'Le Necronomicon (exemplaire unique)'
+];

@@ -35,18 +35,20 @@ export function coolSyncUI(){
 export function coolStopSynth(){
   if (COOL.timer){ clearInterval(COOL.timer); COOL.timer = null; }
 }
-export function coolStop(){
+export function coolStop(fromEnd){
   const wasNight = isNightMode();
   coolStopSynth();
   const aud = $('auraAudio');
-  if (aud){ try { aud.pause(); aud.currentTime = 0; } catch {} }
+  if (aud){ aud.onended = null; try { aud.pause(); aud.currentTime = 0; } catch {} }
   const frEl = $('auraYtFrame');
   if (frEl) frEl.src = 'about:blank';
   COOL.playingLv = 0;
   COOL.mode = null;
   COOL.bats = [];
   coolSyncUI();
-  if (wasNight && typeof banner === 'function') banner('☀️ Retour en mode Bibliothèque normale.');
+  if (wasNight && typeof banner === 'function'){
+    banner(fromEnd ? '☀️ Fin de la chanson — retour en mode Bibliothèque normale.' : '☀️ Retour en mode Bibliothèque normale.');
+  }
   if ($('coolMenu') && !$('coolMenu').hidden) coolRenderMenu();
 }
 export function coolAnnounceDance(tr){
@@ -82,23 +84,26 @@ export function coolPlayTrack(lvl){
     if (frEl) frEl.src = 'about:blank';
     COOL.playingLv = lvl;
     COOL.mode = 'mp3';
-    aud.loop = true;
+    aud.loop = false;
     aud.volume = .85;
+    aud.onended = () => {
+      if (COOL.mode === 'mp3' && COOL.playingLv === lvl) coolStop(true);
+    };
     aud.onerror = () => {
       if (COOL.mode === 'mp3' && COOL.playingLv === lvl && tr.ytId && frEl){
         COOL.mode = 'yt';
-        frEl.src = `https://www.youtube.com/embed/${tr.ytId}?autoplay=1&loop=1&playlist=${tr.ytId}&rel=0`;
+        frEl.src = `https://www.youtube.com/embed/${tr.ytId}?autoplay=1&rel=0`;
       }
     };
     aud.src = resolveAudioSrc(tr.mp3);
     aud.muted = muted;
     aud.play().catch(() => {});
   } else {
-    if (aud){ try { aud.pause(); } catch {} }
+    if (aud){ aud.onended = null; try { aud.pause(); } catch {} }
     COOL.playingLv = lvl;
     COOL.mode = 'yt';
     if (frEl){
-      frEl.src = `https://www.youtube.com/embed/${tr.ytId}?autoplay=1&loop=1&playlist=${tr.ytId}&rel=0`;
+      frEl.src = `https://www.youtube.com/embed/${tr.ytId}?autoplay=1&rel=0`;
     }
   }
   coolAnnounceDance(tr);
@@ -114,15 +119,16 @@ export function coolPlaySynth(lvl){
   const tr = AURA_TRACKS.find(t => t.lvl === lvl); if (!tr) return;
   audio();
   const aud = $('auraAudio'), frEl = $('auraYtFrame');
-  if (aud){ try { aud.pause(); } catch {} }
+  if (aud){ aud.onended = null; try { aud.pause(); } catch {} }
   if (frEl) frEl.src = 'about:blank';
   coolStopSynth();
   COOL.playingLv = lvl;
   COOL.mode = 'synth';
   COOL.step = 0;
-  const stepMs = Math.round(60000 / tr.bpm / 2);
+  const stepMs = Math.round(60000 / tr.bpm / 2), maxSteps = 256;
   const tick = () => {
     if (COOL.mode !== 'synth' || COOL.playingLv !== lvl) return;
+    if (COOL.step >= maxSteps){ coolStop(true); return; }
     if (!muted){
       const i = COOL.step % tr.bass.length;
       const bf = tr.bass[i], lf = tr.lead[i];

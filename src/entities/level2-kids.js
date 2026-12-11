@@ -21,7 +21,7 @@ export function kReset(){
     cool: 0, shhCharge: 1, freeze: 0, ghostX: null, nextSpawn: 1, idc: 0, hover: null,
     throwT: 0, hurt: 0, shake: 0, seen: {}, wave: false, b1: false, first: true, win: false,
     catWake: 0, purr: 0, pets: 0, nextMeow: 22, sparks: [],
-    ravenSay: 0, ravenFlap: 0, nextCaw: 24, tentT: 0, nextTent: 14
+    ravenSay: 0, ravenFlap: 0, nextCaw: 24, tentT: 0, nextTent: 14, darkOffered: false
   });
   G.floats = [];
   kHint(K_TIPS.START);

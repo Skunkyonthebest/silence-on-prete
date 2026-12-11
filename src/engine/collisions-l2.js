@@ -5,6 +5,7 @@ import { SFX } from './audio.js';
 import { getAuraInfo } from './aura.js';
 import { isNightMode } from './jukebox.js';
 import { sqActive, sqProgress } from './quests.js';
+import { openDarkPrompt } from './screens.js';
 import { clamp, pick, rnd } from './utils.js';
 import { float } from '../entities/level1-effects.js';
 import { kHint, kMult, kSpark, kTip } from '../entities/level2-kids.js';
@@ -27,6 +28,8 @@ export function kHit(k, type){
   if (type === k.wish){
     k.state = 'read'; k.t = 14 + rnd() * 6; k.book = type;
     K.combo++; K.bestCombo = Math.max(K.bestCombo, K.combo);
+    const askDark = !K.darkOffered && !isNightMode() && K.combo >= 5;
+    if (askDark) K.darkOffered = true;
     const nightBonus = isNightMode() && (k.kind === 'VAMPIRE' || k.kind === 'WEREWOLF') ? 35 : 0;
     const pts = Math.round(100 * kMult() * (sqActive('cat') ? 1.15 : 1)) + nightBonus; K.score += pts; K.calmed++;
     if (K.calmed % K_REGEN === 0 && K.calm < K_CALM){ K.calm++; float('+1 cœur', K_LIB.x, K_LIB.y - 34, '#ff8fa3', 5.5); kHint(K_TIPS.REGEN); }
@@ -36,6 +39,7 @@ export function kHit(k, type){
     else if (k.kind === 'ALIEN') float(pick(['Bip bip !', 'Livre terrien !', 'Merci, Terre !']), k.x + 4, k.y - 31, '#9fffb8', 5);
     else if (type === 'FRISSON' || rnd() < .45) float('« ' + pick(K_READS[type]) + ' »', clamp(k.x + 4, 62, 256), k.y - 31, '#e3b8ff', 4.6);
     SFX.pop();
+    if (askDark) openDarkPrompt();
   } else {
     k.state = 'sulk'; k.t = 3.5; k.book = type; K.combo = 0; K.wrong++;
     float(k.kind === 'ALIEN' ? pick(['Bzzt ?!', 'Erreur 404 !', 'Pas terrien…']) : pick(['Pas celui-là !', 'Bof…', 'J’en veux pas !']), k.x, k.y - 22, '#ff9a55', 5.5);

@@ -180,7 +180,7 @@ export function coolRenderMenu(){
   }).join('');
   const stopRow = night
     ? '<button class="cool-stop" type="button" role="menuitem" data-cool-stop="1">☀️ Retour Bibliothèque normale</button>'
-    : `<div class="cool-mode-hint">${fr(maxLv > 0 ? '🌙 Lancez une piste pour activer la Dark Library !' : '🔒 Combo ×5 sans erreur au Niveau 1 pour ouvrir la Dark Library.')}</div>`;
+    : `<div class="cool-mode-hint">${fr(maxLv > 0 ? '🌙 Lancez une piste pour activer la Dark Library !' : '🔒 Combo ×5 sans erreur (N1 ou N2) pour ouvrir la Dark Library.')}</div>`;
   menu.innerHTML = `<div class="cool-menu-hd"><span>${night ? '🌙 Dark Library' : '☀️ Bibliothèque normale'}</span><span>${maxLv}/3</span></div>${rows}${stopRow}`;
   menu.querySelectorAll('[data-cool-play]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); coolPlayTrack(+b.dataset.coolPlay); }));
   menu.querySelectorAll('[data-cool-synth]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); coolPlaySynth(+b.dataset.coolSynth); }));

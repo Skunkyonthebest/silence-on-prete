@@ -1,7 +1,7 @@
 import { DESK_X, GAP, GOAL_N, GOAL_SAT } from '../data/level1-config.js';
 import { SFX, audio, thunder } from './audio.js';
 import { getAuraInfo, getMaxAuraUnlocked, notifyParentMedals, syncMedalsFromProgress, unlockMedal, updateAuraHud } from './aura.js';
-import { coolPlayTrack } from './jukebox.js';
+import { coolPlayTrack, coolSyncUI } from './jukebox.js';
 import { sqResetLevel, sqSyncUI } from './quests.js';
 import { LEVEL, setLast, setLevelVar } from './runtime.js';
 import { $, fr, store } from './utils.js';
@@ -20,6 +20,7 @@ import { starsHTML } from '../render/ui/icons.js';
 export const OVERLAYS = ['ovTitle', 'ovBrief', 'ovBrief2', 'ovBrief3', 'ovBrief4', 'ovBrief5', 'ovBrief6', 'ovPause', 'ovDark', 'ovEnd', 'ovQuests'];
 export function setLevel(n){
   setLevelVar(n);
+  G.darkPrompt = false;
   const pg = $('page');
   pg.classList.toggle('lvl1', n === 1); pg.classList.toggle('lvl2', n === 2); pg.classList.toggle('lvl3', n === 3); pg.classList.toggle('lvl4', n === 4); pg.classList.toggle('lvl5', n === 5); pg.classList.toggle('lvl6', n === 6);
   cv.classList.toggle('aim', n === 2);
@@ -28,6 +29,7 @@ export function setLevel(n){
   cv.setAttribute('aria-label', ['', 'Le hall de la médiathèque et la banque d’accueil', 'L’espace jeunesse de la médiathèque', 'Le labyrinthe du 8e sous-sol', 'La salle de réunion de la médiathèque', 'La réserve patrimoniale et les manuscrits anciens', 'La table de bonneteau de la Commission d’avancement'][n]);
   for (const k in HC) delete HC[k];
   sqResetLevel();
+  coolSyncUI();
   refit();
 }
 export function show(id){
@@ -43,7 +45,7 @@ export function refreshBest(){
   const info = getAuraInfo(), maxLv = getMaxAuraUnlocked(), box = $('titleAura');
   if (box){
     const nextHint = info.level < 3
-      ? `Enchaînez 5 usagers sans erreur au Niveau 1 pour activer la Dark Library · 🎧 ${maxLv}/3 musiques`
+      ? `Enchaînez un combo ×5 sans erreur (N1 ou N2) pour activer la Dark Library · 🎧 ${maxLv}/3 musiques`
       : `Rang maximal atteint (${info.stars}/18 ★) · 🎧 3/3 musiques Dark Library débloquées !`;
     box.innerHTML = `<div class="aura-head"><b>Dark Library · ${fr(info.name)}</b><span class="aura-tag">Nv. ${info.level} / 3 · 🎧 ${maxLv}/3</span></div>`
       + `<div>${fr(info.desc)}</div><small>${fr(nextHint)}</small>`;
@@ -81,7 +83,15 @@ export function openDarkPrompt(){
   if (G.state !== 'play') return;
   G.state = 'pause';
   G.darkPrompt = true;
-  if (COOL.maxLv < 1){ COOL.maxLv = 1; store.set('sop.auraMax', 1); }
+  const minLv = LEVEL >= 2 ? 2 : 1;
+  if (COOL.maxLv < minLv){ COOL.maxLv = minLv; store.set('sop.auraMax', COOL.maxLv); }
+  const lede = $('darkLede');
+  if (lede){
+    lede.innerHTML = fr(LEVEL === 2
+      ? 'Cinq enfants calmés sans la moindre erreur… Les lumières vacillent, les éclairs grondent derrière la fenêtre et la musique gothique s’éveille. Osez-vous activer le mode <b>Dark Library</b>, ou ça vous fait trop peur ?'
+      : 'Cinq usagers servis sans la moindre faute… Les lumières vacillent, les éclairs grondent derrière la verrière et la musique gothique s’éveille. Osez-vous activer le mode <b>Dark Library</b>, ou ça vous fait trop peur ?');
+  }
+  coolSyncUI();
   try { thunder(.38); } catch {}
   show('ovDark');
 }
@@ -93,7 +103,8 @@ export function answerDarkPrompt(enter){
   setLast(performance.now());
   if (enter){
     audio();
-    if (COOL.maxLv < 1){ COOL.maxLv = 1; store.set('sop.auraMax', 1); }
+    const minLv = LEVEL >= 2 ? 2 : 1;
+    if (COOL.maxLv < minLv){ COOL.maxLv = minLv; store.set('sop.auraMax', COOL.maxLv); }
     coolPlayTrack(1);
   } else {
     SFX.click();

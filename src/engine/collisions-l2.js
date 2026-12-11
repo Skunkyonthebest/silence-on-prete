@@ -28,7 +28,7 @@ export function kHit(k, type){
   if (type === k.wish){
     k.state = 'read'; k.t = 14 + rnd() * 6; k.book = type;
     K.combo++; K.bestCombo = Math.max(K.bestCombo, K.combo);
-    const askDark = !K.darkOffered && !isNightMode() && K.combo >= 5;
+    const askDark = !K.darkOffered && !isNightMode() && K.combo >= 10;
     if (askDark) K.darkOffered = true;
     const nightBonus = isNightMode() && (k.kind === 'VAMPIRE' || k.kind === 'WEREWOLF') ? 35 : 0;
     const pts = Math.round(100 * kMult() * (sqActive('cat') ? 1.15 : 1)) + nightBonus; K.score += pts; K.calmed++;

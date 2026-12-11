@@ -45,7 +45,7 @@ export function refreshBest(){
   const info = getAuraInfo(), maxLv = getMaxAuraUnlocked(), box = $('titleAura');
   if (box){
     const nextHint = info.level < 3
-      ? `Enchaînez un combo ×5 sans erreur (N1 ou N2) pour activer la Dark Library · 🎧 ${maxLv}/3 musiques`
+      ? `Enchaînez un combo ×5 (N1) ou ×10 (N2) sans erreur pour activer la Dark Library · 🎧 ${maxLv}/3 musiques`
       : `Rang maximal atteint (${info.stars}/18 ★) · 🎧 3/3 musiques Dark Library débloquées !`;
     box.innerHTML = `<div class="aura-head"><b>Dark Library · ${fr(info.name)}</b><span class="aura-tag">Nv. ${info.level} / 3 · 🎧 ${maxLv}/3</span></div>`
       + `<div>${fr(info.desc)}</div><small>${fr(nextHint)}</small>`;
@@ -85,10 +85,11 @@ export function openDarkPrompt(){
   G.darkPrompt = true;
   const minLv = LEVEL >= 2 ? 2 : 1;
   if (COOL.maxLv < minLv){ COOL.maxLv = minLv; store.set('sop.auraMax', COOL.maxLv); }
-  const lede = $('darkLede');
+  const eb = $('darkEyebrow'), lede = $('darkLede');
+  if (eb) eb.textContent = fr(LEVEL === 2 ? 'Combo ×10 sans erreur !' : 'Combo ×5 sans erreur !');
   if (lede){
     lede.innerHTML = fr(LEVEL === 2
-      ? 'Cinq enfants calmés sans la moindre erreur… Les lumières vacillent, les éclairs grondent derrière la fenêtre et la musique gothique s’éveille. Osez-vous activer le mode <b>Dark Library</b>, ou ça vous fait trop peur ?'
+      ? 'Dix enfants calmés sans la moindre erreur… Les lumières vacillent, les éclairs grondent derrière la fenêtre et la musique gothique s’éveille. Osez-vous activer le mode <b>Dark Library</b>, ou ça vous fait trop peur ?'
       : 'Cinq usagers servis sans la moindre faute… Les lumières vacillent, les éclairs grondent derrière la verrière et la musique gothique s’éveille. Osez-vous activer le mode <b>Dark Library</b>, ou ça vous fait trop peur ?');
   }
   coolSyncUI();

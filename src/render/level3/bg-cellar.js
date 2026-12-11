@@ -24,38 +24,46 @@ export function drawBG3(g){
         if (!'oSKC'.includes(q3tile(x - 1, y))) R(g, '#a87d3c', px, py, 1, 8);
         if (!'oSKC'.includes(q3tile(x + 1, y))) R(g, '#8a6430', px + 7, py, 1, 8);
       } else if (c === 'h'){                                    // dalles runiques de la crypte
-        R(g, '#1e2c25', px, py, 8, 8);
-        R(g, '#273a30', px + 1, py + 1, 6, 6);
-        R(g, '#324a3d', px + 1, py + 1, 6, 1);
-        R(g, '#16211c', px, py + 7, 8, 1); R(g, '#16211c', px + 7, py, 1, 8);
+        R(g, '#1b2b24', px, py, 8, 8);
+        R(g, '#253c31', px + 1, py + 1, 6, 6);
+        R(g, '#345444', px + 1, py + 1, 6, 1);
+        R(g, '#131e19', px, py + 7, 8, 1); R(g, '#131e19', px + 7, py, 1, 8);
         // gravure spectrale discrète
-        R(g, 'rgba(130,245,180,.18)', px + 2, py + 3, 4, 1);
-        R(g, 'rgba(130,245,180,.14)', px + 3 + (x % 2), py + 2, 1, 3);
-      } else {                                                  // dalles de pierre biseautées du sous-sol
-        const base = rp(['#3a4139', '#363d35', '#3e453d', '#383f37']);
+        R(g, 'rgba(126,250,186,.22)', px + 2, py + 3, 4, 1);
+        R(g, 'rgba(126,250,186,.16)', px + 3 + (x % 2), py + 2, 1, 3);
+      } else {                                                  // dalles de pierre humides contrastées
+        const base = rp(['#465048', '#414b43', '#4b554d', '#444e46']);
         R(g, base, px, py, 8, 8);
-        R(g, shade(base, .12), px, py, 7, 1); R(g, shade(base, .08), px, py + 1, 1, 6);
-        R(g, '#252a24', px, py + 7, 8, 1); R(g, '#252a24', px + 7, py, 1, 8);
-        if (r() < .20){ const cx = px + 1 + Math.floor(r() * 4), cy = py + 1 + Math.floor(r() * 4); R(g, '#272c26', cx, cy, 1, 1); R(g, '#272c26', cx + 1, cy + 1, 2, 1); }
-        if (r() < .12) R(g, 'rgba(66,98,64,.24)', px + 1 + Math.floor(r() * 5), py + 1 + Math.floor(r() * 5), 2, 1);
+        R(g, shade(base, .16), px, py, 7, 1); R(g, shade(base, .10), px, py + 1, 1, 6);
+        R(g, '#212722', px, py + 7, 8, 1); R(g, '#212722', px + 7, py, 1, 8);
+        if (r() < .24){ const cx = px + 1 + Math.floor(r() * 4), cy = py + 1 + Math.floor(r() * 4); R(g, '#2a312b', cx, cy, 1, 1); R(g, '#2a312b', cx + 1, cy + 1, 2, 1); }
+        if (r() < .15) R(g, 'rgba(72,110,74,.26)', px + 1 + Math.floor(r() * 5), py + 1 + Math.floor(r() * 5), 2, 1);
+        if (r() < .16) R(g, 'rgba(196,226,232,.14)', px + 2 + Math.floor(r() * 4), py + 2 + Math.floor(r() * 3), 2, 1);
       }
-      // ombres portées des murs / rayonnages (relief 3D)
-      if (wallish(q3tile(x, y - 1))){ R(g, 'rgba(8,10,12,.38)', px, py, 8, 1); R(g, 'rgba(8,10,12,.16)', px, py + 1, 8, 1); }
-      if (wallish(q3tile(x - 1, y))) R(g, 'rgba(8,10,12,.22)', px, py, 1, 8);
+      // ombres portées 2.5D profondes des murs / rayonnages
+      if (wallish(q3tile(x, y - 1))){
+        R(g, 'rgba(6,10,14,.52)', px, py, 8, 1);
+        R(g, 'rgba(6,10,14,.26)', px, py + 1, 8, 1);
+        R(g, 'rgba(6,10,14,.10)', px, py + 2, 8, 1);
+      }
+      if (wallish(q3tile(x - 1, y))){
+        R(g, 'rgba(6,10,14,.30)', px, py, 1, 8);
+        R(g, 'rgba(6,10,14,.12)', px + 1, py, 1, 8);
+      }
       continue;
     }
     const front = !wallish(q3tile(x, y + 1)), border = x === 0 || y === 0 || x === Q_COLS - 1 || y === Q_ROWS - 1;
-    if (c === '#' && border){                                   // murs de pierre taillée
-      R(g, '#222620', px, py, 8, 8);
-      R(g, '#2d322a', px + (y % 2) * 4, py + 1, 4, 3);
-      R(g, '#363c32', px + (y % 2) * 4, py + 1, 4, 1);
-      R(g, '#181b16', px, py + 4, 8, 1); R(g, '#161914', px, py + 7, 8, 1);
+    if (c === '#' && border){                                   // murs de pierre taillée 2.5D
+      R(g, '#1e231e', px, py, 8, 8);
+      R(g, '#2c332b', px + (y % 2) * 4, py + 1, 4, 3);
+      R(g, '#3b4439', px + (y % 2) * 4, py + 1, 4, 1);
+      R(g, '#141814', px, py + 4, 8, 1); R(g, '#121512', px, py + 7, 8, 1);
       if (front){
-        R(g, '#2f352c', px, py + 3, 8, 5);
-        R(g, '#3b4237', px + (x % 2) * 4, py + 3, 4, 2);
-        R(g, '#464e42', px + (x % 2) * 4, py + 3, 4, 1);
-        R(g, '#232821', px, py + 5, 8, 1); R(g, '#1a1e18', px, py + 7, 8, 1);
-        if (r() < .22){ R(g, '#344c36', px + 1 + Math.floor(r() * 5), py + 3, 2, 2); R(g, '#283d2a', px + 2 + Math.floor(r() * 4), py + 5, 1, 2); }
+        R(g, '#2d342c', px, py + 3, 8, 5);
+        R(g, '#3c453a', px + (x % 2) * 4, py + 3, 4, 2);
+        R(g, '#4e594b', px + (x % 2) * 4, py + 3, 4, 1);
+        R(g, '#20261f', px, py + 5, 8, 1); R(g, '#161b15', px, py + 7, 8, 1);
+        if (r() < .24){ R(g, '#345238', px + 1 + Math.floor(r() * 5), py + 3, 2, 2); R(g, '#263e2a', px + 2 + Math.floor(r() * 4), py + 5, 1, 2); }
       }
       continue;
     }
@@ -85,37 +93,42 @@ export function drawBG3(g){
       if (r() < .6){ R(g, '#886842', px - 1, py, 6, 1); R(g, '#4b306e', px + 2, py + 2, 3, 2); R(g, '#e6be5c', px + 3, py + 2, 1, 2); }
       continue;
     }
-    const dmg = c === 'g';                                      // rayonnage en chêne (abîmé/spectral si g)
+    const dmg = c === 'g';                                      // rayonnage 2.5D en chêne (brèche spectrale si g)
     const leftWall = wallish(q3tile(x - 1, y)), rightWall = wallish(q3tile(x + 1, y));
-    R(g, dmg ? '#363532' : '#402c1e', px, py, 8, 8);
-    R(g, dmg ? '#4a4a44' : '#5e432e', px, py, 8, 1);            // corniche supérieure
-    R(g, dmg ? '#2c2c29' : '#322216', px, py + 2, 8, 1);
-    if (!leftWall) R(g, dmg ? '#484a45' : '#553c29', px, py, 1, 8);
-    if (!rightWall) R(g, dmg ? '#252623' : '#2a1c12', px + 7, py, 1, 8);
+    R(g, dmg ? '#26342e' : '#3a2619', px, py, 8, 8);
+    R(g, dmg ? '#466656' : '#6f5036', px, py, 8, 1);            // corniche supérieure lumineuse
+    R(g, dmg ? '#1e2c26' : '#2a1a10', px, py + 2, 8, 1);
+    if (!leftWall) R(g, dmg ? '#4e725e' : '#5e422c', px, py, 1, 8);
+    if (!rightWall) R(g, dmg ? '#1a2420' : '#21150d', px + 7, py, 1, 8);
     if (dmg){
-      R(g, '#161816', px + 2 + Math.floor(r() * 3), py + 1, 2, 2);
-      R(g, 'rgba(130,248,185,.22)', px + 1, py, 6, 1);
+      // Planches brisées + faille spectrale émeraude nettement visible
+      R(g, '#121c18', px + 2, py, 4, 3);
+      R(g, '#527864', px + 1, py + 1, 1, 2); R(g, '#527864', px + 6, py + 1, 1, 2);
+      R(g, '#70f2b0', px + 3, py + 1, 2, 1);
+      R(g, 'rgba(116,255,184,.42)', px + 2, py + 2, 4, 1);
     }
     if (front){
-      R(g, '#18110b', px, py + 3, 8, 4);
+      R(g, dmg ? '#101a16' : '#140e09', px, py + 3, 8, 4);
       let bx = px + (leftWall ? 0 : 1), endX = px + (rightWall ? 8 : 7);
       while (bx < endX){
         const w = 1 + Math.floor(r() * 2);
-        if (dmg && r() < .52){ bx += w; continue; }
+        if (dmg && (bx >= px + 2 && bx <= px + 5 || r() < .55)){ bx += w; continue; }
         const h = 3 + Math.floor(r() * 2), bw = Math.min(w, endX - bx), col = rp(spines);
         R(g, col, bx, py + 7 - h, bw, h);
-        if (bw >= 2) R(g, shade(col, -.24), bx + bw - 1, py + 7 - h, 1, h);
-        if (r() < .32) R(g, '#d8b45c', bx, py + 8 - h, 1, 1);   // dorure de tranche
+        if (bw >= 2) R(g, shade(col, -.26), bx + bw - 1, py + 7 - h, 1, h);
+        if (r() < .35) R(g, '#e4be62', bx, py + 8 - h, 1, 1);   // dorure de tranche
         bx += w;
       }
-      R(g, dmg ? '#4f524c' : '#654832', px, py + 7, 8, 1);
-      if (!dmg && (x * 7 + y * 3) % 11 === 0) R(g, '#cfa042', px + 3, py + 7, 2, 1); // plaque de cote laiton
+      R(g, dmg ? '#426052' : '#745339', px, py + 7, 8, 1);
+      if (!dmg && (x * 7 + y * 3) % 11 === 0) R(g, '#dfb04a', px + 3, py + 7, 2, 1); // plaque de cote laiton
       if (dmg){
-        R(g, 'rgba(215,235,220,.42)', px + 1, py + 3, 1, 1); R(g, 'rgba(215,235,220,.38)', px + 2, py + 4, 1, 1);
-        R(g, 'rgba(140,255,195,.28)', px + 5, py + 3, 2, 1); R(g, 'rgba(215,235,220,.32)', px + 6, py + 5, 1, 1);
+        // Brèche centrale ouverte + éclats de bois & toiles
+        R(g, '#101a16', px + 3, py + 3, 2, 5);
+        R(g, 'rgba(116,255,186,.52)', px + 3, py + 4, 2, 2);
+        R(g, 'rgba(220,255,238,.55)', px + 2, py + 3, 1, 1); R(g, 'rgba(220,255,238,.45)', px + 5, py + 5, 1, 1);
       }
-    } else R(g, dmg ? '#262825' : '#2c1e14', px, py + 4, 8, 1);
-    if (dmg) R(g, 'rgba(130,255,185,.10)', px, py, 8, 8);
+    } else R(g, dmg ? '#1c2b24' : '#261910', px, py + 4, 8, 1);
+    if (dmg) R(g, 'rgba(116,255,186,.16)', px, py, 8, 8);
   }
   // trous de rats en arche au pied des murs
   for (const h of Q_HOLES){

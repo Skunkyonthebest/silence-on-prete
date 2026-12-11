@@ -133,10 +133,11 @@ export function coolPlayTrack(lvl){
     };
     aud.src = resolveAudioSrc(tr.mp3);
     aud.muted = muted;
-    try { aud.currentTime = 0; } catch {}
-    aud.play().then(() => {
-      if (COOL.mode === 'mp3' && COOL.playingLv === lvl) fadeMediaVolume(aud, getMusicVol(), 850);
-    }).catch(() => {});
+    const tgtVol = getMusicVol();
+    try { aud.volume = Math.min(.12, tgtVol); aud.currentTime = 0; } catch {}
+    const pr = aud.play();
+    fadeMediaVolume(aud, tgtVol, 700);
+    if (pr && pr.catch) pr.catch(() => {});
   } else {
     if (aud){ aud.onended = null; try { aud.pause(); } catch {} }
     COOL.playingLv = lvl;

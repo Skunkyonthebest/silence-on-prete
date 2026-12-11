@@ -4147,6 +4147,7 @@ let wetSend=null;
 let revNode=null;
 let masterComp=null;
 function clampVol(v,fb){
+if(v===null||v===undefined||v==='')return fb;
 const n=Number(v);
 return Number.isFinite(n)?Math.max(0,Math.min(1,n)):fb;
 }
@@ -13166,10 +13167,11 @@ frEl.src=`https://www.youtube.com/embed/${tr.ytId}?autoplay=1&rel=0`;
 };
 aud.src=resolveAudioSrc(tr.mp3);
 aud.muted=muted;
-try{aud.currentTime=0;}catch{}
-aud.play().then(()=>{
-if(COOL.mode==='mp3'&&COOL.playingLv===lvl)fadeMediaVolume(aud,getMusicVol(),850);
-}).catch(()=>{});
+const tgtVol=getMusicVol();
+try{aud.volume=Math.min(.12,tgtVol);aud.currentTime=0;}catch{}
+const pr=aud.play();
+fadeMediaVolume(aud,tgtVol,700);
+if(pr&&pr.catch)pr.catch(()=>{});
 }else{
 if(aud){aud.onended=null;try{aud.pause();}catch{}}
 COOL.playingLv=lvl;

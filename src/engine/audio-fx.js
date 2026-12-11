@@ -11,6 +11,7 @@ let revNode = null;
 let masterComp = null;
 
 function clampVol(v, fb){
+  if (v === null || v === undefined || v === '') return fb;
   const n = Number(v);
   return Number.isFinite(n) ? Math.max(0, Math.min(1, n)) : fb;
 }

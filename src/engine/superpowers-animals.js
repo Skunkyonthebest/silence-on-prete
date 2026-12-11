@@ -75,21 +75,14 @@ export function sqUpdateAnimals(dt){
       SQ.allyCd = 13.5;
       G.ravenFlap = .9;
       sqLaunchAllyRaven(75, 6, CART_X, 114, '#e0b04a', () => {
-        if (G.chariot > 0){
-          G.chariot--; G.score += 30;
-          float('Corbeau range le chariot ! +30', CART_X - 24, 96, '#ffe680', 5);
-        }
+        if (G.chariot > 0){ G.chariot--; G.score += 30; }
       });
     } else if (G.queue.length){
       const p = G.queue.reduce((a, b) => (a.pat / a.maxP < b.pat / b.maxP ? a : b));
       SQ.allyCd = 15.0;
       G.ravenFlap = .9;
       sqLaunchAllyRaven(75, 6, p.x, p.y - 22, '#ff8fa3', () => {
-        if (G.queue.includes(p)){
-          p.pat = Math.min(p.maxP, p.pat + p.maxP * .45);
-          G.score += 25;
-          float('Corbeau calme la file ! ♥', p.x, p.y - 36, '#ffd98a', 5);
-        }
+        if (G.queue.includes(p)){ p.pat = Math.min(p.maxP, p.pat + p.maxP * .45); G.score += 25; }
       });
     } else SQ.allyCd = 4.0;
   } else if (LEVEL === 2){
@@ -99,10 +92,7 @@ export function sqUpdateAnimals(dt){
       K.ravenFlap = .9;
       const bCol = BOOK[k.wish] ? BOOK[k.wish].color : '#e0b04a';
       sqLaunchAllyRaven(276, 10, k.x, k.y - 14, bCol, () => {
-        if (K.kids.includes(k) && (k.state === 'run' || k.state === 'grab')){
-          kHit(k, k.wish);
-          float('Corbeau livreur ! ♥', clamp(k.x, 54, W - 54), k.y - 34, '#ffe680', 5);
-        }
+        if (K.kids.includes(k) && (k.state === 'run' || k.state === 'grab')) kHit(k, k.wish);
       });
     } else SQ.allyCd = 4.0;
   } else if (LEVEL === 3){

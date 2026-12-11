@@ -12,7 +12,7 @@ import { mEnd } from '../entities/level4-meeting.js';
 import { d5KillEnemy } from '../entities/level5-actors.js';
 import { D5, G, K, M, P3, P6, Q, SQ } from '../entities/state.js';
 import { mSyncColoringUI } from '../render/level4/coloring-svg.js';
-import { dlgBye, renderSigb, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
+import { dlgIdle, renderSigb, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
 import { mHud } from '../render/ui/hud-levels.js';
 
 const laserNightCd = () => Math.round(SQ.laserMax * .75);
@@ -30,10 +30,7 @@ export function fireLaserPower(){
   }
   audio();
   if (LEVEL === 1){
-    if (!G.queue.length){
-      float('Aucun usager à vaporiser !', 200, 92, '#ffe4a0', 5.2);
-      return;
-    }
+    if (!G.queue.length) return;
     const ag = agentState();
     const eyeY = ag.y - 20, e1 = [ag.x - 5, eyeY], e2 = [ag.x + 1, eyeY];
     const victims = G.queue.slice(0, 2);
@@ -42,8 +39,7 @@ export function fireLaserPower(){
     SQ.laserCd = laserNightCd();
     G.shake = RM ? 0 : .32; G.flash = RM ? 0 : .38;
     sqSfxLaser();
-    const quips = ['VAPORISÉ !', 'DOSSIER CLOS !', 'RADIÉ DU SIGB !', 'PROCHAIN !'];
-    victims.forEach((p, idx) => {
+    victims.forEach(p => {
       const i = G.queue.indexOf(p); if (i >= 0) G.queue.splice(i, 1);
       if (G.counterArm === p.id){ G.counterArm = null; sendToLost('arm', 208, 119, .6); }
       if (p.trail){ p.trail = false; sendToLost('roll', p.x - 6, LANE - 2, .2); }
@@ -51,10 +47,9 @@ export function fireLaserPower(){
       const pts = Math.round((120 + (p.weird ? 35 : 0)) * (sqHas('cat') ? 1.15 : 1));
       G.score += pts; G.served++; G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
       G.notes.push(100);
-      float(`${quips[idx % quips.length]} +${pts}`, p.x, p.y - 34 - idx * 10, '#ff5c72', 6);
       if (G.cur === p){
         G.cur = null; toggleSpaces(false);
-        dlgBye(p, '… *bruit de cendres cosmiques* …');
+        dlgIdle('');
         renderSigb(); updateHighlight();
       }
     });

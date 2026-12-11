@@ -11,7 +11,7 @@ import { d5KillEnemy } from '../entities/level5-actors.js';
 import { D5, G, K, M, Q, SQ } from '../entities/state.js';
 import { weirdLook } from '../render/level1/weird-patrons.js';
 import { mSyncColoringUI } from '../render/level4/coloring-svg.js';
-import { banner, dlgBye, renderSigb, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
+import { banner, dlgIdle, renderSigb, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
 import { mHud } from '../render/ui/hud-levels.js';
 
 const necroNightCd = () => Math.round(SQ.necroMax * .75);
@@ -44,10 +44,9 @@ export function sqUpdateCurses(dt){
           const pts = Math.round((100 + (p.wasNight ? 35 : 0)) * (sqHas('cat') ? 1.15 : 1));
           G.score += pts; G.served++; G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
           G.notes.push(100);
-          float(`EN POUSSIÈRE ! +${pts}`, clamp(p.x, 46, W - 46), p.y - 30 - (count % 2) * 9, '#9cf07c', 5.4);
           if (G.cur === p){
             G.cur = null; toggleSpaces(false);
-            dlgBye(p, '… *tombe en poussière de zombie* …');
+            dlgIdle('');
             renderSigb(); updateHighlight();
           }
         }
@@ -65,7 +64,6 @@ export function sqUpdateCurses(dt){
         const pts = Math.round((70 + bonus) * (sqHas('cat') ? 1.15 : 1));
         K.calmed++; K.combo++; K.bestCombo = Math.max(K.bestCombo, K.combo);
         K.score += pts;
-        float(`EN POUSSIÈRE ! +${pts}`, clamp(k.x, 46, W - 46), k.y - 20, '#9cf07c', 5.2);
       }
       if (count > 0) K.shake = RM ? 0 : .2;
     } else if (c.lvl === 5 && LEVEL === 5){
@@ -99,10 +97,7 @@ export function fireNecroPower(fromUnlock){
   audio();
   if (LEVEL === 1){
     const targets = [...G.queue, ...G.leaving].filter(p => !p.zombified);
-    if (!targets.length){
-      if (!fromUnlock) float('Aucun usager à zombifier !', 190, 92, '#b8f4a0', 5.2);
-      return;
-    }
+    if (!targets.length) return;
     SQ.necroCd = necroNightCd();
     SQ.necroFlash = .85;
     G.shake = RM ? 0 : .26;
@@ -114,10 +109,8 @@ export function fireNecroPower(fromUnlock){
       p.weird = 'ZOMBIE';
       p.look = Object.assign({}, weirdLook('ZOMBIE'), { hair: p.look && p.look.hair || '#3a3028' });
       sqSpawnAsh(p.x, p.y, 14, ['#7ef078', '#429e50', '#c8ffb0']);
-      float('GRRR… ZOMBIE !', clamp(p.x, 46, W - 46), p.y - 34, '#9cf07c', 5.2);
     }
     SQ.zCurses.push({ lvl: 1, t: 1.15, targets });
-    if (!fromUnlock) banner('Malédiction du Necronomicon : Zombification !');
     sqSyncUI();
     return;
   }

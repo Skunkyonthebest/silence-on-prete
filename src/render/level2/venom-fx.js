@@ -3,7 +3,7 @@ import { K_LIB } from '../../data/level2-config.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp } from '../../engine/utils.js';
 import { G, SQ } from '../../entities/state.js';
-import { R, T, ctx } from '../canvas.js';
+import { R, ctx } from '../canvas.js';
 
 export function drawVenomRoarFX(){
   const anim = SQ.venomAnim;
@@ -55,12 +55,6 @@ export function drawVenomRoarFX(){
       R(ctx, '#18101c', Math.round(pg.x) - 1, Math.round(pg.y) - 1, flip ? 5 : 4, flip ? 4 : 5);
       R(ctx, '#fffaf0', Math.round(pg.x), Math.round(pg.y), flip ? 3 : 2, flip ? 2 : 3);
     }
-
-    // Lettrage comics géant « SHUUUT !! » jaillissant devant la mâchoire
-    const tx = hx - 58 - Math.round(blast * 26);
-    const ty = hy - 22 + jit;
-    T(ctx, 'SHUUUT !!', tx + 1, ty + 1, 10.5, '#0b0610', 'center', '#0b0610', '900');
-    T(ctx, 'SHUUUT !!', tx, ty, 10.5, '#ff3052', 'center', '#ffffff', '900');
   }
 
   // 2. Vrilles d'encre symbiote noire ondulant derrière la bibliothécaire

@@ -139,16 +139,16 @@ export function sqProgress(id, fx, fy, label){
     if (id === 'ufo') SQ.laserCd = 0;
     if (id === 'necro'){
       SQ.necroCd = 0;
-      banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
-      if (isNightMode()) fireNecroPower(true);
+      if (isNightMode()){ if (LEVEL !== 1 && LEVEL !== 2) banner(`SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !`); fireNecroPower(true); }
+      else banner(`POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
     } else if (id === 'cthulhu'){
       SQ.cthulhuCd = 0;
-      banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
       if (isNightMode()) fireCthulhuPower(true);
+      else banner(`POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
     } else if (id === 'venom'){
       SQ.venomCd = 0;
-      banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
       if (isNightMode()) fireVenomPower(true);
+      else banner(`POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
     } else {
       float(`${q.powerName} !`, clamp(tx, 68, W - 68), Math.max(20, ty), '#ffe878', 5.8);
       banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);

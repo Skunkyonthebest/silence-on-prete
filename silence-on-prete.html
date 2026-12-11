@@ -4324,21 +4324,14 @@ if (G.chariot >= 2){
 SQ.allyCd = 13.5;
 G.ravenFlap = .9;
 sqLaunchAllyRaven(75, 6, CART_X, 114, '#e0b04a', () => {
-if (G.chariot > 0){
-G.chariot--; G.score += 30;
-float('Corbeau range le chariot ! +30', CART_X - 24, 96, '#ffe680', 5);
-}
+if (G.chariot > 0){ G.chariot--; G.score += 30; }
 });
 } else if (G.queue.length){
 const p = G.queue.reduce((a, b) => (a.pat / a.maxP < b.pat / b.maxP ? a : b));
 SQ.allyCd = 15.0;
 G.ravenFlap = .9;
 sqLaunchAllyRaven(75, 6, p.x, p.y - 22, '#ff8fa3', () => {
-if (G.queue.includes(p)){
-p.pat = Math.min(p.maxP, p.pat + p.maxP * .45);
-G.score += 25;
-float('Corbeau calme la file ! ♥', p.x, p.y - 36, '#ffd98a', 5);
-}
+if (G.queue.includes(p)){ p.pat = Math.min(p.maxP, p.pat + p.maxP * .45); G.score += 25; }
 });
 } else SQ.allyCd = 4.0;
 } else if (LEVEL === 2){
@@ -4348,10 +4341,7 @@ SQ.allyCd = 12.8;
 K.ravenFlap = .9;
 const bCol = BOOK[k.wish] ? BOOK[k.wish].color : '#e0b04a';
 sqLaunchAllyRaven(276, 10, k.x, k.y - 14, bCol, () => {
-if (K.kids.includes(k) && (k.state === 'run' || k.state === 'grab')){
-kHit(k, k.wish);
-float('Corbeau livreur ! ♥', clamp(k.x, 54, W - 54), k.y - 34, '#ffe680', 5);
-}
+if (K.kids.includes(k) && (k.state === 'run' || k.state === 'grab')) kHit(k, k.wish);
 });
 } else SQ.allyCd = 4.0;
 } else if (LEVEL === 3){
@@ -4452,8 +4442,6 @@ t: rnd() * .4
 });
 }
 SQ.cthulhuAnim = { t: 0, dur: 2.05, entries, bubbles };
-float('Ph’nglui… Chuuut !', 191, 13, '#88ffb8', 5.6);
-banner('🐙 CALL OF CTHULHU ! L’affiche aspire les enfants agités !');
 sqSyncUI();
 }
 function sqUpdateCthulhu(dt){
@@ -4493,13 +4481,9 @@ k.x = -99;
 k.cthulhuGrabbed = false;
 K.score += 120;
 K.calmed++;
-if (K.calmed % K_REGEN === 0 && K.calm < K_CALM){
-K.calm++;
-float('+1 cœur', 274, 110, '#ff8fa3', 5.4);
-}
+if (K.calmed % K_REGEN === 0 && K.calm < K_CALM) K.calm++;
 sqSpawnAsh(e.px, e.py, 14, ['#6cc26a', '#9ce892', '#66d6d0', '#ffc0d4', '#fffdf5']);
 sqSpawnNote(e.px, e.py - 4, pick(['#88ffb8', '#66e8e0', '#ffc0d4']));
-float('+120 🐙', clamp(e.px, 162, 224), 18 + rnd() * 8, '#88ffb8', 5.2);
 }
 }
 if (anim.t >= anim.dur){
@@ -4535,10 +4519,9 @@ count++;
 const pts = Math.round((100 + (p.wasNight ? 35 : 0)) * (sqHas('cat') ? 1.15 : 1));
 G.score += pts; G.served++; G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
 G.notes.push(100);
-float(`EN POUSSIÈRE ! +${pts}`, clamp(p.x, 46, W - 46), p.y - 30 - (count % 2) * 9, '#9cf07c', 5.4);
 if (G.cur === p){
 G.cur = null; toggleSpaces(false);
-dlgBye(p, '… *tombe en poussière de zombie* …');
+dlgIdle('');
 renderSigb(); updateHighlight();
 }
 }
@@ -4556,7 +4539,6 @@ const bonus = (k.kind === 'VAMPIRE' || k.kind === 'WEREWOLF') ? 25 : 0;
 const pts = Math.round((70 + bonus) * (sqHas('cat') ? 1.15 : 1));
 K.calmed++; K.combo++; K.bestCombo = Math.max(K.bestCombo, K.combo);
 K.score += pts;
-float(`EN POUSSIÈRE ! +${pts}`, clamp(k.x, 46, W - 46), k.y - 20, '#9cf07c', 5.2);
 }
 if (count > 0) K.shake = RM ? 0 : .2;
 } else if (c.lvl === 5 && LEVEL === 5){
@@ -4590,10 +4572,7 @@ return;
 audio();
 if (LEVEL === 1){
 const targets = [...G.queue, ...G.leaving].filter(p => !p.zombified);
-if (!targets.length){
-if (!fromUnlock) float('Aucun usager à zombifier !', 190, 92, '#b8f4a0', 5.2);
-return;
-}
+if (!targets.length) return;
 SQ.necroCd = necroNightCd();
 SQ.necroFlash = .85;
 G.shake = RM ? 0 : .26;
@@ -4605,10 +4584,8 @@ p.moving = false;
 p.weird = 'ZOMBIE';
 p.look = Object.assign({}, weirdLook('ZOMBIE'), { hair: p.look && p.look.hair || '#3a3028' });
 sqSpawnAsh(p.x, p.y, 14, ['#7ef078', '#429e50', '#c8ffb0']);
-float('GRRR… ZOMBIE !', clamp(p.x, 46, W - 46), p.y - 34, '#9cf07c', 5.2);
 }
 SQ.zCurses.push({ lvl: 1, t: 1.15, targets });
-if (!fromUnlock) banner('Malédiction du Necronomicon : Zombification !');
 sqSyncUI();
 return;
 }
@@ -4728,7 +4705,6 @@ ph: rnd() * 6.28
 });
 }
 SQ.venomAnim = { t: 0, dur: 1.65, entries, pages };
-banner('😱 SHUUUT !! La bibliothécaire déchaîne sa mâchoire symbiote !');
 sqSyncUI();
 }
 function sqUpdateVenom(dt){
@@ -4760,12 +4736,8 @@ k.x = -99;
 k.venomBlown = false;
 K.score += 120;
 K.calmed++;
-if (K.calmed % K_REGEN === 0 && K.calm < K_CALM){
-K.calm++;
-float('+1 cœur', K_LIB.x, K_LIB.y - 34, '#ff8fa3', 5.4);
-}
+if (K.calmed % K_REGEN === 0 && K.calm < K_CALM) K.calm++;
 sqSpawnAsh(14, clamp(k.y, 30, 145), 10, ['#181020', '#ff3458', '#ffffff', '#b82040']);
-float('+120 😱', 26 + rnd() * 24, clamp(k.y - 6, 26, 134), '#ff8ca0', 5.2);
 }
 }
 }
@@ -6994,10 +6966,6 @@ const flip = Math.floor(G.clk * 18 + pg.ph) % 2;
 R(ctx, '#18101c', Math.round(pg.x) - 1, Math.round(pg.y) - 1, flip ? 5 : 4, flip ? 4 : 5);
 R(ctx, '#fffaf0', Math.round(pg.x), Math.round(pg.y), flip ? 3 : 2, flip ? 2 : 3);
 }
-const tx = hx - 58 - Math.round(blast * 26);
-const ty = hy - 22 + jit;
-T(ctx, 'SHUUUT !!', tx + 1, ty + 1, 10.5, '#0b0610', 'center', '#0b0610', '900');
-T(ctx, 'SHUUUT !!', tx, ty, 10.5, '#ff3052', 'center', '#ffffff', '900');
 }
 for (let i = 0; i < 5; i++){
 const ang = -1.2 + i * .58 + Math.sin(G.clk * 11 + i * 1.7) * .25;
@@ -10075,16 +10043,16 @@ sqSfxPower();
 if (id === 'ufo') SQ.laserCd = 0;
 if (id === 'necro'){
 SQ.necroCd = 0;
-banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
-if (isNightMode()) fireNecroPower(true);
+if (isNightMode()){ if (LEVEL !== 1 && LEVEL !== 2) banner(`SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !`); fireNecroPower(true); }
+else banner(`POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
 } else if (id === 'cthulhu'){
 SQ.cthulhuCd = 0;
-banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
 if (isNightMode()) fireCthulhuPower(true);
+else banner(`POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
 } else if (id === 'venom'){
 SQ.venomCd = 0;
-banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
 if (isNightMode()) fireVenomPower(true);
+else banner(`POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
 } else {
 float(`${q.powerName} !`, clamp(tx, 68, W - 68), Math.max(20, ty), '#ffe878', 5.8);
 banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
@@ -11697,10 +11665,7 @@ return;
 }
 audio();
 if (LEVEL === 1){
-if (!G.queue.length){
-float('Aucun usager à vaporiser !', 200, 92, '#ffe4a0', 5.2);
-return;
-}
+if (!G.queue.length) return;
 const ag = agentState();
 const eyeY = ag.y - 20, e1 = [ag.x - 5, eyeY], e2 = [ag.x + 1, eyeY];
 const victims = G.queue.slice(0, 2);
@@ -11709,8 +11674,7 @@ SQ.beam = { t: .62, dur: .62, from: [e1, e2], targets };
 SQ.laserCd = laserNightCd();
 G.shake = RM ? 0 : .32; G.flash = RM ? 0 : .38;
 sqSfxLaser();
-const quips = ['VAPORISÉ !', 'DOSSIER CLOS !', 'RADIÉ DU SIGB !', 'PROCHAIN !'];
-victims.forEach((p, idx) => {
+victims.forEach(p => {
 const i = G.queue.indexOf(p); if (i >= 0) G.queue.splice(i, 1);
 if (G.counterArm === p.id){ G.counterArm = null; sendToLost('arm', 208, 119, .6); }
 if (p.trail){ p.trail = false; sendToLost('roll', p.x - 6, LANE - 2, .2); }
@@ -11718,10 +11682,9 @@ sqSpawnAsh(p.x, p.y, 38);
 const pts = Math.round((120 + (p.weird ? 35 : 0)) * (sqHas('cat') ? 1.15 : 1));
 G.score += pts; G.served++; G.combo++; G.bestCombo = Math.max(G.bestCombo, G.combo);
 G.notes.push(100);
-float(`${quips[idx % quips.length]} +${pts}`, p.x, p.y - 34 - idx * 10, '#ff5c72', 6);
 if (G.cur === p){
 G.cur = null; toggleSpaces(false);
-dlgBye(p, '… *bruit de cendres cosmiques* …');
+dlgIdle('');
 renderSigb(); updateHighlight();
 }
 });

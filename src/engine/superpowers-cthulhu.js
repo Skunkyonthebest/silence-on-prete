@@ -72,8 +72,6 @@ export function fireCthulhuPower(fromUnlock){
   }
 
   SQ.cthulhuAnim = { t: 0, dur: 2.05, entries, bubbles };
-  float('Ph’nglui… Chuuut !', 191, 13, '#88ffb8', 5.6);
-  banner('🐙 CALL OF CTHULHU ! L’affiche aspire les enfants agités !');
   sqSyncUI();
 }
 
@@ -118,13 +116,9 @@ export function sqUpdateCthulhu(dt){
       k.cthulhuGrabbed = false;
       K.score += 120;
       K.calmed++;
-      if (K.calmed % K_REGEN === 0 && K.calm < K_CALM){
-        K.calm++;
-        float('+1 cœur', 274, 110, '#ff8fa3', 5.4);
-      }
+      if (K.calmed % K_REGEN === 0 && K.calm < K_CALM) K.calm++;
       sqSpawnAsh(e.px, e.py, 14, ['#6cc26a', '#9ce892', '#66d6d0', '#ffc0d4', '#fffdf5']);
       sqSpawnNote(e.px, e.py - 4, pick(['#88ffb8', '#66e8e0', '#ffc0d4']));
-      float('+120 🐙', clamp(e.px, 162, 224), 18 + rnd() * 8, '#88ffb8', 5.2);
     }
   }
 

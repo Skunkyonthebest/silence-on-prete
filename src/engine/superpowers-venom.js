@@ -69,7 +69,6 @@ export function fireVenomPower(fromUnlock){
   }
 
   SQ.venomAnim = { t: 0, dur: 1.65, entries, pages };
-  banner('😱 SHUUUT !! La bibliothécaire déchaîne sa mâchoire symbiote !');
   sqSyncUI();
 }
 
@@ -104,12 +103,8 @@ export function sqUpdateVenom(dt){
         k.venomBlown = false;
         K.score += 120;
         K.calmed++;
-        if (K.calmed % K_REGEN === 0 && K.calm < K_CALM){
-          K.calm++;
-          float('+1 cœur', K_LIB.x, K_LIB.y - 34, '#ff8fa3', 5.4);
-        }
+        if (K.calmed % K_REGEN === 0 && K.calm < K_CALM) K.calm++;
         sqSpawnAsh(14, clamp(k.y, 30, 145), 10, ['#181020', '#ff3458', '#ffffff', '#b82040']);
-        float('+120 😱', 26 + rnd() * 24, clamp(k.y - 6, 26, 134), '#ff8ca0', 5.2);
       }
     }
   }

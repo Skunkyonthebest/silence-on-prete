@@ -16,6 +16,7 @@ import { qUpdate } from '../entities/level3-loop.js';
 import { mUpdate } from '../entities/level4-meeting.js';
 import { p6Update } from '../entities/level6-loop.js';
 import { D, G } from '../entities/state.js';
+import { ctx } from '../render/canvas.js';
 import { render } from '../render/level1/scene.js';
 import { kRender } from '../render/level2/scene.js';
 import { qRender } from '../render/level3/scene.js';
@@ -85,6 +86,7 @@ export function frame(now){
     else if (LEVEL === 5){ d5Update(dt); d5Render(); }
     else { p6Update(dt); p6Render(); }
   } catch (err) {
+    try { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; } catch {}
     console.error('[Silence, on prête !]', err);
   }
 }

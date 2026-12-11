@@ -29,7 +29,12 @@ export function T(g, txt, x, y, size, color, align = 'center', outline = null, w
 
 /* ---------- Décor fixe ---------- */
 export const KX = 232, KY = 33;                       // casiers de réservation
-export function casierPos(code){ const c = 'ABCDE'.indexOf(code[0]), r = +code[1] - 1; return { x: KX + 2 + c * 14 + 6, y: KY + 2 + r * 19 + 12 }; }
+export function casierPos(code){
+  if (typeof code !== 'string' || code.length < 2) return null;
+  const c = 'ABCDE'.indexOf(code[0]), r = +code[1] - 1;
+  if (c < 0 || Number.isNaN(r) || r < 0) return null;
+  return { x: KX + 2 + c * 14 + 6, y: KY + 2 + r * 19 + 12 };
+}
 export function web(g, cx, cy, dir, size){
   const c = 'rgba(236,236,228,.5)';
   for (let a = 0; a <= 3; a++){ const ang = a / 3 * Math.PI / 2; for (let r = 1; r < size; r++) R(g, c, cx + dir * Math.round(Math.cos(ang) * r), cy + Math.round(Math.sin(ang) * r), 1, 1); }

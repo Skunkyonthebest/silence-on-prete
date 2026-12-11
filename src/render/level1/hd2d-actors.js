@@ -85,7 +85,7 @@ export function drawPatronMoodFX(p, leaving){
 export function drawResaCubbyGlow(){
   const p = G.cur;
   if (!p || !p.resa || p.resa.done || G.state !== 'play') return;
-  const pos = casierPos(p.resa.slot);
+  const pos = casierPos(p.resa.casier);
   if (!pos) return;
   const pulse = RM ? .35 : (.22 + .22 * Math.sin(G.clk * 5.2));
   ctx.save();

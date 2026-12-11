@@ -8440,7 +8440,7 @@ ctx.restore();
 function drawResaCubbyGlow(){
 const p=G.cur;
 if(!p||!p.resa||p.resa.done||G.state!=='play')return;
-const pos=casierPos(p.resa.slot);
+const pos=casierPos(p.resa.casier);
 if(!pos)return;
 const pulse=RM?.35:(.22+.22*Math.sin(G.clk*5.2));
 ctx.save();
@@ -11935,6 +11935,7 @@ else if(LEVEL===4){mUpdate(dt);mRender();}
 else if(LEVEL===5){d5Update(dt);d5Render();}
 else{p6Update(dt);p6Render();}
 }catch(err){
+try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';}catch{}
 console.error('[Silence, on prête !]',err);
 }
 }
@@ -14414,7 +14415,12 @@ if(outline){g.lineJoin='round';g.lineWidth=S*1.4;g.strokeStyle=outline;g.strokeT
 g.fillStyle=color;g.fillText(txt,x*S,y*S);
 }
 const KX=232,KY=33;
-function casierPos(code){const c='ABCDE'.indexOf(code[0]),r=+code[1]-1;return{x:KX+2+c*14+6,y:KY+2+r*19+12};}
+function casierPos(code){
+if(typeof code!=='string'||code.length<2)return null;
+const c='ABCDE'.indexOf(code[0]),r=+code[1]-1;
+if(c<0||Number.isNaN(r)||r<0)return null;
+return{x:KX+2+c*14+6,y:KY+2+r*19+12};
+}
 function web(g,cx,cy,dir,size){
 const c='rgba(236,236,228,.5)';
 for(let a=0;a<=3;a++){const ang=a/3*Math.PI/2;for(let r=1;r<size;r++)R(g,c,cx+dir*Math.round(Math.cos(ang)*r),cy+Math.round(Math.sin(ang)*r),1,1);}

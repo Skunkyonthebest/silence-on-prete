@@ -102,12 +102,12 @@ export function initKeyInput() {
       toggleMusicMenu();
       return;
     }
-    if (G.state === 'play' && k === 'l' && sqHas('laser')){
+    if (G.state === 'play' && LEVEL !== 2 && k === 'l' && sqHas('laser')){
       e.preventDefault();
       fireLaserPower();
       return;
     }
-    if (G.state === 'play' && k === 'n' && sqHas('necro')){
+    if (G.state === 'play' && LEVEL !== 2 && k === 'n' && sqHas('necro')){
       e.preventDefault();
       fireNecroPower(false);
       return;

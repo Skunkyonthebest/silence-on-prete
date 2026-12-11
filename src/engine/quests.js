@@ -57,8 +57,8 @@ export function sqSyncUI(){
         : `${unlocked} pouvoir${unlocked > 1 ? 's' : ''} débloqué${unlocked > 1 ? 's' : ''} · lancez la musique 🎧 pour passer en Mode Nuit !`);
   }
   if (qBtn) qBtn.textContent = unlocked > 0 ? `★ ${unlocked}` : '★';
-  syncPowerBtn($('btnLaser'), sqHas('laser'), night, SQ.laserCd, '⚡', 'Laser', 'Rayons laser façon Superman — Mode Nuit (−25 % recharge · touche L)');
-  syncPowerBtn($('btnNecro'), sqHas('necro'), night, SQ.necroCd, '📖', 'Necro', 'Malédiction du Necronomicon — Mode Nuit (−25 % recharge · touche N)');
+  syncPowerBtn($('btnLaser'), LEVEL !== 2 && sqHas('laser'), night, SQ.laserCd, '⚡', 'Laser', 'Rayons laser façon Superman — Mode Nuit (−25 % recharge · touche L)');
+  syncPowerBtn($('btnNecro'), LEVEL !== 2 && sqHas('necro'), night, SQ.necroCd, '📖', 'Necro', 'Malédiction du Necronomicon — Mode Nuit (−25 % recharge · touche N)');
   syncPowerBtn($('btnCthulhu'), LEVEL === 2 && sqHas('cthulhu'), night, SQ.cthulhuCd, '🐙', 'Cthulhu', 'Call of Cthulhu — Mode Nuit (−25 % recharge · touche C ou clic sur l’affiche)');
 }
 export function sqRenderModal(){

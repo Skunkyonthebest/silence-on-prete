@@ -16,6 +16,7 @@ import { drawDeskActionHD2D, drawResaCubbyGlow } from './hd2d-actors.js';
 import { drawAtmosphereHD2D, drawCandlesHD2D, drawFloorLightHD2D, drawLivingProps1 } from './hd2d-light.js';
 import { drawBoris, drawPatron, drawPatronUI } from './weird-patrons.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
+import { drawNightRaven, drawNightRavenSay } from '../overlays/night-raven.js';
 
 export function drawTrails(){
   // la bandelette de la momie, coincée dans la porte automatique
@@ -112,6 +113,7 @@ export function render(){
   drawAuraPixels(ag.x, ag.y - 13 - hHop, getAuraInfo().level, false);
   drawHeroine(ag.x, ag.y - hHop + hBusyBob, { facing: hDance ? (Math.floor(G.clk * 3) % 2 ? 1 : -1) : ag.face, frame: ag.moving || hDance ? 1 + (Math.floor(G.clk * 7) % 2) : 0, mood: hDance ? 'happy' : G.agentSad > 0 || G.netDown ? 'angry' : G.combo >= 3 ? 'happy' : 'ok',
     hold: borisPhase() === 'call' ? 'phone' : null, wave: (G.waveT > 0 || (hDance && Math.floor(G.clk * 3.5) % 2)) && !ag.moving && G.away <= 0 });
+  drawNightRaven();
   ctx.drawImage(dkC, 0, 0);
   drawNetScreen();
   drawCounter();
@@ -133,7 +135,7 @@ export function render(){
     const k = G.flash, a = (k > .38 || (k > .16 && k < .26)) ? .3 : .06;
     ctx.fillStyle = `rgba(232,238,255,${RM ? a * .35 : a})`; ctx.fillRect(-S * 4, -Y1_OFF * S, cv.width + S * 8, cv.height);
   }
-  drawRavenSay(); sqRenderOverlay(); drawFloats();
+  drawRavenSay(); drawNightRavenSay(); sqRenderOverlay(); drawFloats();
   ctx.restore();
   // Très fines scanlines CRT 16-bit
   ctx.fillStyle = 'rgba(10,5,16,.042)';

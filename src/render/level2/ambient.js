@@ -1,7 +1,7 @@
 import { BOOKS } from '../../data/level2-config.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp, shade } from '../../engine/utils.js';
-import { G, K } from '../../entities/state.js';
+import { COOL, G, K } from '../../entities/state.js';
 import { R, T, ctx } from '../canvas.js';
 import { drawCatAt } from '../level1/haunted.js';
 
@@ -103,6 +103,7 @@ export function kHorla(){
 
 // Le corbeau d'Edgar Poe 16-bit, perché sur la tringle des rideaux
 export function kRaven(){
+  if ((COOL.ravenFly || 0) > .02) return;
   const x = 276, y = 8, k = '#281d50', mid = '#42327c', hi = '#745ed0', blink = (G.clk % 4.7) < .14;
   R(ctx, k, x + 2, y + 2, 6, 4); R(ctx, mid, x + 2, y + 2, 5, 3); R(ctx, hi, x + 3, y + 3, 3, 1);
   R(ctx, k, x, y, 3, 3); R(ctx, mid, x + 1, y, 2, 2);
@@ -115,7 +116,7 @@ export function kRaven(){
   }
 }
 export function kRavenSay(){
-  if (K.ravenSay <= 0) return;
+  if (K.ravenSay <= 0 || (COOL.ravenFly || 0) > .02) return;
   R(ctx, 'rgba(20,10,20,.32)', 215, 1, 58, 10);
   R(ctx, '#1e101c', 214, 0, 58, 10); R(ctx, '#fffdf5', 215, 1, 56, 8); R(ctx, '#eadfc2', 215, 8, 56, 1);
   R(ctx, '#1e101c', 272, 5, 1, 1); R(ctx, '#1e101c', 273, 6, 1, 1);

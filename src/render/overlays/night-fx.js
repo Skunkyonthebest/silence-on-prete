@@ -9,8 +9,10 @@ import { agentState } from '../../entities/level1-patrons.js';
 import { COOL, D5, G, P3 } from '../../entities/state.js';
 import { R, ctx } from '../canvas.js';
 import { drawNightFloorHand } from './night-hand.js';
+import { updateNightRaven } from './night-raven.js';
 
 export function updateNightFx(dt){
+  updateNightRaven(dt);
   if (COOL.nightFlash > 0) COOL.nightFlash = Math.max(0, COOL.nightFlash - dt * 1.9);
   if (!isNightMode()){ COOL.bolt = null; return; }
   // Éclairs d'orage gothiques périodiques derrière les fenêtres (N1 & N2)

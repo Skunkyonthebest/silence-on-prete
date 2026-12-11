@@ -14,6 +14,7 @@ import { drawAtmosphere2HD2D, drawFloorLight2HD2D, drawLivingProps2 } from './hd
 import { drawWindow2Exterior } from './hd2d-window.js';
 import { kDrawBin, kDrawKid, kDrawLib, kDrawTarget, kDrawWish } from './kids.js';
 import { drawVenomRoarFX } from './venom-fx.js';
+import { drawNightRaven, drawNightRavenSay } from '../overlays/night-raven.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function kRender(){
@@ -41,7 +42,7 @@ export function kRender(){
     drawSaucer(x, 9 - Math.round((1 - a) * 14));
   }
   kids.filter(k => k.y < K_LIB.y).forEach(kDrawKid);
-  kDrawLib(); kDrawBin(); kDrawTentacle();
+  kDrawLib(); drawNightRaven(); kDrawBin(); kDrawTentacle();
   kids.filter(k => k.y >= K_LIB.y).forEach(kDrawKid);
   drawCthulhuTentacles();
   drawVenomRoarFX();
@@ -67,7 +68,7 @@ export function kRender(){
   if (K.ghostX !== null) drawGhostAt(K.ghostX, true);
   if (K.freeze > 0) for (const k of kids) if (k.state === 'run') T(ctx, '…', k.x + 6, k.top - 4, 5, '#fffdf5', 'center', P.ink, '700');
   drawAtmosphere2HD2D();
-  kRavenSay();
+  kRavenSay(); drawNightRavenSay();
   sqRenderOverlay();
   drawFloats();
   ctx.restore();

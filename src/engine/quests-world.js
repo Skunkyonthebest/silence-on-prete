@@ -13,6 +13,7 @@ import { kCaw } from '../entities/level2-kids.js';
 import { COOL, D5, G, K, M, P3, P6, Q, SQ } from '../entities/state.js';
 import { cv } from '../render/canvas.js';
 import { updateNightFx } from '../render/overlays/night-fx.js';
+import { getNightRavenPos } from '../render/overlays/night-raven.js';
 
 export function sqUpdate(dt){
   updateNightFx(dt);
@@ -95,23 +96,16 @@ export function sqTryClickCanvas(e){
   const x = (e.clientX - r.left) / r.width * W;
   const y = (e.clientY - r.top) / r.height * curH - (LEVEL === 1 ? Y1_OFF : 0);
   const pad = (e.pointerType === 'touch' || window.innerWidth <= 700) ? 22 : 14;
-  // 0. Le Corbeau d'Edgar Poe cliquable au Niveau 1 (x=73, y=3) et au Niveau 2 (x=276, y=8)
-  if (LEVEL === 1 && x >= 56 && x <= 94 && y >= -14 && y <= 22){
-    G.ravenFlap = .9; G.ravenSay = 2.4;
-    try { SFX.caw(); } catch {}
-    sqSpawnAsh(76, 14, 12, ['#4b3a80', '#8c74d6', '#ffe680', '#181020']);
-    if (!sqProgress('raven', 78, 16, 'Corbeau')){
-      float('Croa ♥', 78, 16, '#c9a6ff', 5);
+  // 0. Le Corbeau d'Edgar Poe cliquable aux Niveaux 1 & 2 (sur son perchoir ou sur l'épaule en Dark Library)
+  if (LEVEL === 1 || LEVEL === 2){
+    const rp = getNightRavenPos();
+    if (Math.abs(x - (rp.x + 3)) <= 16 && Math.abs(y - (rp.y + 3)) <= 14){
+      if (LEVEL === 1){ G.ravenFlap = .9; G.ravenSay = 2.4; try { SFX.caw(); } catch {} }
+      else kCaw();
+      sqSpawnAsh(rp.x + 3, rp.y + 5, 12, ['#4b3a80', '#8c74d6', '#ffe680', '#181020']);
+      if (!sqProgress('raven', rp.x + 4, rp.y + 4, 'Corbeau')) float('Croa ♥', rp.x + 4, rp.y + 4, '#c9a6ff', 5);
+      return true;
     }
-    return true;
-  }
-  if (LEVEL === 2 && x >= 256 && x <= 304 && y >= 0 && y <= 28){
-    kCaw();
-    sqSpawnAsh(279, 18, 12, ['#4b3a80', '#8c74d6', '#ffe680', '#181020']);
-    if (!sqProgress('raven', 278, 22, 'Corbeau')){
-      float('Croa ♥', 278, 22, '#c9a6ff', 5);
-    }
-    return true;
   }
   // 1. Soucoupe volante furtive (tous niveaux)
   if (SQ.ufo && !SQ.ufo.hit){

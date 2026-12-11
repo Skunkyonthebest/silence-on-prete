@@ -11,6 +11,7 @@ export const COOL = {
   bats: [],
   bolt: null,
   nextBolt: 4,
+  ravenFly: 0,
   prevState: null,
   prevOv: null
 };

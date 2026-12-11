@@ -4,7 +4,7 @@ import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { S, WIN_ROWS } from '../../engine/runtime.js';
 import { RM, clamp, lerp, shade } from '../../engine/utils.js';
 import { gameMin, lostSlot } from '../../entities/level1-effects.js';
-import { G } from '../../entities/state.js';
+import { COOL, G } from '../../entities/state.js';
 import { R, T, casierPos, ctx, cv } from '../canvas.js';
 import { drawWindowExterior, drawWindowGlassSheen } from './hd2d-window.js';
 
@@ -143,6 +143,7 @@ export function drawRain(){
   ctx.restore();
 }
 export function drawRaven(){
+  if ((COOL.ravenFly || 0) > .02) return;
   const x = 73, y = 3, k = '#14101e', hi = '#3c365c', blink = (G.clk % 4.3) < .14;
   R(ctx, k, x + 2, y + 2, 5, 4); R(ctx, hi, x + 3, y + 2, 3, 2); R(ctx, '#68608e', x + 4, y + 2, 1, 1);
   R(ctx, k, x, y, 3, 3); R(ctx, hi, x + 1, y, 2, 1); R(ctx, '#58524a', x - 2, y + 1, 2, 1); R(ctx, '#888074', x - 2, y + 1, 1, 1);
@@ -152,7 +153,7 @@ export function drawRaven(){
   if (G.ravenFlap > 0 && Math.floor(G.clk * 12) % 2){ R(ctx, k, x + 3, y - 2, 4, 2); R(ctx, hi, x + 4, y - 2, 2, 1); R(ctx, k, x + 5, y - 3, 3, 1); }
 }
 export function drawRavenSay(){
-  if (G.ravenSay <= 0) return;
+  if (G.ravenSay <= 0 || (COOL.ravenFly || 0) > .02) return;
   R(ctx, 'rgba(10,14,16,.4)', 85, 2, 36, 10);
   R(ctx, '#18101c', 84, 1, 36, 10); R(ctx, '#fffdf2', 85, 2, 34, 8); R(ctx, '#e2d4b0', 85, 9, 34, 1);
   R(ctx, '#18101c', 83, 5, 1, 1); R(ctx, '#18101c', 82, 6, 1, 1);

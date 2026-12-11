@@ -6,7 +6,6 @@ import { RM, clamp, lerp } from '../../engine/utils.js';
 import { COOL, G, K } from '../../entities/state.js';
 import { R, ctx } from '../canvas.js';
 import { drawNightWindowBg2 } from '../overlays/night-fx.js';
-import { drawSaucer } from './ambient.js';
 
 function mixRgb2(a, b, u){
   return `rgb(${Math.round(lerp(a[0], b[0], u))},${Math.round(lerp(a[1], b[1], u))},${Math.round(lerp(a[2], b[2], u))})`;
@@ -108,14 +107,7 @@ export function drawWindow2Exterior(){
   // 2. Silhouettes de Mulhouse + Tour de l'Europe penchée devant le ciel (et devant la Lune en Dark Library !)
   drawTourDeLEurope2(night);
 
-  // 3. Soucoupe volante derrière la fenêtre (coordonnées exactes pour la quête Laser)
-  const cyc = (G.clk + 12) % 26;
-  if (cyc < 3.2){
-    const su = cyc / 3.2;
-    drawSaucer(Math.round(232 + su * 58), Math.round(36 + Math.sin(su * 9) * 3));
-  }
-
-  // 4. Pluie HD-2D multicouche (arrière-plan lent + averses premier plan + gouttes glissant sur la vitre)
+  // 3. Pluie HD-2D multicouche (arrière-plan lent + averses premier plan + gouttes glissant sur la vitre)
   for (let i = 0; i < 10; i++){
     const sp = 68 + (i % 3) * 14, yy = (G.clk * sp + i * 17) % 60;
     const rx = 242 + (i * 11) % 36 - Math.floor(yy / 20), ry = 21 + yy;

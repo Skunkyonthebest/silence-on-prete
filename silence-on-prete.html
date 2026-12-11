@@ -2953,20 +2953,20 @@ const SIDE_QUESTS=[
 {
 id:'ufo',icon:'🛸',title:'Rencontre du 3e Rayon',goal:5,power:'laser',
 powerName:'⚡ Rayons Laser (façon Superman)',
-clue:'Cliquez ou touchez 5 soucoupes volantes ou petits extraterrestres lorsqu’ils apparaissent (fenêtres des niveaux, Tour de l’Europe, espace jeunesse…).',
-desc:'Pouvoir ACTIF (bouton ⚡ Laser ou touche L · recharge 30 s) : tire deux rayons laser rouges depuis vos yeux ! Vaporise les usagers au guichet (N1), bannit fantômes et rats (N3), colorie 3 zones au laser (N4), balaie les champignons (N5) et révèle le Sceau aux rayons X (N6) !'
+clue:'Au Niveau 1, cliquez ou touchez 5 soucoupes volantes (soucoupe bonus ou Tour de l’Europe) ou un petit extraterrestre à l’espace jeunesse.',
+desc:'Pouvoir ACTIF (bouton ⚡ Laser ou touche L · recharge 30 s) : tire deux rayons laser rouges depuis vos yeux ! Vaporise les usagers au guichet (N1), colorie 3 zones au laser (N4), balaie les champignons (N5) et révèle le Sceau aux rayons X (N6) !'
 },
 {
 id:'animals',icon:'🐾',title:'L’Ami des Animaux',goal:10,sub:{cat:5,raven:5},power:'cat',
 powerName:'🐾 L’Ami des Animaux',
 clue:'Caressez 5 fois Pluton le chat noir (N1, N2, N4, N6) ET cliquez 5 fois sur le Corbeau (N1, N2) au fil de la partie.',
-desc:'Les animaux viennent vous prêter main-forte régulièrement ! Le Corbeau range le chariot ou calme la file (N1), livre un livre aux enfants (N2), chasse un fantôme (N3) ou attaque un champignon (N5) ; Pluton rend les rats alliés (N3), colorie une zone (N4), flaire le Sceau d’Or (N6) et offre +15 % de score !'
+desc:'Les animaux viennent vous prêter main-forte régulièrement ! Le Corbeau range le chariot ou calme la file (N1), livre un livre aux enfants (N2) ou attaque un champignon (N5) ; Pluton colorie une zone (N4), flaire le Sceau d’Or (N6) et offre +15 % de score !'
 },
 {
 id:'necro',icon:'📖',title:'Malédiction du Necronomicon',goal:5,power:'necro',
 powerName:'📖 Malédiction Zombie',
-clue:'Cliquez 5 fois sur le Necronomicon (N1), les fantômes qui apparaissent (N1, N2, N3) ou les grimoires lumineux cachés (N2, N5).',
-desc:'Pouvoir ACTIF (bouton 📖 Necro ou touche N · recharge 30 s, déclenché dès le 5e clic !) : transforme tous les usagers à l’écran en zombies qui s’arrêtent net et tombent en poussière (N1, N3–N6) ! (+ passifs : chariot 2× plus rapide N1, double jet permanent N5).'
+clue:'Cliquez 5 fois sur le Necronomicon (N1), les fantômes qui apparaissent (N1, N2) ou les grimoires lumineux cachés (N2, N5).',
+desc:'Pouvoir ACTIF (bouton 📖 Necro ou touche N · recharge 30 s, déclenché dès le 5e clic !) : transforme tous les usagers à l’écran en zombies qui s’arrêtent net et tombent en poussière (N1, N4–N6) ! (+ passifs : chariot 2× plus rapide N1, double jet permanent N5).'
 },
 {
 id:'cthulhu',icon:'🐙',title:'L’Appel du Petit Cthulhu',goal:5,power:'cthulhu',
@@ -6935,12 +6935,13 @@ sqSpawnNote(c.x,c.y-24,gCol);
 }
 }
 }
-if(!SQ.ufo){
+if(LEVEL!==1){
+SQ.ufo=null;
+}else if(!SQ.ufo){
 SQ.ufoNext-=dt;
 if(SQ.ufoNext<=0){
 const dir=rnd()<.5?1:-1;
-const yBase=LEVEL===1?30:LEVEL===4?22:LEVEL===5?18:26;
-SQ.ufo={x:dir>0?-16:W+16,y:yBase+rnd()*14,dir,vx:(36+rnd()*16)*dir,hit:false,t:0};
+SQ.ufo={x:dir>0?-16:W+16,y:30+rnd()*14,dir,vx:(36+rnd()*16)*dir,hit:false,t:0};
 SQ.ufoNext=22+rnd()*12;
 }
 }else{
@@ -6975,18 +6976,13 @@ if(!sqProgress('raven',rp.x+4,fy,'Corbeau'))float('Croa ♥',rp.x+4,fy,'#c9a6ff'
 return true;
 }
 }
-if(SQ.ufo&&!SQ.ufo.hit){
+if(LEVEL===1&&SQ.ufo&&!SQ.ufo.hit){
 const uy=SQ.ufo.y+Math.sin(SQ.ufo.t*5)*2.5;
 if(Math.abs(x-SQ.ufo.x)<=pad+6&&Math.abs(y-uy)<=pad){
 SQ.ufo.hit=true;
 sqSfxUfo();
 sqSpawnAsh(SQ.ufo.x,uy+8,18);
-if(LEVEL===1)G.score+=40;
-else if(LEVEL===2)K.score+=40;
-else if(LEVEL===3)Q.score+=40;
-else if(LEVEL===4){M.rawScore+=40;M.score=Math.round(M.rawScore);}
-else if(LEVEL===5)D5.score+=40;
-else if(LEVEL===6)P6.score+=40;
+G.score+=40;
 if(!sqProgress('ufo',SQ.ufo.x,uy,'OVNI capturé !')){
 if(SQ.laserCd>0)SQ.laserCd=Math.max(0,SQ.laserCd-5);
 float('OVNI +40 · ⚡',clamp(SQ.ufo.x,42,W-42),Math.max(18,uy),'#8cffd0',5.2);
@@ -7004,23 +7000,6 @@ if(SQ.laserCd>0)SQ.laserCd=Math.max(0,SQ.laserCd-5);
 float('Œil de la Tour +30 · ⚡',177,36,'#8cffd0',5);
 }
 return true;
-}
-if(LEVEL===2){
-const cyc=(G.clk+12)%26;
-if(cyc<3.2&&SQ.towerCd<=0){
-const u=cyc/3.2,sx=232+u*58,sy=36+Math.sin(u*9)*3;
-if(Math.abs(x-sx)<=pad+4&&Math.abs(y-sy)<=pad){
-SQ.towerCd=6;
-sqSfxUfo();
-sqSpawnAsh(sx,sy+8,16);
-K.score+=40;
-if(!sqProgress('ufo',sx,sy,'OVNI fenêtre !')){
-if(SQ.laserCd>0)SQ.laserCd=Math.max(0,SQ.laserCd-5);
-float('OVNI +40 · ⚡',sx,sy,'#8cffd0',5);
-}
-return true;
-}
-}
 }
 if(!SQ.grimoireHit[LEVEL]){
 const gPos=LEVEL===2?{x:156,y:66}:LEVEL===5?{x:22,y:126}:null;
@@ -8028,7 +8007,7 @@ R(ctx,'#3e6e42',gPos.x+1,gPos.y+1,5,3);
 R(ctx,'#9cf07c',gPos.x+3,gPos.y+2,1,1);
 }
 }
-if(SQ.ufo){
+if(LEVEL===1&&SQ.ufo){
 const u=SQ.ufo,uy=Math.round(u.y+Math.sin(u.t*5)*2.5),ux=Math.round(u.x);
 if(!u.hit){
 const p=.4+.4*Math.sin(G.clk*8);
@@ -8431,11 +8410,6 @@ R(ctx,'rgba(182,198,224,.28)',c2x,c2y,11,2);
 }
 }
 drawTourDeLEurope2(night);
-const cyc=(G.clk+12)%26;
-if(cyc<3.2){
-const su=cyc/3.2;
-drawSaucer(Math.round(232+su*58),Math.round(36+Math.sin(su*9)*3));
-}
 for(let i=0;i<10;i++){
 const sp=68+(i%3)*14,yy=(G.clk*sp+i*17)%60;
 const rx=242+(i*11)%36-Math.floor(yy/20),ry=21+yy;

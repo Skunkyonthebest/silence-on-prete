@@ -48,8 +48,8 @@ export function sqRenderOverlay(){
       R(ctx, '#9cf07c', gPos.x + 3, gPos.y + 2, 1, 1);
     }
   }
-  // Soucoupe volante furtive cliquable
-  if (SQ.ufo){
+  // Soucoupe volante bonus furtive (uniquement au Niveau 1)
+  if (LEVEL === 1 && SQ.ufo){
     const u = SQ.ufo, uy = Math.round(u.y + Math.sin(u.t * 5) * 2.5), ux = Math.round(u.x);
     if (!u.hit){
       const p = .4 + .4 * Math.sin(G.clk * 8);

@@ -67,13 +67,14 @@ export function sqUpdate(dt){
       }
     }
   }
-  // Soucoupe volante furtive traversant le haut de la scène (apparitions rares, cliquable dans tous les niveaux)
-  if (!SQ.ufo){
+  // Soucoupe volante bonus furtive (uniquement au Niveau 1)
+  if (LEVEL !== 1){
+    SQ.ufo = null;
+  } else if (!SQ.ufo){
     SQ.ufoNext -= dt;
     if (SQ.ufoNext <= 0){
       const dir = rnd() < .5 ? 1 : -1;
-      const yBase = LEVEL === 1 ? 30 : LEVEL === 4 ? 22 : LEVEL === 5 ? 18 : 26;
-      SQ.ufo = { x: dir > 0 ? -16 : W + 16, y: yBase + rnd() * 14, dir, vx: (36 + rnd() * 16) * dir, hit: false, t: 0 };
+      SQ.ufo = { x: dir > 0 ? -16 : W + 16, y: 30 + rnd() * 14, dir, vx: (36 + rnd() * 16) * dir, hit: false, t: 0 };
       SQ.ufoNext = 22 + rnd() * 12;
     }
   } else {
@@ -109,19 +110,14 @@ export function sqTryClickCanvas(e){
       return true;
     }
   }
-  // 1. Soucoupe volante furtive (tous niveaux)
-  if (SQ.ufo && !SQ.ufo.hit){
+  // 1. Soucoupe volante bonus furtive (uniquement au Niveau 1)
+  if (LEVEL === 1 && SQ.ufo && !SQ.ufo.hit){
     const uy = SQ.ufo.y + Math.sin(SQ.ufo.t * 5) * 2.5;
     if (Math.abs(x - SQ.ufo.x) <= pad + 6 && Math.abs(y - uy) <= pad){
       SQ.ufo.hit = true;
       sqSfxUfo();
       sqSpawnAsh(SQ.ufo.x, uy + 8, 18);
-      if (LEVEL === 1) G.score += 40;
-      else if (LEVEL === 2) K.score += 40;
-      else if (LEVEL === 3) Q.score += 40;
-      else if (LEVEL === 4){ M.rawScore += 40; M.score = Math.round(M.rawScore); }
-      else if (LEVEL === 5) D5.score += 40;
-      else if (LEVEL === 6) P6.score += 40;
+      G.score += 40;
       if (!sqProgress('ufo', SQ.ufo.x, uy, 'OVNI capturé !')){
         if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
         float('OVNI +40 · ⚡', clamp(SQ.ufo.x, 42, W - 42), Math.max(18, uy), '#8cffd0', 5.2);
@@ -140,24 +136,6 @@ export function sqTryClickCanvas(e){
       float('Œil de la Tour +30 · ⚡', 177, 36, '#8cffd0', 5);
     }
     return true;
-  }
-  // 3. Niveau 2 : soucoupe derrière la fenêtre (kAmbient)
-  if (LEVEL === 2){
-    const cyc = (G.clk + 12) % 26;
-    if (cyc < 3.2 && SQ.towerCd <= 0){
-      const u = cyc / 3.2, sx = 232 + u * 58, sy = 36 + Math.sin(u * 9) * 3;
-      if (Math.abs(x - sx) <= pad + 4 && Math.abs(y - sy) <= pad){
-        SQ.towerCd = 6;
-        sqSfxUfo();
-        sqSpawnAsh(sx, sy + 8, 16);
-        K.score += 40;
-        if (!sqProgress('ufo', sx, sy, 'OVNI fenêtre !')){
-          if (SQ.laserCd > 0) SQ.laserCd = Math.max(0, SQ.laserCd - 5);
-          float('OVNI +40 · ⚡', sx, sy, '#8cffd0', 5);
-        }
-        return true;
-      }
-    }
   }
   // 4. Grimoire caché (N2 & N5)
   if (!SQ.grimoireHit[LEVEL]){

@@ -81,7 +81,7 @@ function collectAudioTags(code) {
     const chosen = (!args.includes('--full-audio') && fs.existsSync(liteAbs)) ? liteAbs : fullAbs;
     if (!fs.existsSync(chosen)) continue;
     const mime = AUDIO_MIMES[ext.toLowerCase()] || 'audio/mpeg';
-    const b64 = fs.readFileSync(chosen).toString('base64').replace(/.{1,120}/g, '$&\n').trim();
+    const b64 = fs.readFileSync(chosen).toString('base64').replace(/.{1,512}/g, '$&\n').trim();
     tags.push(`<script type="text/plain" data-audio="${rel}" data-mime="${mime}">\n${b64}\n</script>`);
   }
   return tags.join('\n');
@@ -90,8 +90,9 @@ function collectAudioTags(code) {
 const combinedJs = order
   .map(abs => stripModuleSyntax(fs.readFileSync(abs, 'utf8')))
   .join('\n')
+  .replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '')
   .replace(/^\s*\/\/.*$/gm, '')
-  .replace(/^[ \t]+/gm, '')
+  .replace(/^[ \t]+|[ \t]+$/gm, '')
   .replace(/\n{2,}/g, '\n');
 
 const audioTags = collectAudioTags(combinedJs);

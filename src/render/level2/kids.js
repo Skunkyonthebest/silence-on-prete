@@ -154,17 +154,24 @@ export function kDrawKid(k){
   const agHop = k.kind === 'AGITE' && k.state === 'run' && K.freeze <= 0 && G.state === 'play' ? Math.abs(Math.sin(k.anim * 7)) * 2 : 0;
   const X = Math.round(k.x), Y0 = Math.round(k.y), Y = Y0 - hop;
   const mirror = dancing && k.state !== 'run' ? (Math.floor(G.clk * 3.5 + (k.id || 0)) % 2 === 1) : (k.state === 'leave');
-  drawKidShadowHD2D(k, X, Y0, hop + agHop, k.kind === 'BEBE');
+  if (!k.venomBlown) drawKidShadowHD2D(k, X, Y0, hop + agHop, k.kind === 'BEBE');
   if (k.kind === 'ALIEN' && k.state === 'run' && k.tp < .55 && K.freeze <= 0 && G.state === 'play' && Math.floor(k.anim * 16) % 2) ctx.globalAlpha = .3;
-  if (mirror){ ctx.save(); ctx.translate((2 * X + 1) * S, 0); ctx.scale(-1, 1); }
+  if (k.venomBlown){
+    ctx.save();
+    ctx.translate(X * S, (Y - 8) * S);
+    ctx.rotate(k.spinA || 0);
+    ctx.translate(-X * S, -(Y - 8) * S);
+  } else if (mirror){
+    ctx.save(); ctx.translate((2 * X + 1) * S, 0); ctx.scale(-1, 1);
+  }
   let top;
   if (k.state === 'read' || k.state === 'sulk' || k.state === 'story') top = kDrawSit(k, X, Y);
   else if (k.kind === 'BEBE') top = kDrawBaby(k, X, Y);
   else top = kDrawStand(k, X, Y);
-  if (mirror) ctx.restore();
+  if (k.venomBlown || mirror) ctx.restore();
   ctx.globalAlpha = 1;
   k.top = top;
-  drawKidMoodFX(k);
+  if (!k.venomBlown) drawKidMoodFX(k);
 }
 
 // Bulle de souhait 16-bit (ombre portée + biseau ivoire + bande de genre corrigée)

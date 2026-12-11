@@ -13,6 +13,7 @@ import { drawThrownBooksHD2D } from './hd2d-actors.js';
 import { drawAtmosphere2HD2D, drawFloorLight2HD2D, drawLivingProps2 } from './hd2d-light.js';
 import { drawWindow2Exterior } from './hd2d-window.js';
 import { kDrawBin, kDrawKid, kDrawLib, kDrawTarget, kDrawWish } from './kids.js';
+import { drawVenomRoarFX } from './venom-fx.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function kRender(){
@@ -43,10 +44,11 @@ export function kRender(){
   kDrawLib(); kDrawBin(); kDrawTentacle();
   kids.filter(k => k.y >= K_LIB.y).forEach(kDrawKid);
   drawCthulhuTentacles();
+  drawVenomRoarFX();
   if (G.state === 'play' || G.state === 'pause'){
-    for (const k of kids) if (!k.cthulhuGrabbed && (k.state === 'run' || k.state === 'grab')) kDrawWish(k);
-    const target = K.hover && !K.hover.cthulhuGrabbed && (K.hover.state === 'run' || K.hover.state === 'grab') ? K.hover : null;
-    if (target) kDrawTarget(target, true); else { const f = kFront(); if (f && !f.cthulhuGrabbed) kDrawTarget(f, false); }
+    for (const k of kids) if (!k.cthulhuGrabbed && !k.venomBlown && (k.state === 'run' || k.state === 'grab')) kDrawWish(k);
+    const target = K.hover && !K.hover.cthulhuGrabbed && !K.hover.venomBlown && (K.hover.state === 'run' || K.hover.state === 'grab') ? K.hover : null;
+    if (target) kDrawTarget(target, true); else { const f = kFront(); if (f && !f.cthulhuGrabbed && !f.venomBlown) kDrawTarget(f, false); }
   }
   drawThrownBooksHD2D();
   for (const t of K.tossed){

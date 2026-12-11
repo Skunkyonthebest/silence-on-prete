@@ -1,7 +1,7 @@
 import { ACTIONS, SPACES } from '../data/level1-config.js';
 import { BOOKS } from '../data/level2-config.js';
 import { SFX, audio } from './audio.js';
-import { kFront, kSelect, kShh, kThrow } from './collisions-l2.js';
+import { kFront, kSelect, kThrow } from './collisions-l2.js';
 import { closeMusicMenu, coolSyncUI, toggleMusicMenu } from './jukebox.js';
 import { closeQuests, openQuests, sqHas } from './quests.js';
 import { LEVEL, muted, qHeld, setMuted, setQHeld, setQPad } from './runtime.js';
@@ -9,6 +9,7 @@ import { answerDarkPrompt, pause, resume, setLevel, show, start, toTitle } from 
 import { fireCthulhuPower } from './superpowers-cthulhu.js';
 import { fireLaserPower } from './superpowers-laser.js';
 import { fireNecroPower } from './superpowers-necro.js';
+import { fireVenomPower } from './superpowers-venom.js';
 import { $, fr } from './utils.js';
 import { refit, resize } from './viewport.js';
 import { act, callBoris } from '../entities/level1-desk.js';
@@ -51,6 +52,7 @@ export function initKeyInput() {
   $('btnLaser').addEventListener('click', fireLaserPower);
   $('btnNecro').addEventListener('click', () => fireNecroPower(false));
   if ($('btnCthulhu')) $('btnCthulhu').addEventListener('click', () => fireCthulhuPower(false));
+  if ($('btnVenom')) $('btnVenom').addEventListener('click', () => fireVenomPower(false));
   $('btnMusic').addEventListener('click', toggleMusicMenu);
   $('auraStat').addEventListener('click', toggleMusicMenu);
   $('auraStat').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleMusicMenu(e); } });
@@ -160,7 +162,7 @@ export function initKeyInput() {
       if (G.state === 'play'){
         if (k === 'p' || k === 'Escape'){ e.preventDefault(); pause(); }
         else if (k >= '1' && k <= '5' && k.length === 1){ e.preventDefault(); kSelect(BOOKS[+k - 1].id); }
-        else if (k === 's'){ e.preventDefault(); kShh(); }
+        else if (k === 's' && sqHas('venom')){ e.preventDefault(); fireVenomPower(false); }
         else if (k === ' ' || k === 'Enter'){ e.preventDefault(); kThrow(kFront()); }
       } else if (G.state === 'pause' && (k === 'p' || k === 'Escape')){ e.preventDefault(); resume(); }
       return;

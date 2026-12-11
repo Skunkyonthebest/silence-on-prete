@@ -7,6 +7,7 @@ import { LEVEL, setLast } from './runtime.js';
 import { OVERLAYS, show } from './screens.js';
 import { fireCthulhuPower } from './superpowers-cthulhu.js';
 import { fireNecroPower } from './superpowers-necro.js';
+import { fireVenomPower } from './superpowers-venom.js';
 import { $, clamp, fr, pick, rnd, store } from './utils.js';
 import { float } from '../entities/level1-effects.js';
 import { d5ClearInput } from '../entities/level5-waves.js';
@@ -21,6 +22,7 @@ export function sqLoad(){
     SQ.data.raven = clamp(Number(saved.raven) || 0, 0, 5);
     SQ.data.necro = clamp(Number(saved.necro) || 0, 0, 5);
     SQ.data.cthulhu = clamp(Number(saved.cthulhu) || 0, 0, 5);
+    SQ.data.venom = clamp(Number(saved.venom) || 0, 0, 5);
   }
 }
 export function sqSave(){ store.set('sop.quests', SQ.data); }
@@ -51,7 +53,7 @@ export function sqSyncUI(){
   if (cnt) cnt.textContent = `${unlocked} / ${SIDE_QUESTS.length}`;
   if (hint){
     hint.textContent = fr(unlocked === 0
-      ? 'Cliquez sur les soucoupes, Pluton, le Corbeau, le Necronomicon et Cthulhu !'
+      ? 'Cliquez sur les soucoupes, Pluton, le Corbeau, le Necronomicon, Cthulhu et Usher !'
       : night
         ? `🌙 Mode Nuit actif : ${unlocked} super-pouvoir${unlocked > 1 ? 's' : ''} éveillé${unlocked > 1 ? 's' : ''} !`
         : `${unlocked} pouvoir${unlocked > 1 ? 's' : ''} débloqué${unlocked > 1 ? 's' : ''} · lancez la musique 🎧 pour passer en Mode Nuit !`);
@@ -60,6 +62,7 @@ export function sqSyncUI(){
   syncPowerBtn($('btnLaser'), LEVEL !== 2 && sqHas('laser'), night, SQ.laserCd, '⚡', 'Laser', 'Rayons laser façon Superman — Mode Nuit (−25 % recharge · touche L)');
   syncPowerBtn($('btnNecro'), LEVEL !== 2 && sqHas('necro'), night, SQ.necroCd, '📖', 'Necro', 'Malédiction du Necronomicon — Mode Nuit (−25 % recharge · touche N)');
   syncPowerBtn($('btnCthulhu'), LEVEL === 2 && sqHas('cthulhu'), night, SQ.cthulhuCd, '🐙', 'Cthulhu', 'Call of Cthulhu — Mode Nuit (−25 % recharge · touche C ou clic sur l’affiche)');
+  syncPowerBtn($('btnVenom'), LEVEL === 2 && sqHas('venom'), night, SQ.venomCd, '😱', 'Shuut !', 'Shuut ! façon Venom — Mode Nuit (−25 % recharge · touche S ou clic sur la bibliothécaire)');
 }
 export function sqRenderModal(){
   const list = $('sqList'); if (!list) return;
@@ -142,6 +145,10 @@ export function sqProgress(id, fx, fy, label){
       SQ.cthulhuCd = 0;
       banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
       if (isNightMode()) fireCthulhuPower(true);
+    } else if (id === 'venom'){
+      SQ.venomCd = 0;
+      banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
+      if (isNightMode()) fireVenomPower(true);
     } else {
       float(`${q.powerName} !`, clamp(tx, 68, W - 68), Math.max(20, ty), '#ffe878', 5.8);
       banner(isNightMode() ? `SUPER-POUVOIR ÉVEILLÉ : ${q.powerName} !` : `POUVOIR DÉBLOQUÉ : ${q.powerName} (lancez la musique 🎧 pour le Mode Nuit !)`);
@@ -209,6 +216,9 @@ export function sqResetLevel(){
   SQ.cthulhuTapCd = 0;
   SQ.cthulhuPulse = 0;
   SQ.cthulhuAnim = null;
+  SQ.venomCd = sqHas('venom') ? 12 : 0;
+  SQ.venomTapCd = 0;
+  SQ.venomAnim = null;
   SQ.zCurses = [];
   SQ.dustPiles = [];
   SQ.necroFlash = 0;

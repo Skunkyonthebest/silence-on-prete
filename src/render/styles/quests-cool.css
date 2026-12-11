@@ -13,6 +13,10 @@
 .mini.cthulhu-btn.ready{box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 0 0 10px rgba(96,255,212,.85); animation:cthulhuPulse .92s steps(2) infinite}
 .mini.cthulhu-btn.cooling{background:#1b3336; color:#8bb8b4; opacity:.75; cursor:default}
 @keyframes cthulhuPulse{50%{background:linear-gradient(180deg, #2fb8a6 0%, #18706e 100%); color:#ffffff}}
+.mini.venom-btn{background:linear-gradient(180deg, #241428 0%, #0d0812 100%); color:#ff8ca0; font-weight:700; letter-spacing:.03em}
+.mini.venom-btn.ready{box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 0 0 10px rgba(255,46,84,.9); animation:venomPulse .85s steps(2) infinite}
+.mini.venom-btn.cooling{background:#231b24; color:#9e8892; opacity:.75; cursor:default}
+@keyframes venomPulse{50%{background:linear-gradient(180deg, #a81434 0%, #3a0818 100%); color:#ffffff}}
 .aura-stat{cursor:pointer}
 .aura-stat:hover{filter:brightness(1.14)}
 .cool-wrap{position:relative; display:inline-flex}
@@ -68,5 +72,5 @@
   .cool-menu{position:fixed; top:50px; left:8px; right:8px; width:auto; max-width:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cthulhu-btn.ready, .mini.cool-btn.playing{animation:none}
+  .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cthulhu-btn.ready, .mini.venom-btn.ready, .mini.cool-btn.playing{animation:none}
 }

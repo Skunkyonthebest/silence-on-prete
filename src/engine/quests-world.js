@@ -6,6 +6,7 @@ import { LEVEL } from './runtime.js';
 import { sqUpdateAnimals } from './superpowers-animals.js';
 import { fireCthulhuPower, sqUpdateCthulhu } from './superpowers-cthulhu.js';
 import { sqUpdateCurses } from './superpowers-necro.js';
+import { sqTryClickVenom, sqUpdateVenom } from './superpowers-venom.js';
 import { clamp, pick, rnd } from './utils.js';
 import { float } from '../entities/level1-effects.js';
 import { kCaw } from '../entities/level2-kids.js';
@@ -29,10 +30,12 @@ export function sqUpdate(dt){
   sqUpdateCurses(dt);
   sqUpdateAnimals(dt);
   sqUpdateCthulhu(dt);
+  sqUpdateVenom(dt);
   if (G.state !== 'play'){ sqSyncUI(); return; }
   if (SQ.laserCd > 0){ SQ.laserCd = Math.max(0, SQ.laserCd - dt); }
   if (SQ.necroCd > 0){ SQ.necroCd = Math.max(0, SQ.necroCd - dt); }
   if (SQ.cthulhuCd > 0){ SQ.cthulhuCd = Math.max(0, SQ.cthulhuCd - dt); }
+  if (SQ.venomCd > 0){ SQ.venomCd = Math.max(0, SQ.venomCd - dt); }
   // Notes darkwave / EBM qui flottent tant que le Juke-box Aura de Cool Attitude joue !
   if (COOL.playingLv > 0){
     COOL.noteCd -= dt;
@@ -235,6 +238,7 @@ export function sqTryClickCanvas(e){
       }
       return true;
     }
+    if (sqTryClickVenom(x, y)) return true;
   }
   return false;
 }

@@ -23,5 +23,11 @@ export const SIDE_QUESTS = [
     powerName: '🐙 Call of Cthulhu',
     clue: 'Au Niveau 2, cliquez 5 fois sur l’affiche « Le Petit Cthulhu » au mur (ou sur le tentacule du chariot rouge).',
     desc: 'Pouvoir ACTIF au Niveau 2 (bouton 🐙 Cthulhu, touche C ou clic sur l’affiche · recharge 30 s) : l’affiche s’anime et ses tentacules enlèvent tous les enfants agités à l’écran (+120 pts chacun, comptés comme calmés) !'
+  },
+  {
+    id: 'venom', icon: '😱', title: 'Le Cri Symbiote', goal: 5, power: 'venom',
+    powerName: '😱 Shuut ! (façon Venom)',
+    clue: 'Au Niveau 2, cliquez 5 fois sur la maison Usher ou sur la citrouille qui ricane.',
+    desc: 'Pouvoir ACTIF au Niveau 2 (bouton 😱 Shuut !, touche S ou clic sur la bibliothécaire · recharge 30 s) : la bouche de la bibliothécaire devient énorme façon Venom et souffle tous les enfants agités hors de l’écran (+120 pts chacun) !'
   }
 ];

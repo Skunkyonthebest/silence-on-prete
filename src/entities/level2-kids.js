@@ -91,7 +91,7 @@ export function kSpawner(dt){
 }
 export function kUpdateKids(dt){
   for (const k of K.kids){
-    if (k.zombified || k.cthulhuGrabbed) continue;
+    if (k.zombified || k.cthulhuGrabbed || k.venomBlown) continue;
     k.anim += dt;
     if (k.state === 'run'){
       if (K.freeze > 0 || G.state !== 'play') continue;

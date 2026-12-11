@@ -50,7 +50,7 @@ export function sqUpdateAnimals(dt){
       if (u >= 1) SQ.allyRaven = null;
     }
   }
-  if (!sqHas('cat') || !isNightMode() || G.state !== 'play') return;
+  if (LEVEL === 3 || !sqHas('cat') || !isNightMode() || G.state !== 'play') return;
   // Niveau 3 : les rats deviennent instantanément vos alliés en Mode Nuit !
   if (LEVEL === 3 && typeof Q !== 'undefined' && Q.rats){
     for (const r of Q.rats) if (!r.ally) r.ally = true;

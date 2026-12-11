@@ -18,7 +18,7 @@ import { mHud } from '../render/ui/hud-levels.js';
 const laserNightCd = () => Math.round(SQ.laserMax * .75);
 
 export function fireLaserPower(){
-  if (G.state !== 'play' || LEVEL === 2 || !sqHas('laser')) return;
+  if (G.state !== 'play' || LEVEL === 2 || LEVEL === 3 || !sqHas('laser')) return;
   if (!isNightMode()){
     float('🌙 Lancez la musique pour éveiller le Laser !', 160, 48, '#ff7ee6', 5.2);
     setTimeout(() => toggleMusicMenu(), 0);

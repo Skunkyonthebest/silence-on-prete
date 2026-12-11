@@ -1,7 +1,6 @@
 import { H, W } from '../../data/level1-config.js';
 import { Q_FREEZE } from '../../data/level3-config.js';
 import { P } from '../../data/palette.js';
-import { getAuraInfo } from '../../engine/aura.js';
 import { Q_PUDDLES, S } from '../../engine/runtime.js';
 import { rnd, shade } from '../../engine/utils.js';
 import { phase } from '../../entities/level1-patrons.js';
@@ -9,7 +8,6 @@ import { G, P3, Q } from '../../entities/state.js';
 import { R, bg3C, ctx, lg, lightC } from '../canvas.js';
 import { drawFloats } from '../level1/scene.js';
 import { qDrawCurator, qDrawGhost, qDrawPlayer, qDrawRat, qGhostEyes } from './sprites.js';
-import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function qLight(){
   lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, W, H);
@@ -27,8 +25,7 @@ export function qLight(){
     const flk = .96 + .04 * Math.sin(G.clk * 6.5 + b.x * 2.1);
     hole(b.x * 8 + 4, b.y * 8 + 4, 36 * flk, b.int);
   }
-  const aura = getAuraInfo().level;
-  hole(P3.x * 8 + 4, P3.y * 8 + 4, Q.fright > 0 ? 52 : 32 + aura * 4, .92);
+  hole(P3.x * 8 + 4, P3.y * 8 + 4, Q.fright > 0 ? 52 : 32, .92);
   hole(30, 124, 38, .96);                                       // bureau du conservateur
   hole(160, 68, 22, .32);                                       // faible lueur dans la crypte
   for (const r of Q.rats) if (r.ally && r.state === 'out') hole(r.x * 8 + 4, r.y * 8 + 4, 12, .55);
@@ -157,7 +154,6 @@ export function qRender(){
   }
   for (const p of Q.sparks) R(ctx, p.c, p.x, p.y, 1, 1);
   for (const p of Q.dust){ ctx.globalAlpha = 1 - p.t / p.life; R(ctx, p.c, p.x, p.y, 1, 1); } ctx.globalAlpha = 1;
-  sqRenderOverlay();
   drawFloats();
   ctx.restore();
 }

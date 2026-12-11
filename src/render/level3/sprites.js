@@ -1,15 +1,12 @@
 import { AGENT, P } from '../../data/palette.js';
-import { drawAuraPixels, getAuraInfo } from '../../engine/aura.js';
-import { coolBeatHz } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { shade } from '../../engine/utils.js';
-import { COOL, G, P3, Q } from '../../entities/state.js';
+import { G, P3, Q } from '../../entities/state.js';
 import { R, ctx } from '../canvas.js';
 import { qGlow } from './scene.js';
 
 export function qDrawPlayer(){
   const px = Math.round(P3.x * 8), py = Math.round(P3.y * 8), f = P3.face || [0, 1], st = P3.moving ? Math.floor(P3.anim * 8) % 2 : 0;
-  drawAuraPixels(px + 4, py + 4, getAuraInfo().level, true);
   const hair = AGENT.hair, hairL = shade(hair, .22), skin = AGENT.skin, shirt = AGENT.shirt, shirtD = shade(shirt, -.22);
   R(ctx, 'rgba(0,0,0,.42)', px + 1, py + 7, 6, 1); R(ctx, 'rgba(0,0,0,.2)', px, py + 7, 8, 1);
   // cheveux + reflet + barrette
@@ -37,8 +34,7 @@ export function qDrawPlayer(){
   }
 }
 export function qDrawGhost(g){
-  const gDance = COOL.playingLv > 0;
-  const bob = gDance ? -Math.abs(Math.sin(G.clk * coolBeatHz() + g.i)) * 3.2 : Math.sin(g.anim * 4) * .8;
+  const bob = Math.sin(g.anim * 4) * .8;
   const px = Math.round(g.x * 8), py = Math.round(g.y * 8 + bob), w = Math.floor(g.anim * 6) % 2;
   const scared = Q.fright > 0 && g.mode !== 'home', frozen = Q.freeze > 0 && g.mode !== 'home';
   const c = frozen ? '#9aa09a' : scared ? (Q.fright < 2 && Math.floor(G.clk * 6) % 2 ? '#f0f4ff' : '#78a4ff') : g.tint;
@@ -71,12 +67,10 @@ export function qGhostEyes(g){
   R(ctx, col, px + 1, py + 2, 2, 1); R(ctx, col, px + 5, py + 2, 2, 1);
 }
 export function qDrawRat(r){
-  const dancing = COOL.playingLv > 0;
-  const hop = dancing ? Math.round(Math.abs(Math.sin(G.clk * coolBeatHz() + r.x * 2 + r.y)) * 2.8) : 0;
-  const px = Math.round(r.x * 8), pyBase = Math.round(r.y * 8), py = pyBase - hop;
+  const px = Math.round(r.x * 8), pyBase = Math.round(r.y * 8), py = pyBase;
   const d = r.dir || [1, 0];
   const w = Math.floor(G.clk * 14) % 2;
-  const fz = Q.freeze > 0 && !dancing, c = fz ? '#8c8c88' : '#74665c', cL = fz ? '#a6a6a0' : '#8d7d70', cD = fz ? '#646460' : '#4a4039', tail = '#d4949e', pink = '#f0a6ae', eye = dancing ? '#ffe875' : '#ff4a3a';
+  const fz = Q.freeze > 0, c = fz ? '#8c8c88' : '#74665c', cL = fz ? '#a6a6a0' : '#8d7d70', cD = fz ? '#646460' : '#4a4039', tail = '#d4949e', pink = '#f0a6ae', eye = '#ff4a3a';
   R(ctx, 'rgba(0,0,0,.32)', px + 1, pyBase + 6, 6, 1);
   ctx.save();
   if (d[0] < 0){ ctx.translate((2 * (px + 4)) * S, 0); ctx.scale(-1, 1); }

@@ -99,17 +99,17 @@ export function initKeyInput() {
       if (k === 'Escape'){ e.preventDefault(); closeQuests(); }
       return;
     }
-    if (k === 'm' && (G.state === 'play' || G.state === 'title')){
+    if (k === 'm' && LEVEL !== 3 && (G.state === 'play' || G.state === 'title')){
       e.preventDefault();
       toggleMusicMenu();
       return;
     }
-    if (G.state === 'play' && LEVEL !== 2 && k === 'l' && sqHas('laser')){
+    if (G.state === 'play' && LEVEL !== 2 && LEVEL !== 3 && k === 'l' && sqHas('laser')){
       e.preventDefault();
       fireLaserPower();
       return;
     }
-    if (G.state === 'play' && LEVEL !== 2 && k === 'n' && sqHas('necro')){
+    if (G.state === 'play' && LEVEL !== 2 && LEVEL !== 3 && k === 'n' && sqHas('necro')){
       e.preventDefault();
       fireNecroPower(false);
       return;

@@ -2,13 +2,13 @@ import { AURA_TRACKS } from '../data/aura.js';
 import { audio, noise, tone } from './audio.js';
 import { getMaxAuraUnlocked } from './aura.js';
 import { sqSpawnNote, sqSyncUI } from './quests.js';
-import { muted } from './runtime.js';
+import { LEVEL, muted } from './runtime.js';
 import { $, fr, pick, rnd } from './utils.js';
 import { refreshQueueRequestsForNight } from '../entities/level1-patrons.js';
 import { COOL } from '../entities/state.js';
 import { banner } from '../render/ui/hud-l1.js';
 
-export const isNightMode = () => COOL.playingLv > 0;
+export const isNightMode = () => COOL.playingLv > 0 && LEVEL !== 3;
 
 export function coolBeatHz(){
   if (COOL.playingLv <= 0) return 11;
@@ -16,12 +16,16 @@ export function coolBeatHz(){
   return (tr ? tr.bpm : 124) / 60 * Math.PI;
 }
 export function coolSyncUI(){
+  const noDark = LEVEL === 3;
   const night = isNightMode();
-  const btn = $('btnMusic'), menu = $('coolMenu'), pg = $('page');
+  const btn = $('btnMusic'), menu = $('coolMenu'), pg = $('page'), auraEl = $('auraStat');
   const maxLv = getMaxAuraUnlocked();
   if (pg) pg.classList.toggle('night-mode', night);
   document.body.classList.toggle('night-mode', night);
+  if (auraEl) auraEl.hidden = noDark;
+  if (noDark && menu) menu.hidden = true;
   if (btn){
+    btn.hidden = noDark;
     btn.classList.toggle('playing', night);
     btn.textContent = night ? '🌙 ♪' : maxLv > 0 ? `🎧 ${maxLv}/3` : '🎧';
     btn.title = fr(night
@@ -36,8 +40,8 @@ export function coolSyncUI(){
 export function coolStopSynth(){
   if (COOL.timer){ clearInterval(COOL.timer); COOL.timer = null; }
 }
-export function coolStop(fromEnd){
-  const wasNight = isNightMode();
+export function coolStop(fromEnd, quiet){
+  const wasNight = COOL.playingLv > 0;
   coolStopSynth();
   const aud = $('auraAudio');
   if (aud){ aud.onended = null; try { aud.pause(); aud.currentTime = 0; } catch {} }
@@ -47,7 +51,7 @@ export function coolStop(fromEnd){
   COOL.mode = null;
   COOL.bats = [];
   coolSyncUI();
-  if (wasNight && typeof banner === 'function'){
+  if (wasNight && !quiet && typeof banner === 'function'){
     banner(fromEnd ? '☀️ Fin de la chanson — retour en Bibliothèque normale.' : '☀️ Retour en Bibliothèque normale.');
   }
   if ($('coolMenu') && !$('coolMenu').hidden) coolRenderMenu();
@@ -86,6 +90,7 @@ function resolveAudioSrc(src){
   } catch { return dataUri; }
 }
 export function coolPlayTrack(lvl){
+  if (LEVEL === 3) return;
   const maxLv = getMaxAuraUnlocked();
   if (lvl > maxLv) return;
   if (COOL.playingLv === lvl && (COOL.mode === 'yt' || COOL.mode === 'mp3')){
@@ -125,6 +130,7 @@ export function coolPlayTrack(lvl){
   closeMusicMenu();
 }
 export function coolPlaySynth(lvl){
+  if (LEVEL === 3) return;
   const maxLv = getMaxAuraUnlocked();
   if (lvl > maxLv) return;
   if (COOL.playingLv === lvl && COOL.mode === 'synth'){
@@ -192,6 +198,7 @@ export function closeMusicMenu(){
   coolSyncUI();
 }
 export function toggleMusicMenu(e){
+  if (LEVEL === 3) return;
   if (e) e.stopPropagation();
   const menu = $('coolMenu'); if (!menu) return;
   if (!menu.hidden){ closeMusicMenu(); return; }

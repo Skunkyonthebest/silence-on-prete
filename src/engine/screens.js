@@ -1,7 +1,7 @@
 import { DESK_X, GAP, GOAL_N, GOAL_SAT } from '../data/level1-config.js';
 import { SFX, audio, thunder } from './audio.js';
 import { getAuraInfo, getMaxAuraUnlocked, notifyParentMedals, syncMedalsFromProgress, unlockMedal, updateAuraHud } from './aura.js';
-import { coolPlayTrack, coolSyncUI } from './jukebox.js';
+import { coolPlayTrack, coolStop, coolSyncUI } from './jukebox.js';
 import { sqResetLevel, sqSyncUI } from './quests.js';
 import { LEVEL, setLast, setLevelVar } from './runtime.js';
 import { $, fr, store } from './utils.js';
@@ -21,6 +21,7 @@ export const OVERLAYS = ['ovTitle', 'ovBrief', 'ovBrief2', 'ovBrief3', 'ovBrief4
 export function setLevel(n){
   setLevelVar(n);
   G.darkPrompt = false;
+  if (n === 3 && COOL.playingLv > 0) coolStop(false, true);
   const bn = $('banner'); if (bn) bn.hidden = true;
   const pg = $('page');
   pg.classList.toggle('lvl1', n === 1); pg.classList.toggle('lvl2', n === 2); pg.classList.toggle('lvl3', n === 3); pg.classList.toggle('lvl4', n === 4); pg.classList.toggle('lvl5', n === 5); pg.classList.toggle('lvl6', n === 6);

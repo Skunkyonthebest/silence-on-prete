@@ -134,50 +134,18 @@ export function qNextStepBFS(sx, sy, tx, ty, can){
   return null;
 }
 export function ratAI(r, cx, cy){
-  const aura = getAuraInfo().level;
   const rev = r.dir && (r.dir[0] || r.dir[1]) ? [-r.dir[0], -r.dir[1]] : null;
   let opts = DIRS.filter(d => walkR(q3tile(cx + d[0], cy + d[1])) && !(rev && d[0] === rev[0] && d[1] === rev[1]));
   if (!opts.length) opts = DIRS.filter(d => walkR(q3tile(cx + d[0], cy + d[1])));
   if (!opts.length){ r.want = null; return; }
-  if (r.ally){
-    if (r.carrying){
-      const px = clamp(Math.round(P3.x), 1, Q_COLS - 2), py = clamp(Math.round(P3.y), 1, Q_ROWS - 2);
-      const tx = walkR(q3tile(px, py)) ? px : 9, ty = walkR(q3tile(px, py)) ? py : 17;
-      const step = qNextStepBFS(cx, cy, tx, ty, walkR);
-      r.want = step || bestToward(opts, cx, cy, P3.x, P3.y);
-      return;
-    }
-    if (!Q.carrying && Q.book){
-      const step = qNextStepBFS(cx, cy, Q.book.x, Q.book.y, walkR);
-      r.want = step || bestToward(opts, cx, cy, Q.book.x, Q.book.y);
-      return;
-    }
-    r.want = bestToward(opts, cx, cy, P3.x, P3.y);
-    return;
-  }
-  if (aura >= 1 && Math.hypot(cx - P3.x, cy - P3.y) < 3.6){
-    let best = opts[0], bd = -1;
-    for (const d of opts){ const dd = Math.hypot(cx + d[0] - P3.x, cy + d[1] - P3.y); if (dd > bd){ bd = dd; best = d; } }
-    r.want = best;
-    return;
-  }
   r.want = rnd() < .25 ? bestToward(opts, cx, cy, P3.x, P3.y) : pick(opts);
 }
 
 export function qCollide(){
-  const aura = getAuraInfo().level;
   for (const g of Q.ghosts){
     if (g.mode === 'home' || Math.hypot(g.x - P3.x, g.y - P3.y) >= .6) continue;
     if (Q.fright > 0){ qBanish(g); continue; }                    // la lanterne le renvoie dans sa crypte
     if (Q.freeze > 0 || Q.inv > 0) continue;                       // tamponné : inoffensif
-    if (aura >= 3 && Q.auraShieldCd <= 0 && g.i !== 0){
-      Q.inv = 2.2; Q.auraShieldCd = 20; SFX.poof();
-      if (g.dir) g.dir = [-g.dir[0], -g.dir[1]];
-      float('Aura protectrice !', P3.x * 8 + 4, P3.y * 8 - 8, '#ffd36a', 5.5);
-      for (let i = 0; i < 10; i++) Q.sparks.push({ x: P3.x * 8 + 4, y: P3.y * 8 + 4, vx: rnd() * 44 - 22, vy: -rnd() * 30, t: 0, life: .65, c: '#ffd36a' });
-      continue;
-    }
-    if (g.i === 0 && aura >= 3) float('Chut, j’ai plus d’ancienneté !', g.x * 8 + 4, g.y * 8 - 8, '#bfe0ff', 4.6);
     return qCaught('ghost');
   }
   if (Q.freeze > 0 || Q.inv > 0) return;

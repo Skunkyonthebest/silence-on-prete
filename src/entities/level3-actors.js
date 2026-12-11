@@ -102,13 +102,7 @@ export function qStamp(){
   qSay(pick(['Classé sans suite ! Et que ça ne bouge plus.', 'Tamponné. Suivant.', 'Dossier suspendu. Personne ne bouge.']));
 }
 export function qRats(dt){
-  const aura = getAuraInfo().level;
-  const nowAlly = aura >= 2;
-  if (nowAlly && !Q.ratAllyTip){
-    Q.ratAllyTip = true;
-    float('Rats apprivoisés !', P3.x * 8 + 4, P3.y * 8 - 8, '#ffd36a', 5.5);
-    qHint(aura >= 3 ? 'Votre Aura soumet les rats : ils vont chercher et rapporter l’ouvrage demandé !' : 'Votre Aura apaise les rats : ils flairent l’ouvrage demandé pour vous guider.');
-  }
+  const nowAlly = false;
   for (const r of Q.rats){
     r.ally = nowAlly;
     if (r.sniffCd > 0) r.sniffCd = Math.max(0, r.sniffCd - dt);

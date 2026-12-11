@@ -16,6 +16,7 @@ import { updateNightFx } from '../render/overlays/night-fx.js';
 import { getNightRavenPos } from '../render/overlays/night-raven.js';
 
 export function sqUpdate(dt){
+  if (LEVEL === 3){ SQ.ufo = null; sqSyncUI(); return; }
   updateNightFx(dt);
   if (SQ.towerCd > 0) SQ.towerCd = Math.max(0, SQ.towerCd - dt);
   if (SQ.xrayT > 0) SQ.xrayT = Math.max(0, SQ.xrayT - dt);
@@ -89,7 +90,7 @@ export function sqUpdate(dt){
   sqSyncUI();
 }
 export function sqTryClickCanvas(e){
-  if (G.state !== 'play') return false;
+  if (G.state !== 'play' || LEVEL === 3) return false;
   const r = cv.getBoundingClientRect();
   if (!r.width || !r.height) return false;
   const curH = LEVEL === 4 ? H4 : LEVEL === 1 ? H1 : H;

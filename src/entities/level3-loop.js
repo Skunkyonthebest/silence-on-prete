@@ -1,7 +1,7 @@
 import { Q_CFG, Q_LINES, Q_LIVES } from '../data/level3-config.js';
 import { P } from '../data/palette.js';
 import { SFX, audio } from '../engine/audio.js';
-import { getAuraInfo, notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
+import { notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
 import { q3tile, qCollide, qCorner, qMove, walkG, walkP, walkR } from '../engine/collisions-l3.js';
 import { LEVEL, Q_START, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
@@ -22,8 +22,6 @@ export function qRun(dt){
   qMove(P3, dt, walkP);
   if (P3.moving){ P3.anim += dt; if (P3.dir) P3.face = P3.dir; }
   if (Q.inv > 0) Q.inv -= dt;
-  if (Q.auraShieldCd > 0) Q.auraShieldCd = Math.max(0, Q.auraShieldCd - dt);
-  const aura = getAuraInfo().level;
   const tx = Math.round(P3.x), ty = Math.round(P3.y);
   for (const pg of Q.pages) if (!pg.got && pg.x === tx && pg.y === ty){ pg.got = true; Q.pagesGot++; Q.score += 10; SFX.page(); }
   const ratBringing = Q.rats.some(r => r.carrying);
@@ -49,8 +47,7 @@ export function qRun(dt){
     g.anim += dt;
     if (g.mode === 'home'){ if (Q.missionT >= g.release && Q.fright <= 0) g.mode = 'leave'; else continue; }
     if (Q.freeze > 0) continue;                                    // tamponnés : ils ne bougent plus
-    const afraidAura = aura >= 2 && g.i !== 0 && Q.fright <= 0 && Math.hypot(g.x - P3.x, g.y - P3.y) < 3.6 ? .78 : 1;
-    g.speed = cfg.gs * (Q.fright > 0 && g.mode === 'roam' ? .55 : 1) * afraidAura;
+    g.speed = cfg.gs * (Q.fright > 0 && g.mode === 'roam' ? .55 : 1);
     qMove(g, dt, walkG);
   }
   if (Q.freeze <= 0) qRats(dt);

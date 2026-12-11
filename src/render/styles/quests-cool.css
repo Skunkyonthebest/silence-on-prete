@@ -74,3 +74,4 @@
 @media (prefers-reduced-motion: reduce){
   .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cthulhu-btn.ready, .mini.venom-btn.ready, .mini.cool-btn.playing{animation:none}
 }
+.page.lvl3 .aura-stat, .page.lvl3 #coolWrap, .page.lvl3 #btnQuests, .page.lvl3 .laser-btn, .page.lvl3 .necro-btn, .page.lvl3 .cthulhu-btn, .page.lvl3 .venom-btn{display:none}

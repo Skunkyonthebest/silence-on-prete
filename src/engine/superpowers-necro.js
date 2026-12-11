@@ -82,7 +82,7 @@ export function sqUpdateCurses(dt){
   SQ.zCurses = keep;
 }
 export function fireNecroPower(fromUnlock){
-  if (G.state !== 'play' || LEVEL === 2 || (!sqHas('necro') && !fromUnlock)) return;
+  if (G.state !== 'play' || LEVEL === 2 || LEVEL === 3 || (!sqHas('necro') && !fromUnlock)) return;
   if (!isNightMode()){
     if (!fromUnlock){
       float('🌙 Lancez la musique pour le Necronomicon !', 160, 48, '#b8ff9a', 5.2);

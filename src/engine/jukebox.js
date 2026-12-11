@@ -116,6 +116,7 @@ export function coolPlayTrack(lvl){
     };
     aud.src = resolveAudioSrc(tr.mp3);
     aud.muted = muted;
+    try { aud.currentTime = 0; } catch {}
     aud.play().catch(() => {});
   } else {
     if (aud){ aud.onended = null; try { aud.pause(); } catch {} }

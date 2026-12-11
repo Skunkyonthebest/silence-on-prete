@@ -108,7 +108,7 @@ export function answerDarkPrompt(enter){
     audio();
     const minLv = LEVEL >= 2 ? 2 : 1;
     if (COOL.maxLv < minLv){ COOL.maxLv = minLv; store.set('sop.auraMax', COOL.maxLv); }
-    coolPlayTrack(1);
+    coolPlayTrack(LEVEL === 2 ? 2 : 1);
   } else {
     SFX.click();
     banner('☀️ Trop effrayant ! Mode Bibliothèque normale conservé.');

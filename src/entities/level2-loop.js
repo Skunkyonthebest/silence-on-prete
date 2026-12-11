@@ -25,7 +25,6 @@ export function kUpdate(dt){
     else if (K.shhCharge < 1){
       const rech = K_SHH_RECHARGE * [1, .85, .75, .65][getAuraInfo().level];
       K.shhCharge = Math.min(1, K.shhCharge + dt * (sqActive('necro') ? 1.35 : 1) / rech);
-      if (K.shhCharge >= 1) kTip('SHH');
     }
     for (const b of K.books){ b.t += dt; if (b.t >= b.dur && !b.done){ b.done = true; kHit(b.kid, b.type); } }
     K.books = K.books.filter(b => !b.done);

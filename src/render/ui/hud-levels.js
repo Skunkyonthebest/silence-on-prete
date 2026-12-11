@@ -24,9 +24,6 @@ export function kHud(){
   setT('k2Lbl', fr(lbl)); setW('k2Bar', Math.round(pr * 100) + '%');
   const sig = K.sel;
   if (HC.k2sig !== sig){ HC.k2sig = sig; kSyncButtons(); }
-  setW('k2ShhFill', Math.round(K.shhCharge * 100) + '%');
-  const ready = K.shhCharge >= 1 && G.state === 'play';
-  if (HC.k2ready !== ready){ HC.k2ready = ready; $('k2Shh').classList.toggle('ready', ready); }
   updateAuraHud();
 }
 export function kSyncButtons(){

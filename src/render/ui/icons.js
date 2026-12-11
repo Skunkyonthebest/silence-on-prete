@@ -2,7 +2,7 @@ import { ACTIONS, CAP, H, NEEDS_SIGB, SPACES } from '../../data/level1-config.js
 import { BOOKS, K_CALM } from '../../data/level2-config.js';
 import { ICON_MAP, ICON_PAT, STAR } from '../../data/palette.js';
 import { SFX, audio } from '../../engine/audio.js';
-import { kFront, kSelect, kShh, kThrow } from '../../engine/collisions-l2.js';
+import { kFront, kSelect, kThrow } from '../../engine/collisions-l2.js';
 import { $, shade } from '../../engine/utils.js';
 import { act, callBoris } from '../../entities/level1-desk.js';
 import { rows, toggleSpaces } from './hud-l1.js';
@@ -48,8 +48,7 @@ export function bookIcon(b){
 }
 export function kBuildButtons(){
   $('k2Books').innerHTML = BOOKS.map(b => `<button class="act book" id="kb-${b.id}" data-b="${b.id}" type="button" aria-pressed="false"><span class="key">${b.key}</span>${bookIcon(b)}<b>${b.label}</b></button>`).join('');
-  $('k2Tools').innerHTML = `<button class="act k2throw-btn" id="k2Throw" type="button"><b>Lancer&#8239;!</b><small>au plus proche</small></button><button class="act" id="k2Shh" type="button"><span class="key">S</span><b>Chuuut&#8239;!</b><span class="meter"><i id="k2ShhFill"></i></span><small>fige les enfants</small></button>`;
+  $('k2Tools').innerHTML = `<button class="act k2throw-btn" id="k2Throw" type="button"><b>Lancer&#8239;!</b><small>au plus proche</small></button>`;
   $('k2Books').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (b) kSelect(b.dataset.b); });
   $('k2Throw').addEventListener('click', () => { audio(); kThrow(kFront()); });
-  $('k2Shh').addEventListener('click', kShh);
 }

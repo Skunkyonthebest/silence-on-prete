@@ -91,9 +91,9 @@ kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5p
 .hearts svg{width:18px; height:16px; color:var(--red)}
 .hearts .off svg{color:#5a3a30}
 .k2hint{margin:0; padding-inline:8px; font-size:15px; line-height:1.4; color:var(--paper-d); min-height:1.4em}
-.k2bar{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,1fr); gap:14px; padding-inline:4px}
+.k2bar{display:grid; grid-template-columns:1fr; gap:14px; padding-inline:4px}
 .k2books{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
-.k2tools{display:grid; grid-template-columns:minmax(0,1fr); gap:14px}
+.k2tools{display:none}
 .act.sel{background:#fff6de; transform:translateY(-3px); box-shadow:0 -3px 0 0 var(--brass-d), 0 3px 0 0 var(--brass-d), -3px 0 0 0 var(--brass-d), 3px 0 0 0 var(--brass-d), 0 0 0 6px rgba(224,176,74,.4), inset 0 -4px 0 var(--paper-d)}
 .act .stock{font-size:13px; font-variant-numeric:tabular-nums; color:var(--soft)}
 .act.empty .stock{color:var(--red-d)}

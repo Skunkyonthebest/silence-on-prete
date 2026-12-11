@@ -72,13 +72,17 @@ export function updateLeaving(dt){
   G.leaving = G.leaving.filter(p => p.x > -20);
 }
 export function frame(now){
-  const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); setLast(now);
-  sqUpdate(dt);
-  if (LEVEL === 1){ update(dt); render(); }
-  else if (LEVEL === 2){ kUpdate(dt); kRender(); }
-  else if (LEVEL === 3){ qUpdate(dt); qRender(); }
-  else if (LEVEL === 4){ mUpdate(dt); mRender(); }
-  else if (LEVEL === 5){ d5Update(dt); d5Render(); }
-  else { p6Update(dt); p6Render(); }
   requestAnimationFrame(frame);
+  try {
+    const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); setLast(now);
+    sqUpdate(dt);
+    if (LEVEL === 1){ update(dt); render(); }
+    else if (LEVEL === 2){ kUpdate(dt); kRender(); }
+    else if (LEVEL === 3){ qUpdate(dt); qRender(); }
+    else if (LEVEL === 4){ mUpdate(dt); mRender(); }
+    else if (LEVEL === 5){ d5Update(dt); d5Render(); }
+    else { p6Update(dt); p6Render(); }
+  } catch (err) {
+    console.error('[Silence, on prête !]', err);
+  }
 }

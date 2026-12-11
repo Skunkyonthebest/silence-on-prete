@@ -103,7 +103,8 @@ export function sqTryClickCanvas(e){
       if (LEVEL === 1){ G.ravenFlap = .9; G.ravenSay = 2.4; try { SFX.caw(); } catch {} }
       else kCaw();
       sqSpawnAsh(rp.x + 3, rp.y + 5, 12, ['#4b3a80', '#8c74d6', '#ffe680', '#181020']);
-      if (!sqProgress('raven', rp.x + 4, rp.y + 4, 'Corbeau')) float('Croa ♥', rp.x + 4, rp.y + 4, '#c9a6ff', 5);
+      const fy = rp.onShoulder ? rp.y + 12 : rp.y + 4;
+      if (!sqProgress('raven', rp.x + 4, fy, 'Corbeau')) float('Croa ♥', rp.x + 4, fy, '#c9a6ff', 5);
       return true;
     }
   }

@@ -78,7 +78,7 @@ export function drawNightRavenSay(){
   const pos = getNightRavenPos();
   const txt = LEVEL === 1 ? 'Jamais plus.' : 'Jamais plus… de bruit !';
   const bw = LEVEL === 1 ? 38 : 58;
-  const bx = clamp(pos.x - bw - 2, 4, 316 - bw), by = Math.max(2, pos.y - 11);
+  const bx = clamp(pos.x - bw - 2, 4, 316 - bw), by = Math.max(2, pos.y - 14);
   R(ctx, 'rgba(14,8,20,.38)', bx + 1, by + 1, bw, 10);
   R(ctx, '#1e101c', bx, by, bw, 10); R(ctx, '#fffdf5', bx + 1, by + 1, bw - 2, 8);
   T(ctx, txt, bx + bw / 2, by + 5.3, 4, '#241418', 'center', null, '700');

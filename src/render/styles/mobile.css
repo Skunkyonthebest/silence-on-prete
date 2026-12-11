@@ -34,8 +34,8 @@
   .brand{order:1; flex:1 1 auto; flex-direction:row; align-items:baseline; gap:6px; margin-right:0; overflow:hidden}
   .brand b{font-size:13.5px; white-space:nowrap}
   .brand span{font-size:9.5px; letter-spacing:.06em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .hud-btns{order:2; flex:0 0 auto; gap:4px; margin-left:4px}
-  .mini{min-height:28px; padding:2px 7px; font-size:11px; margin:1px; box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink)}
+  .hud-btns{order:2; flex:1 1 100%; flex-wrap:wrap; gap:4px; margin-left:0; max-width:100%}
+  .mini{min-height:26px; padding:2px 6px; font-size:10.5px; margin:1px; box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink)}
   .stat{order:3; gap:0; min-width:0}
   .stat label{font-size:8.5px; letter-spacing:.06em; line-height:1.1}
   .stat b{font-size:13.5px; line-height:1.15}

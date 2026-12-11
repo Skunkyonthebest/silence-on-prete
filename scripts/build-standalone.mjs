@@ -2,6 +2,7 @@
 // Assemble index.html + src/render/styles/*.css + src/**/*.js en un HTML autonome jouable
 import fs from 'node:fs';
 import path from 'node:path';
+import { minifyJs } from './minify-js.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const args = process.argv.slice(2);
@@ -81,19 +82,16 @@ function collectAudioTags(code) {
     const chosen = (!args.includes('--full-audio') && fs.existsSync(liteAbs)) ? liteAbs : fullAbs;
     if (!fs.existsSync(chosen)) continue;
     const mime = AUDIO_MIMES[ext.toLowerCase()] || 'audio/mpeg';
-    const b64 = fs.readFileSync(chosen).toString('base64').replace(/.{1,512}/g, '$&\n').trim();
+    const b64 = fs.readFileSync(chosen).toString('base64').replace(/.{1,120}/g, '$&\n').trim();
     tags.push(`<script type="text/plain" data-audio="${rel}" data-mime="${mime}">\n${b64}\n</script>`);
   }
   return tags.join('\n');
 }
 
-const combinedJs = order
-  .map(abs => stripModuleSyntax(fs.readFileSync(abs, 'utf8')))
-  .join('\n')
-  .replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '')
-  .replace(/^\s*\/\/.*$/gm, '')
-  .replace(/^[ \t]+|[ \t]+$/gm, '')
-  .replace(/\n{2,}/g, '\n');
+const rawJs = order.map(abs => stripModuleSyntax(fs.readFileSync(abs, 'utf8'))).join('\n');
+const combinedJs = minifyJs(rawJs);
+// Validation syntaxique immédiate du bundle assemblé
+new Function(combinedJs);
 
 const audioTags = collectAudioTags(combinedJs);
 
@@ -114,8 +112,12 @@ outHtml = outHtml.replace(
   () => `${audioTags ? audioTags + '\n' : ''}<script>\n(() => {\n'use strict';\n${combinedJs}\n})();\n</script>`
 );
 
+const bytes = Buffer.byteLength(outHtml, 'utf8');
 for (const dest of OUT_FILES) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, outHtml, 'utf8');
-  console.log(`Construit : ${dest} (${order.length} modules JS, ${cssLinks.length} CSS)`);
+  console.log(`Construit : ${dest} (${order.length} modules JS, ${cssLinks.length} CSS, ${bytes} octets)`);
+}
+if (bytes > 960000) {
+  console.warn(`ATTENTION : bundle proche de 1 Mo (${bytes} octets) !`);
 }

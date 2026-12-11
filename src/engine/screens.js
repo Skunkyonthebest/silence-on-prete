@@ -21,6 +21,7 @@ export const OVERLAYS = ['ovTitle', 'ovBrief', 'ovBrief2', 'ovBrief3', 'ovBrief4
 export function setLevel(n){
   setLevelVar(n);
   G.darkPrompt = false;
+  const bn = $('banner'); if (bn) bn.hidden = true;
   const pg = $('page');
   pg.classList.toggle('lvl1', n === 1); pg.classList.toggle('lvl2', n === 2); pg.classList.toggle('lvl3', n === 3); pg.classList.toggle('lvl4', n === 4); pg.classList.toggle('lvl5', n === 5); pg.classList.toggle('lvl6', n === 6);
   cv.classList.toggle('aim', n === 2);

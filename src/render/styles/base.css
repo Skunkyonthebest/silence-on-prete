@@ -120,6 +120,7 @@ button:focus-visible{outline:3px solid var(--brass); outline-offset:5px}
 .page.lvl6 .p6cup-btn{background:linear-gradient(180deg, #fffaf0 0%, #f3e0ae 76%, #dfc27c 100%); box-shadow:0 3px 0 var(--ink), inset 0 2px 0 #fffdf4, inset 0 -3px 0 #bd9952, 0 4px 10px rgba(0,0,0,.30)}
 .banner{position:absolute; left:50%; top:2.5%; transform:translateX(-50%); z-index:7; pointer-events:none; line-height:1.15; background:rgba(20,12,24,.86); color:var(--brass); padding:4px 10px; font-size:clamp(11px,1.45vw,14px); font-weight:700; white-space:nowrap; box-shadow:0 0 0 2px var(--brass-d); max-width:calc(100% - 16px); overflow:hidden; text-overflow:ellipsis}
 .banner.show{animation:drop .3s steps(4) both}
+.page.lvl1 .banner, .page.lvl2 .banner{display:none}
 @keyframes drop{from{transform:translate(-50%,-12px); opacity:0} to{transform:translate(-50%,0); opacity:1}}
 
 /* ---------- Console SIGB & dialogues ---------- */

@@ -1,5 +1,6 @@
 import { BUSY_LBL, B_FIX, B_WALK, CAP, STEP_LABEL } from '../../data/level1-config.js';
 import { updateAuraHud } from '../../engine/aura.js';
+import { LEVEL } from '../../engine/runtime.js';
 import { $, fmtD, fr, hhmm } from '../../engine/utils.js';
 import { borisPhase, mult } from '../../entities/level1-desk.js';
 import { gameMin } from '../../entities/level1-effects.js';
@@ -82,7 +83,10 @@ export function updateHighlight(){
 }
 let bannerT = 0;
 export function banner(text){
-  const b = $('banner'); b.textContent = fr(text); b.hidden = false;
+  const b = $('banner');
+  if (!b) return;
+  if (LEVEL === 1 || LEVEL === 2){ b.hidden = true; clearTimeout(bannerT); return; }
+  b.textContent = fr(text); b.hidden = false;
   b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
   clearTimeout(bannerT); bannerT = setTimeout(() => { b.hidden = true; }, 1900);
 }

@@ -6,6 +6,7 @@ import { closeMusicMenu, coolSyncUI, toggleMusicMenu } from './jukebox.js';
 import { closeQuests, openQuests, sqHas } from './quests.js';
 import { LEVEL, muted, qHeld, setMuted, setQHeld, setQPad } from './runtime.js';
 import { answerDarkPrompt, pause, resume, setLevel, show, start, toTitle } from './screens.js';
+import { fireCthulhuPower } from './superpowers-cthulhu.js';
 import { fireLaserPower } from './superpowers-laser.js';
 import { fireNecroPower } from './superpowers-necro.js';
 import { $, fr } from './utils.js';
@@ -49,6 +50,7 @@ export function initKeyInput() {
   $('btnPause').addEventListener('click', () => { if (G.state === 'play') pause(); else if (G.state === 'pause') resume(); });
   $('btnLaser').addEventListener('click', fireLaserPower);
   $('btnNecro').addEventListener('click', () => fireNecroPower(false));
+  if ($('btnCthulhu')) $('btnCthulhu').addEventListener('click', () => fireCthulhuPower(false));
   $('btnMusic').addEventListener('click', toggleMusicMenu);
   $('auraStat').addEventListener('click', toggleMusicMenu);
   $('auraStat').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleMusicMenu(e); } });
@@ -108,6 +110,11 @@ export function initKeyInput() {
     if (G.state === 'play' && k === 'n' && sqHas('necro')){
       e.preventDefault();
       fireNecroPower(false);
+      return;
+    }
+    if (G.state === 'play' && LEVEL === 2 && k === 'c' && sqHas('cthulhu')){
+      e.preventDefault();
+      fireCthulhuPower(false);
       return;
     }
     if (LEVEL === 6){

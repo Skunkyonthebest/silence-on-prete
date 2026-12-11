@@ -17,5 +17,11 @@ export const SIDE_QUESTS = [
     powerName: '📖 Malédiction Zombie',
     clue: 'Cliquez 5 fois sur le Necronomicon (N1), les fantômes qui apparaissent (N1, N2, N3) ou les grimoires lumineux cachés (N2, N5).',
     desc: 'Pouvoir ACTIF (bouton 📖 Necro ou touche N · recharge 30 s, déclenché dès le 5e clic !) : transforme tous les usagers à l’écran en zombies qui s’arrêtent net et tombent en poussière ! (+ passifs : chariot 2× plus rapide N1, Chuuut ! +35 % N2, double jet permanent N5).'
+  },
+  {
+    id: 'cthulhu', icon: '🐙', title: 'L’Appel du Petit Cthulhu', goal: 5, power: 'cthulhu',
+    powerName: '🐙 Call of Cthulhu',
+    clue: 'Au Niveau 2, cliquez 5 fois sur l’affiche « Le Petit Cthulhu » au mur (ou sur le tentacule du chariot rouge).',
+    desc: 'Pouvoir ACTIF au Niveau 2 (bouton 🐙 Cthulhu, touche C ou clic sur l’affiche · recharge 30 s) : l’affiche s’anime et ses tentacules enlèvent tous les enfants agités à l’écran (+120 pts chacun, comptés comme calmés) !'
   }
 ];

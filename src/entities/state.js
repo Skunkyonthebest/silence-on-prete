@@ -16,9 +16,10 @@ export const COOL = {
 };
 
 export const SQ = {
-  data: { ufo: 0, cat: 0, raven: 0, necro: 0 },
+  data: { ufo: 0, cat: 0, raven: 0, necro: 0, cthulhu: 0 },
   laserCd: 0, laserMax: 30,
   necroCd: 0, necroMax: 30, necroFlash: 0, necroClickCd: 0, necroTapChain: 0,
+  cthulhuCd: 0, cthulhuMax: 30, cthulhuTapCd: 0, cthulhuPulse: 0, cthulhuAnim: null,
   tapCd: { cat: 0, raven: 0 },
   notes: [],
   zCurses: [],

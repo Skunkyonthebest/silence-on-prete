@@ -1,8 +1,10 @@
 import { H, H1, H4, W, Y1_OFF } from '../data/level1-config.js';
 import { SFX, sqSfxPower, sqSfxUfo } from './audio.js';
-import { sqProgress, sqSpawnAsh, sqSpawnNote, sqSyncUI } from './quests.js';
+import { isNightMode } from './jukebox.js';
+import { sqHas, sqProgress, sqSpawnAsh, sqSpawnNote, sqSyncUI } from './quests.js';
 import { LEVEL } from './runtime.js';
 import { sqUpdateAnimals } from './superpowers-animals.js';
+import { fireCthulhuPower, sqUpdateCthulhu } from './superpowers-cthulhu.js';
 import { sqUpdateCurses } from './superpowers-necro.js';
 import { clamp, pick, rnd } from './utils.js';
 import { float } from '../entities/level1-effects.js';
@@ -26,9 +28,11 @@ export function sqUpdate(dt){
   SQ.notes = SQ.notes.filter(n => n.t < n.dur);
   sqUpdateCurses(dt);
   sqUpdateAnimals(dt);
+  sqUpdateCthulhu(dt);
   if (G.state !== 'play'){ sqSyncUI(); return; }
   if (SQ.laserCd > 0){ SQ.laserCd = Math.max(0, SQ.laserCd - dt); }
   if (SQ.necroCd > 0){ SQ.necroCd = Math.max(0, SQ.necroCd - dt); }
+  if (SQ.cthulhuCd > 0){ SQ.cthulhuCd = Math.max(0, SQ.cthulhuCd - dt); }
   // Notes darkwave / EBM qui flottent tant que le Juke-box Aura de Cool Attitude joue !
   if (COOL.playingLv > 0){
     COOL.noteCd -= dt;
@@ -199,6 +203,38 @@ export function sqTryClickCanvas(e){
   if (LEVEL === 3 && Q.ghosts){
     const qg = Q.ghosts.find(g => g.mode !== 'home' && !g._sqGhost && Math.abs(x - (g.x * 8 + 4)) <= pad + 2 && Math.abs(y - (g.y * 8 + 4)) <= pad + 2);
     if (qg){ qg._sqGhost = true; return hitGhost(qg.x * 8 + 4, qg.y * 8 + 2, 'Fantôme du sous-sol !'); }
+  }
+  // 6. Niveau 2 : affiche « Le Petit Cthulhu » (x=160..222, y=19..57) ou tentacule du chariot rouge -> quête & pouvoir Call of Cthulhu
+  if (LEVEL === 2){
+    const onPoster = x >= 158 && x <= 224 && y >= 17 && y <= 59;
+    const onTent = K.tentT > 0 && x >= 294 && x <= 318 && y >= 112 && y <= 136;
+    if (onPoster || onTent){
+      const cx = onPoster ? 191 : 306, cy = onPoster ? 38 : 122;
+      SQ.cthulhuPulse = Math.max(SQ.cthulhuPulse || 0, .85);
+      sqSpawnAsh(cx, cy + 6, 12, ['#6cc26a', '#9ce892', '#66d6d0', '#ffc0d4']);
+      if (!sqHas('cthulhu')){
+        if (SQ.cthulhuTapCd <= 0){
+          SQ.cthulhuTapCd = .35;
+          sqSfxPower();
+          K.score += 20;
+          sqProgress('cthulhu', cx, Math.max(18, cy - 6), onTent ? 'Tentacule !' : 'Petit Cthulhu !');
+        }
+        return true;
+      }
+      if (isNightMode() && SQ.cthulhuCd <= 0 && !SQ.cthulhuAnim){
+        fireCthulhuPower(false);
+        return true;
+      }
+      if (SQ.cthulhuCd > 0 && SQ.cthulhuTapCd <= 0){
+        SQ.cthulhuTapCd = 4;
+        SQ.cthulhuCd = Math.max(0, SQ.cthulhuCd - 5);
+        sqSfxPower();
+        float('Cthulhu −5 s · 🐙', cx, Math.max(18, cy - 6), '#88ffb8', 5);
+      } else if (!isNightMode()){
+        float('Mode Nuit requis 🎧', cx, Math.max(18, cy - 6), '#9cf0c8', 5);
+      }
+      return true;
+    }
   }
   return false;
 }

@@ -8,6 +8,7 @@ import { G, K } from '../../entities/state.js';
 import { R, T, bg2C, ctx, cv } from '../canvas.js';
 import { drawFloats, drawGhostAt } from '../level1/scene.js';
 import { drawSaucer, kAmbient, kDrawTentacle, kRavenSay } from './ambient.js';
+import { drawCthulhuPosterFX, drawCthulhuTentacles } from './cthulhu-fx.js';
 import { drawThrownBooksHD2D } from './hd2d-actors.js';
 import { drawAtmosphere2HD2D, drawFloorLight2HD2D, drawLivingProps2 } from './hd2d-light.js';
 import { drawWindow2Exterior } from './hd2d-window.js';
@@ -21,6 +22,7 @@ export function kRender(){
   drawWindow2Exterior();
   drawFloorLight2HD2D();
   kAmbient();
+  drawCthulhuPosterFX();
   drawLivingProps2();
   const kids = K.kids.slice().sort((a, b) => a.y - b.y);
   // Rayon tracteur 16-bit avec anneaux d'énergie qui défilent
@@ -40,10 +42,11 @@ export function kRender(){
   kids.filter(k => k.y < K_LIB.y).forEach(kDrawKid);
   kDrawLib(); kDrawBin(); kDrawTentacle();
   kids.filter(k => k.y >= K_LIB.y).forEach(kDrawKid);
+  drawCthulhuTentacles();
   if (G.state === 'play' || G.state === 'pause'){
-    for (const k of kids) if (k.state === 'run' || k.state === 'grab') kDrawWish(k);
-    const target = K.hover && (K.hover.state === 'run' || K.hover.state === 'grab') ? K.hover : null;
-    if (target) kDrawTarget(target, true); else { const f = kFront(); if (f) kDrawTarget(f, false); }
+    for (const k of kids) if (!k.cthulhuGrabbed && (k.state === 'run' || k.state === 'grab')) kDrawWish(k);
+    const target = K.hover && !K.hover.cthulhuGrabbed && (K.hover.state === 'run' || K.hover.state === 'grab') ? K.hover : null;
+    if (target) kDrawTarget(target, true); else { const f = kFront(); if (f && !f.cthulhuGrabbed) kDrawTarget(f, false); }
   }
   drawThrownBooksHD2D();
   for (const t of K.tossed){

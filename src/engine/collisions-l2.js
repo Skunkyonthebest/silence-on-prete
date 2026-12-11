@@ -12,9 +12,9 @@ import { G, K } from '../entities/state.js';
 import { cv } from '../render/canvas.js';
 import { kSyncButtons } from '../render/ui/hud-levels.js';
 
-export function kFront(){ let best = null; for (const k of K.kids) if ((k.state === 'run' || k.state === 'grab') && (!best || k.x > best.x)) best = k; return best; }
+export function kFront(){ let best = null; for (const k of K.kids) if (!k.cthulhuGrabbed && (k.state === 'run' || k.state === 'grab') && (!best || k.x > best.x)) best = k; return best; }
 export function kThrow(k){
-  if (!k || G.state !== 'play' || (k.state !== 'run' && k.state !== 'grab')) return;
+  if (!k || k.cthulhuGrabbed || G.state !== 'play' || (k.state !== 'run' && k.state !== 'grab')) return;
   if (k.kind === 'ALIEN' && !k._sqAlien){ k._sqAlien = true; sqProgress('ufo', k.x, k.y - 18, 'Alien repéré !'); }
   if (K.cool > 0) return;                                            // livres illimités
   K.cool = .2; K.thrown++; K.throwT = .22;
@@ -22,7 +22,7 @@ export function kThrow(k){
   SFX.throw();
 }
 export function kHit(k, type){
-  if (k.state !== 'run' && k.state !== 'grab') return;              // déjà occupé : le livre tombe à côté
+  if (k.cthulhuGrabbed || (k.state !== 'run' && k.state !== 'grab')) return; // déjà occupé : le livre tombe à côté
   if (k.state === 'grab') k.ty = k.y;
   if (type === k.wish){
     k.state = 'read'; k.t = 14 + rnd() * 6; k.book = type;

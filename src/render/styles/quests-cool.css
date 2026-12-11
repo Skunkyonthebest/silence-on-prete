@@ -9,6 +9,10 @@
 .mini.necro-btn.ready{box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 0 0 10px rgba(124,255,140,.8); animation:necroPulse .95s steps(2) infinite}
 .mini.necro-btn.cooling{background:#243828; color:#94b598; opacity:.75; cursor:default}
 @keyframes necroPulse{50%{background:linear-gradient(180deg, #42a65c 0%, #246b38 100%); color:#ffffff}}
+.mini.cthulhu-btn{background:linear-gradient(180deg, #1d7a72 0%, #10494c 100%); color:#c8fff2; font-weight:700; letter-spacing:.03em}
+.mini.cthulhu-btn.ready{box-shadow:0 -2px 0 0 var(--ink), 0 2px 0 0 var(--ink), -2px 0 0 0 var(--ink), 2px 0 0 0 var(--ink), 0 0 10px rgba(96,255,212,.85); animation:cthulhuPulse .92s steps(2) infinite}
+.mini.cthulhu-btn.cooling{background:#1b3336; color:#8bb8b4; opacity:.75; cursor:default}
+@keyframes cthulhuPulse{50%{background:linear-gradient(180deg, #2fb8a6 0%, #18706e 100%); color:#ffffff}}
 .aura-stat{cursor:pointer}
 .aura-stat:hover{filter:brightness(1.14)}
 .cool-wrap{position:relative; display:inline-flex}
@@ -64,5 +68,5 @@
   .cool-menu{position:fixed; top:50px; left:8px; right:8px; width:auto; max-width:none}
 }
 @media (prefers-reduced-motion: reduce){
-  .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cool-btn.playing{animation:none}
+  .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cthulhu-btn.ready, .mini.cool-btn.playing{animation:none}
 }

@@ -1,8 +1,9 @@
 import { ACTIONS, SPACES } from '../data/level1-config.js';
 import { BOOKS } from '../data/level2-config.js';
 import { SFX, audio } from './audio.js';
+import { getMusicVol, getSfxVol, setMusicVol, setSfxVol } from './audio-fx.js';
 import { kFront, kSelect, kThrow } from './collisions-l2.js';
-import { closeMusicMenu, coolSyncUI, toggleMusicMenu } from './jukebox.js';
+import { closeMusicMenu, coolSyncUI, syncMusicVolume, toggleMusicMenu } from './jukebox.js';
 import { closeQuests, openQuests, sqHas } from './quests.js';
 import { LEVEL, muted, qHeld, setMuted, setQHeld, setQPad } from './runtime.js';
 import { answerDarkPrompt, pause, resume, setLevel, show, start, toTitle } from './screens.js';
@@ -57,16 +58,40 @@ export function initKeyInput() {
   $('auraStat').addEventListener('click', toggleMusicMenu);
   $('auraStat').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggleMusicMenu(e); } });
   if ($('titleAura')) $('titleAura').addEventListener('click', toggleMusicMenu);
+  const closeSoundMenu = () => { const sm = $('soundMenu'), bs = $('btnSound'); if (sm) sm.hidden = true; if (bs) bs.setAttribute('aria-expanded', 'false'); };
   document.addEventListener('click', e => {
     const menu = $('coolMenu'), wrap = $('coolWrap');
     if (menu && !menu.hidden && wrap && !wrap.contains(e.target) && e.target !== $('auraStat') && !$('auraStat').contains(e.target)){
       closeMusicMenu();
     }
+    const sm = $('soundMenu'), sw = $('soundWrap');
+    if (sm && !sm.hidden && sw && !sw.contains(e.target)) closeSoundMenu();
   });
   $('btnQuests').addEventListener('click', openQuests);
   $('btnQuestsTitle').addEventListener('click', openQuests);
   $('btnCloseQuests').addEventListener('click', closeQuests);
-  $('btnSound').addEventListener('click', e => { setMuted(!muted); e.currentTarget.textContent = fr(muted ? 'Son : non' : 'Son : oui'); e.currentTarget.setAttribute('aria-pressed', String(!muted)); if (!muted) audio(); coolSyncUI(); });
+  {
+    const bs = $('btnSound'), sm = $('soundMenu'), bm = $('btnSoundMute'), vm = $('volMusic'), vs = $('volSfx');
+    const syncSoundUI = () => {
+      if (bs){ bs.textContent = fr(muted ? 'Son : non' : 'Son : oui'); bs.setAttribute('aria-pressed', String(!muted)); }
+      if (bm) bm.textContent = muted ? 'Activer' : 'Couper';
+      if (vm) vm.value = String(Math.round(getMusicVol() * 100));
+      if (vs) vs.value = String(Math.round(getSfxVol() * 100));
+    };
+    syncSoundUI();
+    bs.addEventListener('click', e => {
+      e.stopPropagation();
+      if (!sm){ setMuted(!muted); if (!muted) audio(); coolSyncUI(); syncSoundUI(); return; }
+      const open = sm.hidden;
+      closeMusicMenu();
+      sm.hidden = !open;
+      bs.setAttribute('aria-expanded', String(open));
+      if (open){ audio(); syncSoundUI(); }
+    });
+    if (bm) bm.addEventListener('click', () => { setMuted(!muted); if (!muted) audio(); coolSyncUI(); syncSoundUI(); });
+    if (vm) vm.addEventListener('input', () => { setMusicVol(+vm.value / 100); if (muted && +vm.value > 0) setMuted(false); syncMusicVolume(); coolSyncUI(); syncSoundUI(); });
+    if (vs) vs.addEventListener('input', () => { setSfxVol(+vs.value / 100); if (muted && +vs.value > 0) setMuted(false); audio(); syncSoundUI(); });
+  }
   { const bf = $('btnFull'), docEl = document.documentElement;
     const reqFs = docEl.requestFullscreen || docEl.webkitRequestFullscreen;
     const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
@@ -92,6 +117,7 @@ export function initKeyInput() {
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if ($('soundMenu') && !$('soundMenu').hidden && k === 'Escape'){ e.preventDefault(); closeSoundMenu(); return; }
     if ($('coolMenu') && !$('coolMenu').hidden && (k === 'Escape' || k === 'm')){
       e.preventDefault(); closeMusicMenu(); return;
     }

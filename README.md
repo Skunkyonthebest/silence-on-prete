@@ -1,30 +1,19 @@
 # Silence, on prête !
 
-Jeu pixel art 16-bit de médiathèque en **6 niveaux**, jouable au clavier, à la souris et sur mobile, avec deux ambiances :
-- **Bibliothèque normale** : accueil calme, usagers classiques et objets secrets à repérer pour débloquer l’Aura Cool Attitude et les 3 super-pouvoirs.
-- **Monde de la Nuit (Gothique)** : dès qu’une musique Cool Attitude tourne, la médiathèque bascule au clair de lune (brume nocturne, chauves-souris, interface velours bordeaux & or vieilli), tout le monde danse, les super-pouvoirs s’éveillent (recharge −25 %) et les créatures de la nuit (Vampire, Loup-garou, Momie, Frankenstein, mini-monstres au Niveau 2) débarquent.
+Jeu pixel art **HD-2D** de médiathèque en 6 niveaux (Mode Bibliothèque normale & **Dark Library**), optimisé pour ordinateur et téléphone (PWA installable).
 
-## Architecture du projet
+## Jouer en ligne
+👉 **https://skunkyonthebest.github.io/silence-on-prete/**
 
-Respecte les règles définies dans `.agents/rules/jeu.md` (chaque fichier `< 250` lignes) :
+## Architecture
+- `index.html` + `manifest.webmanifest` : point d’entrée web et PWA.
+- `src/engine/` : boucle de jeu, entrées, collisions, moteur audio cinéma (`audio-fx.js`, `ambience.js`, `jukebox.js`) et super-pouvoirs.
+- `src/entities/` : logique et états des personnages/niveaux.
+- `src/data/` : données pures du jeu (configuration, dialogues, quêtes, pistes audio).
+- `src/render/` : rendu Canvas HD-2D, éclairage volumétrique, post-traitement Bloom (`overlays/hd2d-post.js`) et styles.
+- `assets/audio/` : pistes originales haute qualité (`take-back-the-night.m4a`, `take-back-night-l2.m4a`).
 
-- `index.html` — Squelette HTML minimal chargeant `src/main.js`.
-- `src/main.js` — Point d’entrée modulaire (24 lignes).
-- `src/data/` — Données pures (vitesses, vies, niveaux, dialogues, palettes, pistes, quêtes) sans logique de jeu.
-- `src/engine/` — Boucle du jeu, entrées clavier/souris/tactile, collisions, audio, Aura, juke-box et super-pouvoirs.
-- `src/entities/` — État partagé et entités des 6 niveaux (usagers, enfants, rats/fantômes, réunion, champignons, gobelets).
-- `src/render/` — Rendu Canvas 2D 16-bit, effets nocturnes gothiques, HUD/icônes et feuilles CSS modulaires.
-- `scripts/` — `verify-arch.mjs` (vérification automatique de l’architecture) et `build-standalone.mjs` (assemblage autonome `silence-on-prete.html`).
-
-## Commandes
-
-```bash
-# Vérifier les règles d'architecture (< 250 lignes, src/data pur, syntaxe ESM)
-npm run verify
-
-# Reconstruire la version autonome silence-on-prete.html
-npm run build
-
-# Lancer un serveur local statique pour tester index.html
-npm run dev
-```
+## Commandes locales
+- `npm run verify` : vérifie la syntaxe ESM et les règles d’architecture (`< 250` lignes/fichier, `src/data/` pur).
+- `npm run dev` : lance un serveur local sur le port `8765`.
+- `npm run build` : reconstruit la version HTML autonome de secours (`silence-on-prete.html`).

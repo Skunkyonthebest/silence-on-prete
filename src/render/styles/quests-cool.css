@@ -75,3 +75,12 @@
   .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cthulhu-btn.ready, .mini.venom-btn.ready, .mini.cool-btn.playing{animation:none}
 }
 .page.lvl3 .aura-stat, .page.lvl3 #coolWrap, .page.lvl3 #btnQuests, .page.lvl3 .laser-btn, .page.lvl3 .necro-btn, .page.lvl3 .cthulhu-btn, .page.lvl3 .venom-btn{display:none}
+.sound-wrap{position:relative; display:inline-flex}
+.sound-menu{position:absolute; right:0; top:calc(100% + 6px); z-index:30; width:210px; padding:8px 10px; background:linear-gradient(180deg, #1b2824 0%, #101916 100%); color:var(--paper); box-shadow:0 0 0 2px var(--ink), 0 0 0 4px var(--brass-d), 0 10px 24px rgba(0,0,0,.62); display:flex; flex-direction:column; gap:7px}
+.sound-menu[hidden]{display:none}
+.sound-hd{display:flex; justify-content:space-between; align-items:center; font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--brass); border-bottom:1px solid rgba(224,176,74,.25); padding-bottom:4px}
+.sound-mute{border:0; padding:2px 7px; font:600 11px/1.2 "Pixelify Sans", monospace; background:var(--wood); color:var(--paper); cursor:pointer}
+.sound-mute:hover{background:var(--wood-l)}
+.sound-row{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:#f2e7cf}
+.sound-row input[type=range]{width:102px; accent-color:var(--brass); cursor:pointer}
+.page.night-mode .sound-menu{background:linear-gradient(180deg, #21122a 0%, #120919 100%); box-shadow:0 0 0 2px #09060c, 0 0 0 4px #7d1b3e, 0 10px 24px rgba(0,0,0,.72)}

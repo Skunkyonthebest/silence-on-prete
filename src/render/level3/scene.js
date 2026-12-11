@@ -5,6 +5,7 @@ import { G, P3, Q } from '../../entities/state.js';
 import { R, bg3C, ctx } from '../canvas.js';
 import { drawFloats } from '../level1/scene.js';
 import { drawAtmosphere3HD2D, drawBulbsHD2D, drawPuddlesHD2D, qGlow, qLightHD2D } from './hd2d-light.js';
+import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { qDrawCurator, qDrawGhost, qDrawPlayer, qDrawRat, qGhostEyes } from './sprites.js';
 
 export function qRender(){
@@ -66,4 +67,5 @@ export function qRender(){
   for (const p of Q.dust){ ctx.globalAlpha = 1 - p.t / p.life; R(ctx, p.c, p.x, p.y, 1, 1); } ctx.globalAlpha = 1;
   drawFloats();
   ctx.restore();
+  applyHD2DPost(3, false);
 }

@@ -16,6 +16,7 @@ import { drawDeskActionHD2D, drawResaCubbyGlow } from './hd2d-actors.js';
 import { drawAtmosphereHD2D, drawCandlesHD2D, drawFloorLightHD2D, drawLivingProps1 } from './hd2d-light.js';
 import { drawBoris, drawPatron, drawPatronUI } from './weird-patrons.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
+import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { drawNightRaven, drawNightRavenSay } from '../overlays/night-raven.js';
 
 export function drawTrails(){
@@ -137,6 +138,7 @@ export function render(){
   }
   drawRavenSay(); drawNightRavenSay(); sqRenderOverlay(); drawFloats();
   ctx.restore();
+  applyHD2DPost(1, COOL.playingLv > 0);
   // Très fines scanlines CRT 16-bit
   ctx.fillStyle = 'rgba(10,5,16,.042)';
   for (let y = 0; y < H1; y += 2) ctx.fillRect(0, y * S, cv.width, S);

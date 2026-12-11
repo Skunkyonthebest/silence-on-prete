@@ -1,5 +1,6 @@
 import { AURA_TRACKS } from '../data/aura.js';
 import { audio, noise, tone } from './audio.js';
+import { fadeMediaVolume, getMusicVol } from './audio-fx.js';
 import { getMaxAuraUnlocked } from './aura.js';
 import { sqSpawnNote, sqSyncUI } from './quests.js';
 import { LEVEL, muted } from './runtime.js';
@@ -9,6 +10,12 @@ import { COOL } from '../entities/state.js';
 import { banner } from '../render/ui/hud-l1.js';
 
 export const isNightMode = () => COOL.playingLv > 0 && LEVEL !== 3;
+export function syncMusicVolume(){
+  const aud = $('auraAudio');
+  if (aud && !aud.paused && isNightMode()){
+    try { aud.volume = getMusicVol(); } catch {}
+  }
+}
 
 export function coolBeatHz(){
   if (COOL.playingLv <= 0) return 11;
@@ -44,7 +51,17 @@ export function coolStop(fromEnd, quiet){
   const wasNight = COOL.playingLv > 0;
   coolStopSynth();
   const aud = $('auraAudio');
-  if (aud){ aud.onended = null; try { aud.pause(); aud.currentTime = 0; } catch {} }
+  if (aud){
+    aud.onended = null;
+    if (!quiet && !fromEnd && !aud.paused){
+      fadeMediaVolume(aud, 0, 520, () => {
+        if (COOL.playingLv === 0) try { aud.pause(); aud.currentTime = 0; } catch {}
+      });
+    } else {
+      fadeMediaVolume(aud, 0, 0);
+      try { aud.pause(); aud.currentTime = 0; } catch {}
+    }
+  }
   const frEl = $('auraYtFrame');
   if (frEl) frEl.src = 'about:blank';
   COOL.playingLv = 0;
@@ -104,7 +121,7 @@ export function coolPlayTrack(lvl){
     COOL.playingLv = lvl;
     COOL.mode = 'mp3';
     aud.loop = false;
-    aud.volume = .85;
+    aud.volume = 0;
     aud.onended = () => {
       if (COOL.mode === 'mp3' && COOL.playingLv === lvl) coolStop(true);
     };
@@ -117,7 +134,9 @@ export function coolPlayTrack(lvl){
     aud.src = resolveAudioSrc(tr.mp3);
     aud.muted = muted;
     try { aud.currentTime = 0; } catch {}
-    aud.play().catch(() => {});
+    aud.play().then(() => {
+      if (COOL.mode === 'mp3' && COOL.playingLv === lvl) fadeMediaVolume(aud, getMusicVol(), 850);
+    }).catch(() => {});
   } else {
     if (aud){ aud.onended = null; try { aud.pause(); } catch {} }
     COOL.playingLv = lvl;
@@ -151,13 +170,14 @@ export function coolPlaySynth(lvl){
     if (COOL.mode !== 'synth' || COOL.playingLv !== lvl) return;
     if (COOL.step >= maxSteps){ coolStop(true); return; }
     if (!muted){
+      const mv = getMusicVol();
       const i = COOL.step % tr.bass.length;
       const bf = tr.bass[i], lf = tr.lead[i];
       try {
-        tone(bf, .16, 'sawtooth', .055, -8);
-        if (COOL.step % 2 === 0) tone(bf * 2, .07, 'square', .022, 0);
-        if (COOL.step % 4 === 2) noise(.06, 'highpass', 2400, .028, 0, -400, true);
-        if (lf > 0) tone(lf, .22, 'triangle', .036, 4);
+        tone(bf, .16, 'sawtooth', .06 * mv, -8);
+        if (COOL.step % 2 === 0) tone(bf * 2, .07, 'square', .024 * mv, 0);
+        if (COOL.step % 4 === 2) noise(.06, 'highpass', 2400, .03 * mv, 0, -400, true);
+        if (lf > 0) tone(lf, .22, 'triangle', .04 * mv, 4);
       } catch {}
     }
     COOL.step++;

@@ -1,0 +1,19 @@
+{
+  "name": "Silence, on prête !",
+  "short_name": "Silence !",
+  "description": "Jeu pixel art HD-2D de médiathèque en 6 niveaux (Mode Normal & Dark Library).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#142921",
+  "theme_color": "#142921",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

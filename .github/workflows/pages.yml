@@ -1,0 +1,41 @@
+name: Deploy Silence, on prête ! to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Assemble clean static site (HQ audio, no 1 MB limit)
+        run: |
+          mkdir -p _site/assets/audio
+          cp index.html manifest.webmanifest _site/
+          cp -r src _site/
+          cp assets/icon.svg _site/assets/
+          cp assets/audio/take-back-the-night.m4a assets/audio/take-back-night-l2.m4a _site/assets/audio/
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

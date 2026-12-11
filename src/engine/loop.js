@@ -1,5 +1,6 @@
 import { DAY, EXIT } from '../data/level1-config.js';
 import { P } from '../data/palette.js';
+import { updateAmbience } from './ambience.js';
 import { SFX } from './audio.js';
 import { d5Update } from './collisions-l5.js';
 import { sqUpdate } from './quests-world.js';
@@ -75,6 +76,7 @@ export function frame(now){
   requestAnimationFrame(frame);
   try {
     const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); setLast(now);
+    updateAmbience(dt);
     sqUpdate(dt);
     if (LEVEL === 1){ update(dt); render(); }
     else if (LEVEL === 2){ kUpdate(dt); kRender(); }

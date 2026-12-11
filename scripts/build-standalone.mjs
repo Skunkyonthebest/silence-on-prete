@@ -97,8 +97,9 @@ const audioTags = collectAudioTags(combinedJs);
 
 // 3. Produire le fichier HTML autonome
 let outHtml = indexHtml;
-// Retirer les balises Google Fonts pour le rendu autonome hors ligne si demandé
+// Retirer les balises Google Fonts et liens PWA externes pour le rendu autonome hors ligne
 outHtml = outHtml.replace(/<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?/g, '');
+outHtml = outHtml.replace(/<link[^>]*href="(?:manifest\.webmanifest|assets\/icon\.svg)"[^>]*>\n?/g, '');
 // Remplacer les <link rel="stylesheet" href="src/..."> par un unique <style>
 let styleInjected = false;
 outHtml = outHtml.replace(/<link\s+rel="stylesheet"\s+href="src\/[^"]+">\n?/g, () => {

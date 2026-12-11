@@ -4,7 +4,7 @@ import { P } from '../../data/palette.js';
 import { kFront } from '../../engine/collisions-l2.js';
 import { S } from '../../engine/runtime.js';
 import { rnd } from '../../engine/utils.js';
-import { G, K } from '../../entities/state.js';
+import { COOL, G, K } from '../../entities/state.js';
 import { R, T, bg2C, ctx, cv } from '../canvas.js';
 import { drawFloats, drawGhostAt } from '../level1/scene.js';
 import { drawSaucer, kAmbient, kDrawTentacle, kRavenSay } from './ambient.js';
@@ -15,6 +15,7 @@ import { drawWindow2Exterior } from './hd2d-window.js';
 import { kDrawBin, kDrawKid, kDrawLib, kDrawTarget, kDrawWish } from './kids.js';
 import { drawVenomRoarFX } from './venom-fx.js';
 import { drawNightRaven, drawNightRavenSay } from '../overlays/night-raven.js';
+import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function kRender(){
@@ -72,6 +73,7 @@ export function kRender(){
   sqRenderOverlay();
   drawFloats();
   ctx.restore();
+  applyHD2DPost(2, COOL.playingLv > 0);
   // Très fines scanlines CRT 16-bit
   ctx.fillStyle = 'rgba(10,5,16,.042)';
   for (let sy = 0; sy < H; sy += 2) ctx.fillRect(0, sy * S, cv.width, Math.max(1, S * .38));

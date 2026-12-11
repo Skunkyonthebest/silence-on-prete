@@ -6,25 +6,6 @@ import { R, T, ctx } from '../canvas.js';
 import { drawCatAt } from '../level1/haunted.js';
 
 export function kAmbient(){
-  // Pluie bicolore + fines gouttes sur la vitre + passage de la soucoupe derrière la fenêtre
-  ctx.save(); ctx.beginPath(); ctx.rect(241 * S, 23 * S, 38 * S, 54 * S); ctx.clip();
-  for (let i = 0; i < 20; i++){
-    const sp = 100 + (i % 5) * 16, yy = (G.clk * sp + i * 21) % 62;
-    const rx = 243 + (i * 13) % 36 - Math.floor(yy / 18), ry = 20 + yy;
-    R(ctx, 'rgba(176,208,244,.38)', rx + 1, ry - 1, 1, 2);
-    R(ctx, 'rgba(236,246,255,.72)', rx, ry, 1, 3);
-  }
-  if (!RM){
-    for (let i = 0; i < 3; i++){
-      const dy = (G.clk * (4.5 + i * 1.5) + i * 19) % 52;
-      R(ctx, 'rgba(230,246,255,.45)', 246 + i * 11, 24 + dy, 1, 2);
-    }
-  }
-  const cyc = (G.clk + 12) % 26;
-  if (cyc < 3.2){ const u = cyc / 3.2; drawSaucer(Math.round(232 + u * 58), Math.round(36 + Math.sin(u * 9) * 3)); }
-  R(ctx, 'rgba(255,255,255,.12)', 244, 26, 2, 10); R(ctx, 'rgba(255,255,255,.08)', 247, 26, 1, 7);
-  ctx.restore();
-
   kUsher(); kHorla();
 
   // Bougie vacillante dans la citrouille + halo radial chaleureux sur le mur et le bac

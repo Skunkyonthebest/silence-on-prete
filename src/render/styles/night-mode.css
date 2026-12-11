@@ -173,5 +173,10 @@ body.night-mode{
 .page.night-mode .l1-hint.err{color:#ff8a9e}
 .page.night-mode .l1-hint.tip{color:#9ae6b4}
 .page.night-mode .l1-hint.warn{color:#f6cf78}
+.page.night-mode .act.sel b,
+.page.night-mode .act.sel small,
+.page.night-mode .k2tools .act.ready b,
+.page.night-mode .k2tools .act.ready small{color:#23140e}
+.page.night-mode .k2hint{color:#d8c8ec}
 
 

@@ -129,18 +129,9 @@ export function drawNightWindowBg(){
   drawGothicMoonInRect(156, 26, 40, 68, 182, 42, 9);
 }
 
-function drawNightWindows(pulse){
-  if (LEVEL === 2){
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(241 * S, 23 * S, 38 * S, 54 * S);
-    ctx.clip();
-    drawGothicMoonInRect(241, 23, 38, 54, 263, 38, 8);
-    R(ctx, `rgba(176,158,220,${(.05 + pulse * .05).toFixed(3)})`, 241, 23, 38, 54);
-    R(ctx, '#181020', 259, 23, 2, 54);
-    R(ctx, '#181020', 241, 49, 38, 2);
-    ctx.restore();
-  }
+export function drawNightWindowBg2(){
+  if (!isNightMode()) return;
+  drawGothicMoonInRect(241, 23, 38, 54, 263, 38, 8);
 }
 
 function drawGothicMist(yBottom, pulse){
@@ -206,9 +197,7 @@ export function drawNightOverlay(){
   ctx.fillStyle = vg;
   ctx.fillRect(0, y0 * S, W * S, ch * S);
   ctx.restore();
-  // 2. Fenêtre clair de lune + éclairs sur N2
-  drawNightWindows(pulse);
-  // 3. Faisceaux lune argentée & velours cramoisi pulsés sur le tempo darkwave
+  // 2. Faisceaux lune argentée & velours cramoisi pulsés sur le tempo darkwave (fenêtres N1 & N2 gérées par hd2d-window.js)
   if (!RM){
     const s1 = Math.round((Math.sin(G.clk * .95) * .5 + .5) * (W - 72));
     const s2 = Math.round((Math.cos(G.clk * .75) * .5 + .5) * (W - 72));

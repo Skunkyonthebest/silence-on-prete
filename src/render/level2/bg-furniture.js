@@ -138,43 +138,10 @@ export function drawBG2Furniture(g) {
   R(g, '#c4581a', 225, 71, 2, 9); R(g, '#c4581a', 229, 72, 2, 7);
   R(g, '#3a1608', 223, 74, 2, 2); R(g, '#3a1608', 227, 74, 2, 2); R(g, '#3a1608', 224, 77, 4, 1);
 
-  // 9. Fenêtre sous la pluie : ciel d'orage tramé, Tour de l'Europe, menuiseries et rideaux velours rose
+  // 9. Fenêtre sous la pluie : cadre, appui de fenêtre & rideaux velours rose (extérieur HD-2D rendu par hd2d-window.js)
   R(g, 'rgba(38,18,10,.26)', 239, 80, 44, 3);
   R(g, '#b8ae9c', 238, 20, 44, 60); R(g, '#fffdf6', 238, 20, 44, 2); R(g, '#f4efe4', 239, 21, 42, 58);
-  R(g, '#4b5c7a', 241, 23, 38, 12);
-  R(g, '#607392', 241, 35, 38, 14);
-  R(g, '#7689a8', 241, 49, 38, 16);
-  R(g, '#8e9fb8', 241, 65, 38, 12);
-  mdDither(g, '#607392', 241, 33, 38, 3);
-  mdDither(g, '#7689a8', 241, 47, 38, 3);
-  mdDither(g, '#8e9fb8', 241, 63, 38, 3);
-  R(g, 'rgba(220,234,250,.18)', 243, 28, 14, 3); R(g, 'rgba(220,234,250,.15)', 260, 32, 16, 2);
-  R(g, '#4e5b74', 241, 70, 14, 7); R(g, '#404d66', 243, 67, 8, 10); R(g, '#4e5b74', 271, 71, 8, 6);
-  R(g, '#ffe082', 245, 71, 1, 2); R(g, '#ffe082', 249, 73, 1, 1); R(g, '#ffe082', 274, 73, 1, 2);
-  // Au loin, la Tour de l'Europe… toujours penchée
-  {
-    const SY = 34, ox = y => 264 + Math.round((77 - y) * .17);
-    for (let y = SY + 5; y < 77; y++){
-      const x = ox(y);
-      R(g, '#76746c', x - 5, y, 11, 1);
-      R(g, '#a4a094', x - 5, y, 8, 1);
-      R(g, '#d6d2c4', x - 5, y, 3, 1);
-      R(g, '#f2eee2', x - 5, y, 1, 1);
-      if ((y - SY) % 3 === 1){
-        R(g, '#363e52', x - 4, y, 2, 1); R(g, '#363e52', x - 1, y, 3, 1); R(g, '#363e52', x + 3, y, 2, 1);
-      }
-    }
-    for (const [dx, y, c] of [[0, 46, '#ffe082'], [-3, 58, '#8effa4'], [3, 67, '#ffe082'], [-4, 52, '#ffe082'], [2, 55, '#fff4b8']]) R(g, c, ox(y) + dx, y, 1, 1);
-    R(g, '#f0ece0', ox(SY) - 6, SY, 13, 1);
-    R(g, '#2e384e', ox(SY + 1) - 7, SY + 1, 15, 2);
-    R(g, '#6688b4', ox(SY + 1) - 6, SY + 1, 4, 1);
-    R(g, '#e6e2d6', ox(SY + 3) - 7, SY + 3, 15, 1);
-    R(g, '#9a968a', ox(SY + 4) - 4, SY + 4, 9, 1);
-    for (let y = SY - 5; y < SY; y++) R(g, y === SY - 5 ? '#ff7466' : '#6c6c68', ox(y), y, 1, 1);
-  }
-  R(g, 'rgba(30,40,60,.28)', 261, 23, 1, 54); R(g, 'rgba(30,40,60,.28)', 241, 50, 38, 1);
-  R(g, '#fffef8', 259, 23, 1, 54); R(g, '#dcd4c4', 260, 23, 1, 54);
-  R(g, '#fffef8', 241, 48, 38, 1); R(g, '#dcd4c4', 241, 49, 38, 1);
+  R(g, '#36445e', 241, 23, 38, 54);
   R(g, '#fffef8', 236, 78, 48, 1); R(g, '#e4dccb', 236, 79, 48, 2); R(g, '#aba08e', 236, 81, 48, 1);
   for (const cx of [233, 281]){
     R(g, 'rgba(42,18,16,.24)', cx + (cx < 250 ? 6 : -1), 17, 1, 67);

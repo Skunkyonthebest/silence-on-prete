@@ -8,6 +8,7 @@ import { BOOK } from '../../entities/level2-kids.js';
 import { COOL, G, K } from '../../entities/state.js';
 import { R, ctx } from '../canvas.js';
 import { drawHeroine } from '../level1/characters.js';
+import { drawKidMoodFX, drawKidShadowHD2D, drawLibShadowHD2D, drawSelectedBinGlow } from './hd2d-actors.js';
 
 export function kidHair(L, hx, hy){
   const c = L.hair, hi = shade(c, .26), sh = shade(c, -.24);
@@ -81,9 +82,6 @@ export function kDrawStand(k, X, Y){
   const fm = moving ? (Math.floor(k.anim * (k.kind === 'AGITE' ? 12 : 9)) % 2) + 1 : 0;
   const hop = k.kind === 'AGITE' && moving ? Math.round(Math.abs(Math.sin(k.anim * 7)) * 2) : 0;
   const y = Y - hop, x0 = X - 3;
-  // Ombre de contact douce au sol
-  R(ctx, 'rgba(18,10,20,.20)', X - 5 + (hop ? 1 : 0), Y - 1, 11 - (hop ? 2 : 0), 2);
-  R(ctx, 'rgba(18,10,20,.34)', X - 4 + (hop ? 1 : 0), Y - 1, 9 - (hop ? 2 : 0), 2);
   if (k.kind === 'FANTOME'){
     const c = '#f6f4ec', hi = '#ffffff', s = '#c6cedc', b = Math.round(Math.sin(k.anim * 5));
     R(ctx, c, x0 + 1, y - 17 + b, 6, 1); R(ctx, c, x0, y - 16 + b, 8, 14);
@@ -115,7 +113,6 @@ export function kDrawStand(k, X, Y){
 export function kDrawBaby(k, X, Y){
   const L = k.look, moving = k.state === 'leave' || (k.state === 'run' && K.freeze <= 0 && k.pause <= 0 && G.state === 'play');
   const fm = moving ? (Math.floor(k.anim * (k.burst > 0 ? 10 : 6)) % 2) + 1 : 0, b = fm === 1 ? 1 : 0;
-  R(ctx, 'rgba(18,10,20,.30)', X - 6, Y - 1, 12, 2);
   R(ctx, L.shirt, X - 5, Y - 7 + b, 8, 3); R(ctx, shade(L.shirt, .22), X - 4, Y - 7 + b, 5, 1);
   R(ctx, '#f8f8f2', X - 7, Y - 7 + b, 2, 3); R(ctx, '#d4d4c8', X - 7, Y - 5 + b, 2, 1);
   R(ctx, L.shirtS, X - 5 + (fm === 2 ? 1 : 0), Y - 4, 2, 3); R(ctx, L.skin, X - 6, Y - 2, 1, 1);
@@ -128,7 +125,6 @@ export function kDrawBaby(k, X, Y){
 }
 export function kDrawSit(k, X, Y){
   const L = k.look, x0 = X - 3, baby = k.kind === 'BEBE';
-  R(ctx, 'rgba(18,10,20,.32)', X - 4, Y - 1, 10, 2);
   if (k.kind === 'FANTOME'){
     const c = '#f6f4ec';
     R(ctx, c, x0 + 1, Y - 12, 6, 1); R(ctx, c, x0, Y - 11, 8, 11);
@@ -149,15 +145,16 @@ export function kDrawSit(k, X, Y){
       R(ctx, '#1e1218', x0 + 1, Y - 10, 9, 6);
       R(ctx, c, x0 + 2, Y - 9, 7, 4); R(ctx, '#fffdf6', x0 + 3, Y - 9, 5, 3); R(ctx, 'rgba(35,26,20,.38)', x0 + 5, Y - 9, 1, 3);
     }
-    if (k.state === 'read' && (k.anim % 2.4) < 1.2) R(ctx, shade(c, .32), x0 + 4, Y - 18 - Math.floor((k.anim % 1.2) * 4), 1, 1);
   }
   return Y - 15;
 }
 export function kDrawKid(k){
   const dancing = COOL.playingLv > 0 && !k.zombified;
   const hop = dancing ? Math.round(Math.abs(Math.sin(G.clk * coolBeatHz() + (k.id || 0))) * 3.5) : 0;
-  const X = Math.round(k.x), Y = Math.round(k.y) - hop;
+  const agHop = k.kind === 'AGITE' && k.state === 'run' && K.freeze <= 0 && G.state === 'play' ? Math.abs(Math.sin(k.anim * 7)) * 2 : 0;
+  const X = Math.round(k.x), Y0 = Math.round(k.y), Y = Y0 - hop;
   const mirror = dancing && k.state !== 'run' ? (Math.floor(G.clk * 3.5 + (k.id || 0)) % 2 === 1) : (k.state === 'leave');
+  drawKidShadowHD2D(k, X, Y0, hop + agHop, k.kind === 'BEBE');
   if (k.kind === 'ALIEN' && k.state === 'run' && k.tp < .55 && K.freeze <= 0 && G.state === 'play' && Math.floor(k.anim * 16) % 2) ctx.globalAlpha = .3;
   if (mirror){ ctx.save(); ctx.translate((2 * X + 1) * S, 0); ctx.scale(-1, 1); }
   let top;
@@ -167,6 +164,7 @@ export function kDrawKid(k){
   if (mirror) ctx.restore();
   ctx.globalAlpha = 1;
   k.top = top;
+  drawKidMoodFX(k);
 }
 
 // Bulle de souhait 16-bit (ombre portée + biseau ivoire + bande de genre corrigée)
@@ -198,32 +196,35 @@ export function kDrawTarget(k, strong){
 }
 
 export function kDrawLib(){
-  const x = K_LIB.x, y = K_LIB.y;
-  R(ctx, 'rgba(20,12,18,.22)', x - 7, y - 1, 15, 2);
-  R(ctx, 'rgba(20,12,18,.36)', x - 6, y - 1, 13, 2);
+  const recoil = K.throwT > 0 ? -1 : K.hurt > 0 ? 1 : 0;
+  const breath = RM ? 0 : (Math.sin(G.clk * 2.4) > .65 ? -1 : 0);
+  const x = K_LIB.x + recoil, y = K_LIB.y + (K.hurt > 0 ? -1 : 0);
+  drawLibShadowHD2D();
   drawAuraPixels(x, y - 13, getAuraInfo().level, false);
   drawHeroine(x, y, { facing: -1, mood: K.hurt > 0 ? 'angry' : K.combo >= 3 ? 'happy' : 'ok',
     hold: G.state === 'end' && K.win ? 'books' : null, books: ['#c46b8a', '#3d6fb6'] });
   if (K.throwT > 0){
-    R(ctx, AGENT.shirt, x - 10, y - 15, 2, 3); R(ctx, shade(AGENT.shirt, .22), x - 10, y - 15, 2, 1);
-    R(ctx, AGENT.skin, x - 11, y - 18, 2, 3);
+    R(ctx, AGENT.shirt, x - 10, y - 15 + breath, 2, 3); R(ctx, shade(AGENT.shirt, .22), x - 10, y - 15 + breath, 2, 1);
+    R(ctx, AGENT.skin, x - 11, y - 18 + breath, 2, 3);
   }
 }
 
-// Chariot rouge 16-bit 4 tons avec livres biseautés (shade corrigé !), poignée chromée, macaron doré et roulettes
+// Chariot rouge 16-bit 4 tons avec livres biseautés, halo sur la pile sélectionnée, poignée chromée et roulettes
 export function kDrawBin(){
   const bx = 297, by = 126;
   R(ctx, 'rgba(20,10,18,.38)', bx - 1, by + 19, 20, 3);
   // Poignée tubulaire chromée sur le côté droit du chariot
   R(ctx, '#465260', bx + 18, by + 3, 2, 6); R(ctx, '#dce6f0', bx + 18, by + 3, 1, 5);
   BOOKS.forEach((b, i) => {
-    const n = K_MAX, tx = bx + 2 + i * 3, ty = by + 6 - n * 2;
+    const sel = b.id === K.sel && G.state === 'play' ? -1 : 0;
+    const n = K_MAX, tx = bx + 2 + i * 3, ty = by + 6 - n * 2 + sel;
     R(ctx, '#1e1018', tx - 1, ty - 1, 5, n * 2 + 3);
     R(ctx, b.color, tx, ty, 3, n * 2 + 2);
     R(ctx, shade(b.color, .28), tx, ty, 1, n * 2 + 1);
     R(ctx, shade(b.color, -.24), tx + 2, ty, 1, n * 2 + 1);
     R(ctx, '#fffaf0', tx + 1, ty + 1, 1, 2);
   });
+  drawSelectedBinGlow(bx, by);
   R(ctx, '#7e2018', bx - 1, by + 5, 20, 14);
   R(ctx, '#dc4e3a', bx, by + 6, 18, 12);
   R(ctx, '#ff9278', bx, by + 6, 18, 1); R(ctx, '#f26a52', bx, by + 7, 18, 2);

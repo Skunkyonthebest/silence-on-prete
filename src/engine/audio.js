@@ -26,13 +26,26 @@ export function decodeMeowAudio(){
   });
 }
 preloadMeowRaw();
+let unlocked = false;
 export function audio(){
   try {
+    // iOS 17+ : joue même si le téléphone est en mode silencieux (comme une musique)
+    try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch {}
     if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
-    if (AC.state === 'suspended') AC.resume();
+    if (AC.state !== 'running' && AC.state !== 'closed') { const r = AC.resume(); if (r && r.catch) r.catch(() => {}); }
+    if (!unlocked){
+      // Débloque Safari / Chrome mobile : un échantillon silencieux joué pendant le geste
+      const s = AC.createBufferSource(); s.buffer = AC.createBuffer(1, 1, 22050); s.connect(AC.destination); s.start(0);
+      unlocked = true;
+    }
     ensureAudioGraph(AC);
     decodeMeowAudio();
   } catch (e) { AC = null; }
+}
+if (typeof document !== 'undefined' && document.addEventListener){
+  const unlock = () => { if (!muted) audio(); };
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, unlock, { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && AC && AC.state !== 'running') { try { AC.resume(); } catch {} } });
 }
 export function tone(f, d, type = 'square', v = .05, slide = 0, delay = 0){
   if (!AC || muted) return;

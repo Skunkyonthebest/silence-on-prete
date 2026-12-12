@@ -1,6 +1,6 @@
 // Super-pouvoir Niveau 2 : 😱 Shuut ! (bouche géante façon Venom soufflant les enfants agités hors de l'écran)
 import { K_CALM, K_LIB, K_REGEN } from '../data/level2-config.js';
-import { noise, sqSfxPower, tone } from './audio.js';
+import { audio, noise, sqSfxPower, tone } from './audio.js';
 import { isNightMode } from './jukebox.js';
 import { sqHas, sqProgress, sqSpawnAsh, sqSyncUI } from './quests.js';
 import { LEVEL } from './runtime.js';
@@ -12,11 +12,18 @@ import { banner } from '../render/ui/hud-l1.js';
 const venomNightCd = () => Math.round(SQ.venomMax * .75);
 
 export function sqSfxVenom(){
-  // Rugissement symbiote grave + énorme « SHUUUT !! » sifflant + souffle d'envol
-  tone(78, .62, 'sawtooth', .08, -32, 0);
-  tone(116, .52, 'square', .045, -44, .05);
-  noise(.72, 'bandpass', 1800, .11, .08, -900, true);
-  tone(420, .35, 'triangle', .04, -280, .28);
+  audio();
+  // 1. Rugissement grave de symbiote (la bouche s'ouvre)
+  tone(62, .95, 'sawtooth', .11, -22, 0);
+  tone(93, .8, 'square', .05, -30, .03);
+  // 2. Énorme « SHHHHUUUUT !! » sifflant (chuintement géant)
+  noise(1.45, 'highpass', 2600, .24, .06, 0, true);
+  noise(1.25, 'bandpass', 3800, .15, .12, 2200, true);
+  // 3. Bourrasque qui emporte les enfants
+  noise(1.15, 'lowpass', 420, .32, .45, 1700, false);
+  // 4. « Wiiiz ! » des enfants qui s'envolent hors de l'écran
+  tone(600, .6, 'sine', .045, 900, .75);
+  tone(760, .55, 'triangle', .03, 1100, .9);
 }
 
 export function fireVenomPower(fromUnlock){

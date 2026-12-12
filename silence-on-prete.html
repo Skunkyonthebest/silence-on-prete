@@ -4263,13 +4263,24 @@ AC.decodeAudioData(ab.slice(0)).then(buf=>{MEOW_BUFS[i]=buf;}).catch(()=>{MEOW_B
 });
 }
 preloadMeowRaw();
+let unlocked=false;
 function audio(){
 try{
+try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';}catch{}
 if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();
-if(AC.state==='suspended')AC.resume();
+if(AC.state!=='running'&&AC.state!=='closed'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{});}
+if(!unlocked){
+const s=AC.createBufferSource();s.buffer=AC.createBuffer(1,1,22050);s.connect(AC.destination);s.start(0);
+unlocked=true;
+}
 ensureAudioGraph(AC);
 decodeMeowAudio();
 }catch(e){AC=null;}
+}
+if(typeof document!=='undefined'&&document.addEventListener){
+const unlock=()=>{if(!muted)audio();};
+['pointerup','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running'){try{AC.resume();}catch{}}});
 }
 function tone(f,d,type='square',v=.05,slide=0,delay=0){
 if(!AC||muted)return;
@@ -7457,10 +7468,14 @@ sqSyncUI();
 }
 const venomNightCd=()=>Math.round(SQ.venomMax*.75);
 function sqSfxVenom(){
-tone(78,.62,'sawtooth',.08,-32,0);
-tone(116,.52,'square',.045,-44,.05);
-noise(.72,'bandpass',1800,.11,.08,-900,true);
-tone(420,.35,'triangle',.04,-280,.28);
+audio();
+tone(62,.95,'sawtooth',.11,-22,0);
+tone(93,.8,'square',.05,-30,.03);
+noise(1.45,'highpass',2600,.24,.06,0,true);
+noise(1.25,'bandpass',3800,.15,.12,2200,true);
+noise(1.15,'lowpass',420,.32,.45,1700,false);
+tone(600,.6,'sine',.045,900,.75);
+tone(760,.55,'triangle',.03,1100,.9);
 }
 function fireVenomPower(fromUnlock){
 if(G.state!=='play'||LEVEL!==2||(!sqHas('venom')&&!fromUnlock))return;

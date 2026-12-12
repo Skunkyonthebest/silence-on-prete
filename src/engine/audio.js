@@ -192,9 +192,18 @@ export function sqSfxUfo(){
 }
 export function sqSfxLaser(){
   try {
-    tone(980, .38, 'sawtooth', .11, -760);
-    tone(1480, .32, 'square', .06, -980, .02);
-    noise(.34, 'bandpass', 1600, .09, 0, -900, true);
+    audio();
+    // 1. Charge des yeux (sifflement qui monte)
+    tone(420, .16, 'sine', .07, 1600);
+    // 2. Double rayon « PIOUUU » avec bourdonnement électrique
+    tone(1900, .55, 'sawtooth', .12, -1300, .12);
+    tone(1880, .55, 'square', .06, -1240, .13);
+    tone(110, .5, 'sawtooth', .08, 0, .12);
+    noise(.5, 'highpass', 3400, .14, .12, 0, true);
+    // 3. Désintégration : crépitement + nuage de poussière
+    for (let i = 0; i < 6; i++) noise(.05, 'bandpass', 2600 + i * 300, .16, .5 + i * .05, 0, true);
+    noise(.7, 'lowpass', 1400, .26, .62, 180, false);
+    tone(180, .45, 'sine', .08, -120, .62);
   } catch {}
 }
 export function sqSfxNecro(){

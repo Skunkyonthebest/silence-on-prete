@@ -208,10 +208,18 @@ export function sqSfxLaser(){
 }
 export function sqSfxNecro(){
   try {
-    tone(155, .55, 'sawtooth', .09, -45);
-    tone(233, .45, 'triangle', .07, -60, .06);
-    tone(311, .4, 'sine', .06, -90, .14);
-    noise(.42, 'lowpass', 620, .08, 0, -280, true);
+    audio();
+    // 1. Le grimoire claque et grince en s'ouvrant
+    noise(.18, 'lowpass', 300, .38, 0, 90, false); tone(70, .3, 'sine', .12, -30);
+    tone(240, .5, 'sawtooth', .025, 180, .12);
+    // 2. Chœur maudit en accord mineur (« Iä… Iä… »)
+    [110, 130.8, 164.8].forEach((f, i) => tone(f, 1.6, 'triangle', .06, -6, .25 + i * .04));
+    tone(55, 1.8, 'sawtooth', .07, -8, .25);
+    // 3. Murmures spectraux qui tournoient
+    noise(1.3, 'bandpass', 900, .12, .35, 2400, true); noise(1.1, 'bandpass', 2600, .07, .7, 700, true);
+    // 4. Gémissements des zombies + tonnerre lointain
+    tone(150, .7, 'sawtooth', .06, -60, 1.0); tone(118, .8, 'sawtooth', .05, -45, 1.25);
+    noise(1.6, 'lowpass', 160, .3, 1.1, 60, false);
   } catch {}
 }
 export function sqSfxDust(){

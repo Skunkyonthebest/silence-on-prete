@@ -27,8 +27,8 @@ export function setLevel(n){
   pg.classList.toggle('lvl1', n === 1); pg.classList.toggle('lvl2', n === 2); pg.classList.toggle('lvl3', n === 3); pg.classList.toggle('lvl4', n === 4); pg.classList.toggle('lvl5', n === 5); pg.classList.toggle('lvl6', n === 6);
   cv.classList.toggle('aim', n === 2);
   $('brandSub').textContent = ['', 'Niveau 1 · L’accueil', 'Niveau 2 · L’espace jeunesse', 'Niveau 3 · Le 8e sous-sol', 'Niveau 4 · La réunion', 'Niveau 5 · Le dépoussiérage', 'Niveau 6 · La promotion'][n];
-  $('hTimeLbl').textContent = n === 6 ? 'Manche' : n === 5 ? 'Vague' : n === 3 ? 'Temps' : 'Heure';
-  cv.setAttribute('aria-label', ['', 'Le hall de la médiathèque et la banque d’accueil', 'L’espace jeunesse de la médiathèque', 'Le labyrinthe du 8e sous-sol', 'La salle de réunion de la médiathèque', 'La réserve patrimoniale et les manuscrits anciens', 'La table de bonneteau de la Commission d’avancement'][n]);
+  $('hTimeLbl').textContent = n === 6 ? 'Échelon' : n === 5 ? 'Vague' : n === 3 ? 'Temps' : 'Heure';
+  cv.setAttribute('aria-label', ['', 'Le hall de la médiathèque et la banque d’accueil', 'L’espace jeunesse de la médiathèque', 'Le labyrinthe du 8e sous-sol', 'La salle de réunion de la médiathèque', 'La réserve patrimoniale et les manuscrits anciens', 'La table du jury de la Commission d’avancement'][n]);
   for (const k in HC) delete HC[k];
   sqResetLevel();
   coolSyncUI();
@@ -71,13 +71,13 @@ export function pause(){
   G.state = 'pause';
   if (LEVEL === 5 && typeof d5ClearInput === 'function') d5ClearInput();
   $('pauseEyebrow').textContent = ['', 'Pause café', 'Pause goûter', 'Pause', 'Suspension de séance', 'Sas de décontamination', 'Suspension de commission'][LEVEL];
-  $('pauseTitle').textContent = ['', 'Le guichet est en pause', 'Tout le monde goûte', 'Le sous-sol retient son souffle', 'La réunion est suspendue', 'Dépoussiérage en pause', 'Les gobelets sont figés'][LEVEL];
+  $('pauseTitle').textContent = ['', 'Le guichet est en pause', 'Tout le monde goûte', 'Le sous-sol retient son souffle', 'La réunion est suspendue', 'Dépoussiérage en pause', 'L’oral est suspendu'][LEVEL];
   $('pauseLede').textContent = fr(['', 'Les usagers attendent sagement. Personne ne perd patience tant que la pause dure.',
     'Les enfants mangent leur goûter. Personne ne bouge tant que la pause dure.',
     'Les fantômes et les rats vous attendent. Personne ne bouge tant que la pause dure.',
     'Le vidéoprojecteur ronronne au ralenti. Le débat et votre coloriage restent figés pendant la pause.',
     'Les champignons et les spores restent figés dans la réserve pendant la pause.',
-    'Le Président repose ses mains sur le tapis vert. Aucun gobelet ne bouge tant que la pause dure.'][LEVEL]);
+    'Le Président repose son maillet sur le tapis vert. L’oral reste suspendu tant que la pause dure.'][LEVEL]);
   show('ovPause');
 }
 export function resume(){ if (G.state !== 'pause' || G.darkPrompt) return; G.state = 'play'; show(null); setLast(performance.now()); }

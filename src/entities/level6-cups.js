@@ -1,7 +1,7 @@
 import { P6_BASE_GRADE, P6_LIVES, P6_ROUNDS } from '../data/level6-config.js';
 import { P6_DARK_ROUNDS, P6_HORROR_QUESTIONS } from '../data/level6-horror.js';
 import { P6_QUESTIONS } from '../data/level6-questions.js';
-import { SFX } from '../engine/audio.js';
+import { SFX, thunder } from '../engine/audio.js';
 import { coolPlayTrack } from '../engine/jukebox.js';
 import { LEVEL } from '../engine/runtime.js';
 import { RM, pick, rnd } from '../engine/utils.js';
@@ -67,7 +67,8 @@ export function p6EnterDarkLibrary(){
   P6.shake = RM ? 0 : .4;
   P6.flash = .5;
   coolPlayTrack(1, true);
-  SFX.win();
+  try { thunder(.08); } catch {}
+  SFX.promo();
   float('🌙 DARK LIBRARY !', 160, 74, '#d8a8ff', 6);
   banner('🌙 DARK LIBRARY · Oral occulte : littérature & cinéma d’horreur !');
   p6StartRound(P6.round, false);
@@ -132,7 +133,7 @@ export function p6PickSlot(idx){
     P6.speech = spec.winLine;
     P6.hint = `✔ Bonne réponse ! ${P6.q.exp}`;
     P6.hintCls = 'ok';
-    SFX.win();
+    SFX.promo();
     p6Confetti(160, 108, 26);
     float('+' + pts + ' · PROMUE !', 160, 88, '#ffd36a', 5.4);
     banner(`Promue : ${spec.short} !`);

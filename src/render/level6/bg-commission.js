@@ -226,7 +226,7 @@ export function drawBG6(g){
   R(g, '#9a6418', 107, 150, 106, 7);
   R(g, '#f4c848', 107, 150, 106, 1);
   R(g, '#2e1218', 109, 151, 102, 5);
-  T(g, 'BONNETEAU STATUTAIRE', 160, 153.8, 3.8, '#fff4ae', 'center', null, '700');
+  T(g, 'ORAL DE CONCOURS', 160, 153.8, 3.8, '#fff4ae', 'center', null, '700');
 
   // 10. Accessoires 16-bit sur le rebord arrière de la table
   R(g, '#180c08', 30, 81, 24, 9); R(g, '#f2e4c2', 31, 82, 22, 7); R(g, '#d8c290', 31, 86, 22, 3);

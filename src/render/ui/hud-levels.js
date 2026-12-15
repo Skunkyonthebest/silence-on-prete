@@ -196,5 +196,6 @@ export function p6Hud(){
     ph.textContent = fr(P6.hint || '');
     ph.className = 'hint ' + (P6.hintCls || '');
   }
+  p6SyncUI();
   updateAuraHud();
 }

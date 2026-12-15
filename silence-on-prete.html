@@ -6133,7 +6133,8 @@ if(P6.promoted>0)P6.grade=P6_DARK_ROUNDS[P6.promoted-1];
 P6.shake=RM?0:.4;
 P6.flash=.5;
 coolPlayTrack(1,true);
-SFX.win();
+try{thunder(.08);}catch{}
+SFX.promo();
 float('🌙 DARK LIBRARY !',160,74,'#d8a8ff',6);
 banner('🌙 DARK LIBRARY · Oral occulte : littérature & cinéma d’horreur !');
 p6StartRound(P6.round,false);
@@ -6197,7 +6198,7 @@ P6.sealPulse=1.6;
 P6.speech=spec.winLine;
 P6.hint=`✔ Bonne réponse ! ${P6.q.exp}`;
 P6.hintCls='ok';
-SFX.win();
+SFX.promo();
 p6Confetti(160,108,26);
 float('+'+pts+' · PROMUE !',160,88,'#ffd36a',5.4);
 banner(`Promue : ${spec.short} !`);
@@ -6502,6 +6503,7 @@ HC.p6hint=P6.hint;HC.p6hcls=P6.hintCls;
 ph.textContent=fr(P6.hint||'');
 ph.className='hint '+(P6.hintCls||'');
 }
+p6SyncUI();
 updateAuraHud();
 }
 function kUpdate(dt){
@@ -11851,7 +11853,7 @@ R(g,'#160806',106,149,108,9);
 R(g,'#9a6418',107,150,106,7);
 R(g,'#f4c848',107,150,106,1);
 R(g,'#2e1218',109,151,102,5);
-T(g,'BONNETEAU STATUTAIRE',160,153.8,3.8,'#fff4ae','center',null,'700');
+T(g,'ORAL DE CONCOURS',160,153.8,3.8,'#fff4ae','center',null,'700');
 R(g,'#180c08',30,81,24,9);R(g,'#f2e4c2',31,82,22,7);R(g,'#d8c290',31,86,22,3);
 R(g,'#b82034',33,84,18,1);R(g,'#f4c848',41,83,3,3);
 R(g,'#180c08',56,83,7,7);R(g,'#34588a',57,84,5,5);R(g,'#84c0f4',58,85,2,2);
@@ -12941,8 +12943,8 @@ const pg=$('page');
 pg.classList.toggle('lvl1',n===1);pg.classList.toggle('lvl2',n===2);pg.classList.toggle('lvl3',n===3);pg.classList.toggle('lvl4',n===4);pg.classList.toggle('lvl5',n===5);pg.classList.toggle('lvl6',n===6);
 cv.classList.toggle('aim',n===2);
 $('brandSub').textContent=['','Niveau 1 · L’accueil','Niveau 2 · L’espace jeunesse','Niveau 3 · Le 8e sous-sol','Niveau 4 · La réunion','Niveau 5 · Le dépoussiérage','Niveau 6 · La promotion'][n];
-$('hTimeLbl').textContent=n===6?'Manche':n===5?'Vague':n===3?'Temps':'Heure';
-cv.setAttribute('aria-label',['','Le hall de la médiathèque et la banque d’accueil','L’espace jeunesse de la médiathèque','Le labyrinthe du 8e sous-sol','La salle de réunion de la médiathèque','La réserve patrimoniale et les manuscrits anciens','La table de bonneteau de la Commission d’avancement'][n]);
+$('hTimeLbl').textContent=n===6?'Échelon':n===5?'Vague':n===3?'Temps':'Heure';
+cv.setAttribute('aria-label',['','Le hall de la médiathèque et la banque d’accueil','L’espace jeunesse de la médiathèque','Le labyrinthe du 8e sous-sol','La salle de réunion de la médiathèque','La réserve patrimoniale et les manuscrits anciens','La table du jury de la Commission d’avancement'][n]);
 for(const k in HC)delete HC[k];
 sqResetLevel();
 coolSyncUI();
@@ -12984,13 +12986,13 @@ if(G.state!=='play')return;
 G.state='pause';
 if(LEVEL===5&&typeof d5ClearInput==='function')d5ClearInput();
 $('pauseEyebrow').textContent=['','Pause café','Pause goûter','Pause','Suspension de séance','Sas de décontamination','Suspension de commission'][LEVEL];
-$('pauseTitle').textContent=['','Le guichet est en pause','Tout le monde goûte','Le sous-sol retient son souffle','La réunion est suspendue','Dépoussiérage en pause','Les gobelets sont figés'][LEVEL];
+$('pauseTitle').textContent=['','Le guichet est en pause','Tout le monde goûte','Le sous-sol retient son souffle','La réunion est suspendue','Dépoussiérage en pause','L’oral est suspendu'][LEVEL];
 $('pauseLede').textContent=fr(['','Les usagers attendent sagement. Personne ne perd patience tant que la pause dure.',
 'Les enfants mangent leur goûter. Personne ne bouge tant que la pause dure.',
 'Les fantômes et les rats vous attendent. Personne ne bouge tant que la pause dure.',
 'Le vidéoprojecteur ronronne au ralenti. Le débat et votre coloriage restent figés pendant la pause.',
 'Les champignons et les spores restent figés dans la réserve pendant la pause.',
-'Le Président repose ses mains sur le tapis vert. Aucun gobelet ne bouge tant que la pause dure.'][LEVEL]);
+'Le Président repose son maillet sur le tapis vert. L’oral reste suspendu tant que la pause dure.'][LEVEL]);
 show('ovPause');
 }
 function resume(){if(G.state!=='pause'||G.darkPrompt)return;G.state='play';show(null);setLast(performance.now());}

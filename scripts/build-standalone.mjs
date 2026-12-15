@@ -14,7 +14,7 @@ const OUT_FILES = [
 const indexHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 // 1. Collecter et minifier les feuilles CSS dans l'ordre exact de index.html
-const cssLinks = [...indexHtml.matchAll(/<link\s+rel="stylesheet"\s+href="(src\/[^"]+)">/g)].map(m => m[1]);
+const cssLinks = [...indexHtml.matchAll(/<link\s+rel="stylesheet"\s+href="(src\/[^"?]+)(?:\?[^"]*)?">/g)].map(m => m[1]);
 const combinedCss = cssLinks
   .map(rel => fs.readFileSync(path.join(ROOT, rel), 'utf8'))
   .join('\n')
@@ -109,7 +109,7 @@ outHtml = outHtml.replace(/<link\s+rel="stylesheet"\s+href="src\/[^"]+">\n?/g, (
 });
 // Remplacer <script type="module" src="src/main.js"></script> par les blocs audio paresseux + l'IIFE assemblée
 outHtml = outHtml.replace(
-  /<script\s+type="module"\s+src="src\/main\.js"><\/script>/,
+  /<script\s+type="module"\s+src="src\/main\.js(?:\?[^"]*)?"><\/script>/,
   () => `${audioTags ? audioTags + '\n' : ''}<script>\n(() => {\n'use strict';\n${combinedJs}\n})();\n</script>`
 );
 

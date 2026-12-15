@@ -77,6 +77,11 @@ body.night-mode{
 }
 .page.night-mode .act,
 .page.night-mode .dialog,
+.page.night-mode.lvl1 .dialog,
+.page.night-mode.lvl3 .q3panel .dialog,
+.page.night-mode.lvl4 .m4panel .dialog,
+.page.night-mode.lvl5 .d5panel .dialog,
+.page.night-mode.lvl6 .p6panel .dialog,
 .page.night-mode .card,
 .page.night-mode .m4-panel,
 .page.night-mode .p6panel{
@@ -90,11 +95,15 @@ body.night-mode{
 .page.night-mode .card h2{
   color:#f6eef8;
 }
+.page.night-mode .dialog .dlg-state{color:#e6c4ff}
 .page.night-mode .act small,
 .page.night-mode .dialog .hint,
 .page.night-mode .card .lede{
-  color:#b9abc8;
+  color:#d2c4e2;
 }
+.page.night-mode .dialog .hint.ok{color:#9ae6b4}
+.page.night-mode .dialog .hint.err{color:#ff9ab0}
+.page.night-mode .dialog .hint.tip{color:#e8d4ff}
 .page.night-mode .act:hover{
   background:linear-gradient(180deg, #321b38 0%, #201126 100%);
   box-shadow:0 0 0 2px #09060c, 0 0 0 3px #cfa86a;

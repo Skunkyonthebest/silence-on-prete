@@ -97,20 +97,6 @@ export function d5Hud(){
     dh.textContent = fr(D5.hint || '');
     dh.className = 'hint ' + (D5.hintCls || '');
   }
-  const fb = $('d5Fire'), fs = $('d5SpraySub');
-  if (fb && fs){
-    const sub = nextB === 'laser' ? 'Prochain : Laser !' : nextB === 'bomb' ? 'Prochain : Bombe ×5 !' : D5.doubleT > 0 ? 'Double-Jet actif' : 'Antifongique';
-    setT('d5SpraySub', sub);
-    const fcls = 'act spray' + (nextB === 'laser' ? ' bonus-laser' : nextB === 'bomb' ? ' bonus-bomb' : '');
-    if (HC.d5fclsBtn !== fcls){ HC.d5fclsBtn = fcls; fb.className = fcls; }
-  }
-  const hb = $('d5Hepa'), hn = $('d5HepaN');
-  if (hb && hn){
-    const txt = D5.hepa > 0 ? `${D5.hepa} charge${D5.hepa > 1 ? 's' : ''}` : 'épuisé';
-    setT('d5HepaN', txt);
-    const cls = 'act hepa' + (D5.hepa <= 0 ? ' empty' : D5.hepaCd <= 0 ? ' ready' : '');
-    if (HC.d5hclsBtn !== cls){ HC.d5hclsBtn = cls; hb.className = cls; }
-  }
   const shelf = $('d5Shelf');
   if (shelf && D5.books){
     const skey = D5.books.map(b => b.alive ? String(b.hp ?? 3) : '0').join('');

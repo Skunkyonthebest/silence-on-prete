@@ -68,20 +68,12 @@
 .page.side.lvl4 .m4pal-btn{padding:4px 6px 6px}
 
 /* ---------- Niveau 5 : Le dépoussiérage patrimonial (Galaga) ---------- */
-.d5panel{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:18px; padding-inline:4px; align-items:start}
-.d5panel .dialog{min-height:92px}
-.d5panel .speech{min-height:1.4em; font-size:17px; line-height:1.35}
-.d5ctrls{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; padding:4px}
-.d5ctrls .act{min-height:56px; gap:4px; padding:8px 8px 10px}
-.d5ctrls .act b{font-size:14px}
-.d5ctrls .act.spray{background:#e2f4ef}
-.d5ctrls .act.spray.bonus-laser{background:#fce2ef; box-shadow:0 0 0 2px #d82b78, 0 4px 0 var(--ink); animation:pulse .7s steps(2) infinite}
-.d5ctrls .act.spray.bonus-bomb{background:#fdecd4; box-shadow:0 0 0 2px #d97316, 0 4px 0 var(--ink); animation:pulse .7s steps(2) infinite}
-.d5ctrls .act.hepa{background:#e8eefc}
-.d5ctrls .act.hepa.ready{animation:pulse .8s steps(2) infinite}
-.d5ctrls .act.empty{opacity:.48; cursor:not-allowed}
+.d5panel{display:grid; grid-template-columns:1fr; gap:6px; padding-inline:4px; align-items:start}
+.d5panel .dialog{min-height:0; padding:7px 11px 8px; gap:3px}
+.d5panel .speech{min-height:0; font-size:15.5px; line-height:1.28}
+.d5panel .hint{font-size:12.5px; line-height:1.25}
 .d5shelf{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; padding:4px 2px 0; width:100%}
-.d5card{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px 6px 6px; background:linear-gradient(180deg,#25222d 0%,#141219 100%); color:#fff4d4; border:2px solid var(--ink); box-shadow:0 3px 0 var(--ink), inset 0 1px 0 rgba(224,176,74,.45); text-align:center; line-height:1.15; min-width:0}
+.d5card{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 6px 5px; background:linear-gradient(180deg,#25222d 0%,#141219 100%); color:#fff4d4; border:2px solid var(--ink); box-shadow:0 3px 0 var(--ink), inset 0 1px 0 rgba(224,176,74,.45); text-align:center; line-height:1.15; min-width:0}
 .d5card.gold{background:linear-gradient(180deg,#523811 0%,#291b07 100%); border-color:#181108; box-shadow:0 3px 0 var(--ink), inset 0 0 0 1.5px #ffd36a}
 .d5card.ko{background:#1d241c; color:#96ab86; opacity:.72; box-shadow:0 2px 0 var(--ink)}
 .d5card-top{display:inline-flex; align-items:center; gap:5px; font-family:"Pixelify Sans", ui-monospace, monospace; font-size:11px; font-weight:700; letter-spacing:.05em; color:#e6be6a}
@@ -91,12 +83,9 @@
 .d5card-title{font-family:"Lora", Georgia, serif; font-size:clamp(11px, 1.12vw, 13.5px); font-weight:700; color:#fff7e2; overflow-wrap:break-word}
 .d5card.gold .d5card-title{color:#ffe885}
 .d5card.ko .d5card-title{text-decoration:line-through; color:#96ab86}
-.page.side.lvl5 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(270px,335px); column-gap:20px; row-gap:8px; align-items:start}
+.page.side.lvl5 .game{display:grid; grid-template-columns:1fr; row-gap:4px; align-items:center}
 .page.side.lvl5 .game > .stage{grid-column:1; grid-row:1}
-.page.side.lvl5 .game > .d5shelf{grid-column:1; grid-row:2}
-.page.side.lvl5 .game > .busyline.l5only{grid-column:2; grid-row:1; margin-top:8px; padding-inline:4px}
-.page.side.lvl5 .game > .d5panel{grid-column:2; grid-row:2; grid-template-columns:1fr; gap:10px; padding-inline:0}
-.page.side.lvl5 .d5ctrls{grid-template-columns:repeat(2,minmax(0,1fr))}
+.page.side.lvl5 .game > .d5shelf, .page.side.lvl5 .game > .busyline.l5only, .page.side.lvl5 .game > .d5panel{display:none}
 
 /* ---------- Niveau 6 : La promotion (Bonneteau administratif) ---------- */
 .p6panel{display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1.15fr); gap:16px; padding-inline:4px; align-items:start}

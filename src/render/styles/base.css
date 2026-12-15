@@ -106,13 +106,6 @@ button:focus-visible{outline:3px solid var(--brass); outline-offset:5px}
 .page.lvl5 .d5card.gold{background:linear-gradient(180deg, #634314 0%, #2f1e08 100%); box-shadow:0 3px 0 var(--ink), inset 0 0 0 1.5px #ffe078, 0 0 14px rgba(255,212,96,.22)}
 .page.lvl5 .d5panel .dialog{background:linear-gradient(180deg, #fbf3dd 0%, #f3e4be 85%, #e8d3a2 100%); box-shadow:var(--px4), inset 0 2px 0 rgba(255,255,255,.72), inset 0 -4px 0 #d0b682, 0 8px 18px rgba(0,0,0,.38)}
 .page.lvl5 .d5panel .nametag{background:linear-gradient(180deg, #6e4626 0%, #492c16 100%); box-shadow:inset 0 1px 0 rgba(255,220,160,.35), 0 2px 0 rgba(28,20,14,.52)}
-.page.lvl5 .d5ctrls .act{padding:21px 6px 8px; background:linear-gradient(180deg, #fffaf0 0%, #f3e4bc 74%, #dfca96 100%); box-shadow:var(--px3), inset 0 2px 0 rgba(255,255,255,.8), inset 0 -3px 0 #c4a870, 0 4px 10px rgba(0,0,0,.32); transition:transform .08s ease, background .12s ease}
-.page.lvl5 .d5ctrls .act:hover:not(.empty){transform:translateY(-1px)}
-.page.lvl5 .d5ctrls .act:active:not(.empty){transform:translateY(2px)}
-.page.lvl5 .d5ctrls .act.spray{background:linear-gradient(180deg, #eefcf8 0%, #d0f0e6 74%, #a8d9cb 100%); box-shadow:var(--px3), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 0 #7eb8a8, 0 4px 10px rgba(0,0,0,.32)}
-.page.lvl5 .d5ctrls .act.spray.bonus-laser{background:linear-gradient(180deg, #fff0f8 0%, #f9cde4 74%, #e59bc2 100%)}
-.page.lvl5 .d5ctrls .act.spray.bonus-bomb{background:linear-gradient(180deg, #fff6e6 0%, #fad8a8 74%, #e6b472 100%)}
-.page.lvl5 .d5ctrls .act.hepa{background:linear-gradient(180deg, #f0f5ff 0%, #d4e2fa 74%, #b2c7eb 100%); box-shadow:var(--px3), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 0 #8ba4cf, 0 4px 10px rgba(0,0,0,.32)}
 .page.lvl6 .stage{box-shadow:0 0 0 3px #16060c, 0 0 0 6px #6b1c34, 0 0 0 8px #f4c848, 0 0 0 10px #8c5a14, 0 0 0 13px #14060a, 0 18px 40px rgba(0,0,0,.76)}
 .page.lvl6 .p6panel .dialog{background:linear-gradient(180deg, #fbf3dd 0%, #f3e4be 85%, #e8d3a2 100%); box-shadow:var(--px4), inset 0 2px 0 rgba(255,255,255,.72), inset 0 -4px 0 #d0b682, 0 8px 18px rgba(0,0,0,.38)}
 .page.lvl6 .p6panel .nametag{background:linear-gradient(180deg, #8c2038 0%, #581022 100%); box-shadow:inset 0 1px 0 rgba(255,224,150,.38), 0 2px 0 rgba(28,8,14,.55)}

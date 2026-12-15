@@ -14,7 +14,7 @@ export function fitStage(){
   // on essaie les deux dispositions (commandes dessous / commandes à droite) et on garde la plus grande scène
   const under = trial(false);
   const minSideW = LEVEL === 1 ? 860 : 1000;
-  const aside = window.innerWidth >= minSideW ? trial(true) : 0;
+  const aside = (LEVEL !== 5 && window.innerWidth >= minSideW) ? trial(true) : 0;
   if (under >= aside) trial(false);
 }
 export function fitOnce(landscapePhone){
@@ -27,7 +27,7 @@ export function fitOnce(landscapePhone){
     const r = el.getBoundingClientRect();
     if (r.right > sr.left && r.left < sr.right) bottom = Math.max(bottom, r.bottom);
   }
-  const pad = landscapePhone ? 4 : (LEVEL === 1 || LEVEL === 3) ? 4 : 10;
+  const pad = landscapePhone ? 4 : (LEVEL === 1 || LEVEL === 3 || LEVEL === 5) ? 4 : 10;
   const other = (bottom - top) - sr.height + pad;
   const aspect = LEVEL === 4 ? (W / H4) : LEVEL === 1 ? (W / H1) : 2;
   const minW = landscapePhone ? 240 : LEVEL === 1 ? 680 : LEVEL === 4 ? 480 : 420;

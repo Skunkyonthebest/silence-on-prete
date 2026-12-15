@@ -16,7 +16,7 @@ import { qGo, qReset, qWant } from '../entities/level3-actors.js';
 import { start3 } from '../entities/level3-loop.js';
 import { mMeow, mPaintZone } from '../entities/level4-coloring.js';
 import { mPickScene, mReset, start4 } from '../entities/level4-meeting.js';
-import { d5Hepa, d5Shoot, d5UpdatePtr } from '../entities/level5-actors.js';
+import { d5Shoot, d5UpdatePtr } from '../entities/level5-actors.js';
 import { start5 } from '../entities/level5-loop.js';
 import { d5Reset } from '../entities/level5-waves.js';
 import { p6Reset } from '../entities/level6-cups.js';
@@ -44,39 +44,6 @@ export function initPointerInput() {
   $('btnGo5').addEventListener('click', start5);
   $('btnBack6').addEventListener('click', () => toTitle());
   $('btnGo6').addEventListener('click', start6);
-  const d5Hold = (el, key) => {
-    if (!el) return;
-    let activeId = null;
-    el.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      activeId = e.pointerId;
-      try { el.setPointerCapture(e.pointerId); } catch {}
-      audio();
-      D5_IN[key] = true;
-      if (key === 'fire') d5Shoot();
-    });
-    if (key === 'left' || key === 'right'){
-      el.addEventListener('pointermove', e => {
-        if (activeId !== e.pointerId) return;
-        e.preventDefault();
-        const lr = $('d5Left').getBoundingClientRect(), rr = $('d5Right').getBoundingClientRect();
-        const mid = (lr.right + rr.left) / 2;
-        D5_IN.left = e.clientX < mid;
-        D5_IN.right = e.clientX >= mid;
-      });
-    }
-    const release = e => {
-      if (activeId !== null && e && e.pointerId !== undefined && e.pointerId !== activeId) return;
-      activeId = null;
-      if (key === 'left' || key === 'right'){ D5_IN.left = false; D5_IN.right = false; }
-      else D5_IN[key] = false;
-    };
-    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, release);
-  };
-  d5Hold($('d5Left'), 'left');
-  d5Hold($('d5Right'), 'right');
-  d5Hold($('d5Fire'), 'fire');
-  $('d5Hepa').addEventListener('click', () => { audio(); d5Hepa(); });
   let swipe = null;
   cv.addEventListener('pointerdown', e => {
     if (LEVEL !== 3 || G.state !== 'play') return;

@@ -113,33 +113,17 @@
   .m4pal-btn{min-height:46px; padding:5px 6px; gap:6px}
   .m4pal-swatch{width:19px; height:19px}
   .m4pal-meta b{font-size:12px}
-  /* Niveau 5 mobile plein écran : manette arcade 2 pouces pleine largeur ancrée en bas */
+  /* Niveau 5 mobile plein écran : priorité à l'écran de jeu (contrôle direct au doigt sur la scène) */
   .d5shelf{flex:0 0 auto; gap:3px; padding:4px 6px 0}
   .d5card{padding:3px 2px 3px}
   .d5card-top{font-size:9px; gap:2px}
   .d5card-dot{width:6px; height:6px}
   .d5card-title{font-size:8.5px; line-height:1.08}
-  .page.lvl5 .d5panel{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; justify-content:space-between; gap:8px; padding:6px 8px max(10px, env(safe-area-inset-bottom))}
-  .page.lvl5 .d5panel .dialog{flex:0 0 auto; padding:6px 9px; gap:2px; margin:0}
+  .page.lvl5 .d5panel{flex:0 0 auto; padding:4px 8px max(8px, env(safe-area-inset-bottom))}
+  .page.lvl5 .d5panel .dialog{flex:0 0 auto; padding:5px 8px; gap:2px; margin:0}
   .page.lvl5 .d5panel .dlg-head{display:none}
-  .page.lvl5 .d5panel .speech{font-size:13px; line-height:1.25; min-height:0}
+  .page.lvl5 .d5panel .speech{font-size:12.5px; line-height:1.22; min-height:0}
   .page.lvl5 .d5panel .hint{display:none}
-  .page.lvl5 .d5ctrls{
-    order:1; width:100%; flex:1 1 auto; min-height:110px; max-height:260px; margin-top:auto;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    grid-template-rows:1.15fr 1fr;
-    gap:8px; padding:0;
-  }
-  .page.lvl5 .d5ctrls .act{padding:6px 4px; justify-content:center; touch-action:none; margin:0; min-height:0; height:100%}
-  .page.lvl5 #d5Left{grid-column:1; grid-row:1 / 3}
-  .page.lvl5 #d5Right{grid-column:2; grid-row:1 / 3}
-  .page.lvl5 #d5Left b, .page.lvl5 #d5Right b{font-size:0; line-height:1}
-  .page.lvl5 #d5Left b::before{content:"◀"; font-size:32px; color:var(--ink)}
-  .page.lvl5 #d5Right b::before{content:"▶"; font-size:32px; color:var(--ink)}
-  .page.lvl5 #d5Fire{grid-column:3 / 5; grid-row:1}
-  .page.lvl5 #d5Hepa{grid-column:3 / 5; grid-row:2}
-  .page.lvl5 #d5Fire b, .page.lvl5 #d5Hepa b{font-size:16px}
-  .page.lvl5 .d5ctrls .act.spray small:not(.cnt), .page.lvl5 .d5ctrls .act.hepa small:not(.cnt){display:block; font-size:11.5px}
   /* Niveau 6 mobile plein écran : gros boutons gobelets pleine largeur + grade ancré en bas */
   .page.lvl6 .p6panel{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; padding:6px 8px max(10px, env(safe-area-inset-bottom))}
   .page.lvl6 .p6panel .dialog{display:none}
@@ -214,12 +198,8 @@
   .page.side.lvl2 .game{grid-template-columns:minmax(0,1fr) minmax(210px,260px)}
   .page.side.lvl3 .game{grid-template-columns:minmax(0,1fr) minmax(165px,200px)}
   .page.side.lvl4 .game{grid-template-columns:minmax(0,1fr) minmax(250px,320px)}
-  .page.side.lvl5 .game{grid-template-columns:minmax(0,1fr) minmax(210px,260px)}
-  .page.side.lvl5 .game > .busyline.l5only{display:none}
-  .page.side.lvl5 .game > .d5panel{grid-column:2; grid-row:1 / span 2; gap:6px}
-  .page.side.lvl5 .d5ctrls{order:-1; gap:6px}
-  .page.side.lvl5 .d5ctrls .act{min-height:46px; padding:6px 4px}
-  .page.side.lvl5 .d5panel .dialog{display:none}
+  .page.side.lvl5 .game{grid-template-columns:1fr}
+  .page.side.lvl5 .game > .busyline.l5only, .page.side.lvl5 .game > .d5panel, .page.side.lvl5 .game > .d5shelf{display:none}
   .page.side.lvl6 .game{grid-template-columns:minmax(0,1fr) minmax(220px,280px)}
   .overlay{position:fixed; inset:0; padding:0}
   .card{width:100%; max-width:none; min-height:100dvh; margin:0; box-shadow:none; padding:10px 14px}

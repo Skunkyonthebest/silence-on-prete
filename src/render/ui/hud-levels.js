@@ -134,7 +134,7 @@ export function p6SyncUI(){
   if (box && P6.choices){
     const canPick = P6.phase === 'pick' && G.state === 'play';
     const elimSig = P6.choices.map(c => c.eliminated ? '1' : '0').join('');
-    const bKey = `${P6.round}|${P6.attempts}|${P6.phase}|${P6.pickedIdx}|${elimSig}|${P6.lives}|${P6.darkOral ? 1 : 0}`;
+    const bKey = `${P6.round}|${P6.attempts}|${P6.phase}|${canPick ? 1 : 0}|${P6.pickedIdx}|${elimSig}|${P6.lives}|${P6.darkOral ? 1 : 0}`;
     if (HC.p6btns !== bKey){
       HC.p6btns = bKey;
       box.innerHTML = '';
@@ -149,8 +149,7 @@ export function p6SyncUI(){
         }
         b.className = cls;
         b.disabled = !canPick || c.eliminated;
-        const badge = c.eliminated && P6.phase === 'pick' ? '<span class="p6aura-tag">Aura</span>' : '';
-        b.innerHTML = `<span class="key">${c.letter}</span><span class="p6ans-txt">${fr(c.text)}</span>${badge}`;
+        b.innerHTML = `<span class="key">${c.letter}</span><span class="p6ans-txt">${fr(c.text)}</span>`;
         b.addEventListener('click', () => p6PickSlot(i));
         box.appendChild(b);
       });

@@ -66,7 +66,7 @@ export function p6Update(dt){
   p6Hud();
 }
 export function start6(){
-  audio(); setLevel(6); p6Reset(); G.state = 'play'; show(null);
+  audio(); setLevel(6); G.state = 'play'; p6Reset(); show(null);
   banner('Échelon 1 / 5 · Promotion nulle'); setLast(performance.now());
 }
 export function p6End(win){

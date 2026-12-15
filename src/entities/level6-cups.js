@@ -2,7 +2,6 @@ import { P6_BASE_GRADE, P6_LIVES, P6_ROUNDS } from '../data/level6-config.js';
 import { P6_DARK_ROUNDS, P6_HORROR_QUESTIONS } from '../data/level6-horror.js';
 import { P6_QUESTIONS } from '../data/level6-questions.js';
 import { SFX } from '../engine/audio.js';
-import { getAuraInfo } from '../engine/aura.js';
 import { coolPlayTrack } from '../engine/jukebox.js';
 import { LEVEL } from '../engine/runtime.js';
 import { RM, pick, rnd } from '../engine/utils.js';
@@ -90,11 +89,6 @@ export function p6StartRound(idx, announce = true){
     ...q.w.map(text => ({ text, ok: false, eliminated: false }))
   ];
   const choices = shuffleArr(raw).map((c, i) => ({ ...c, letter: 'ABCD'[i] }));
-  // Aura rang maximal (Nv. 3) : barre discrètement 1 mauvaise réponse sur les 4
-  if (getAuraInfo().level >= 3){
-    const wrongs = choices.filter(c => !c.ok);
-    if (wrongs.length) pick(wrongs).eliminated = true;
-  }
   P6.q = q;
   P6.choices = choices;
   P6.pickedIdx = -1;
@@ -129,8 +123,7 @@ export function p6PickSlot(idx){
     P6.streak++;
     P6.bestStreak = Math.max(P6.bestStreak, P6.streak);
     const mult = 1 + Math.min(1.5, (P6.streak - 1) * .25);
-    const auraBonus = 1 + getAuraInfo().level * .15;
-    const pts = Math.round((300 + P6.round * 150) * mult * auraBonus);
+    const pts = Math.round((300 + P6.round * 150) * mult);
     P6.score += pts;
     P6.grade = spec;
     P6.presMood = 'happy';

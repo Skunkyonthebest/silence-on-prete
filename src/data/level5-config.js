@@ -7,16 +7,18 @@ export const D5_BOOKS = [
   { code: 'V', name: 'Codex du Bollwerk', col: '#6a3d7a', trim: '#d7c7e8', x: 288 }
 ];
 export const D5_WAVES = [
-  { title: 'Vague 1 · Spores d’ouverture', msg: 'Des moisissures descendent des combles : protégez les 5 ouvrages !', speed: 1.0, diveCd: 2.3, maxDivers: 1,
-    rows: [['mold', 'mold', 'mold', 'mold', 'mold'], ['mold', 'mold', 'mold', 'mold', 'mold']] },
-  { title: 'Vague 2 · Moisissures poudrées', msg: 'Les champignons violets lâchent des spores en vol !', speed: 1.12, diveCd: 1.85, maxDivers: 2,
-    rows: [['puff', 'mold', 'puff', 'mold', 'puff'], ['mold', 'mold', 'mold', 'mold', 'mold', 'mold']] },
-  { title: 'Vague 3 · Escadron fongique', msg: 'Attrapez les flacons bleus pour activer le Double-Jet !', speed: 1.24, diveCd: 1.55, maxDivers: 2, dropDouble: true,
-    rows: [['amanita', 'puff', 'puff', 'amanita'], ['mold', 'puff', 'mold', 'puff', 'mold'], ['mold', 'mold', 'mold', 'mold', 'mold']] },
-  { title: 'Vague 4 · Tempête de mycélium', msg: 'Les escadrons piquent à deux : utilisez le souffleur HEPA (S) !', speed: 1.36, diveCd: 1.25, maxDivers: 3,
-    rows: [['amanita', 'puff', 'amanita', 'puff', 'amanita'], ['puff', 'mold', 'puff', 'mold', 'puff', 'mold'], ['mold', 'mold', 'mold', 'mold', 'mold']] },
-  { title: 'Vague 5 · L’Amanite Impériale', msg: 'Vague finale : neutralisez la géante avant qu’elle n’atteigne les manuscrits !', speed: 1.44, diveCd: 1.1, maxDivers: 3, dropDouble: true,
-    boss: true, rows: [['puff', 'amanita', 'puff', 'amanita', 'puff'], ['mold', 'mold', 'puff', 'mold', 'mold']] }
+  { title: 'Vague 1 · Mérule des combles', msg: 'La mérule pleureuse descend des poutres : protégez les 5 ouvrages !', speed: 1.0, diveCd: 2.3, maxDivers: 1,
+    rows: [['merule', 'merule', 'merule', 'merule', 'merule'], ['merule', 'merule', 'merule', 'merule', 'merule']] },
+  { title: 'Vague 2 · Psilocybes violets', msg: 'Les psilocybes lâchent des spores luminescentes en vol !', speed: 1.1, diveCd: 1.9, maxDivers: 2,
+    rows: [['psilocybe', 'merule', 'psilocybe', 'merule', 'psilocybe'], ['merule', 'merule', 'merule', 'merule', 'merule', 'merule']] },
+  { title: 'Vague 3 · Amanites tue-mouches', msg: 'Attrapez les flacons pour activer le Double-Jet contre les amanites !', speed: 1.2, diveCd: 1.6, maxDivers: 2, dropDouble: true,
+    rows: [['amanita', 'psilocybe', 'psilocybe', 'amanita'], ['merule', 'psilocybe', 'merule', 'psilocybe', 'merule'], ['merule', 'merule', 'merule', 'merule', 'merule']] },
+  { title: 'Vague 4 · Champignons mexicains', msg: 'Les mexicains piquent en zigzag : utilisez le souffleur HEPA (S) !', speed: 1.3, diveCd: 1.35, maxDivers: 3,
+    rows: [['mexican', 'amanita', 'mexican', 'amanita', 'mexican'], ['psilocybe', 'merule', 'psilocybe', 'merule', 'psilocybe', 'merule'], ['merule', 'merule', 'merule', 'merule', 'merule']] },
+  { title: 'Vague 5 · Spores LSD', msg: 'Alerte psychédélique ! Les murs vibrent sous l’effet des spores LSD !', speed: 1.38, diveCd: 1.2, maxDivers: 3, dropDouble: true, psyche: true,
+    rows: [['lsd', 'mexican', 'lsd', 'mexican', 'lsd'], ['amanita', 'psilocybe', 'lsd', 'psilocybe', 'amanita'], ['merule', 'psilocybe', 'merule', 'psilocybe', 'merule']] },
+  { title: 'Vague 6 · Le Grand Mycelium', msg: 'Boss final : neutralisez le Grand Mycelium avant qu’il n’atteigne les manuscrits !', speed: 1.44, diveCd: 1.1, maxDivers: 3, dropDouble: true,
+    boss: true, rows: [['lsd', 'amanita', 'mexican', 'amanita', 'lsd'], ['psilocybe', 'merule', 'psilocybe', 'merule', 'psilocybe']] }
 ];
 export const D5_TORCHES = [
   { x: 20, y: 66, ph: 0.2 },

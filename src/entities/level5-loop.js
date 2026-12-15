@@ -11,7 +11,7 @@ import { starsHTML } from '../render/ui/icons.js';
 
 export function start5(){
   audio(); setLevel(5); d5Reset(); G.state = 'play'; show(null);
-  banner('Vague 1 / 5 · Protégez les livres !'); setLast(performance.now());
+  banner('Vague 1 / 6 · Protégez les livres !'); setLast(performance.now());
 }
 export function d5End(win, msg){
   if (G.state !== 'play') return;
@@ -51,7 +51,7 @@ export function d5End(win, msg){
   $('endStats').innerHTML = st.map(([k, v]) => `<div><dt>${fr(k)}</dt><dd>${fr(String(v))}</dd></div>`).join('');
   const g = $('endGoal'); g.className = 'goal ' + (win ? 'ok' : 'ko');
   g.textContent = fr(win
-    ? `Objectif rempli : ${booksAlive} / 5 ouvrages préservés à travers les 5 vagues.`
+    ? `Objectif rempli : ${booksAlive} / 5 ouvrages préservés face aux 5 vagues et au Grand Mycelium.`
     : msg);
   $('endNext').innerHTML = fr(win ? 'Niveau suivant : <b>La promotion</b>, le bonneteau administratif.' : 'Encore un effort : la Commission d’avancement vous attend !');
   $('btnNext').hidden = !win;

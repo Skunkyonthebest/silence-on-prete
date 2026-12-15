@@ -8,67 +8,10 @@ import { R, T, bg5C, ctx } from '../canvas.js';
 import { drawFloats } from '../level1/scene.js';
 import { d5Glow } from './bg-crypt.js';
 import { drawBook5, drawCosmoLibrarian } from './sprites.js';
+import { drawFungus5 } from './fungi.js';
+import { drawBossBar5, drawPsycheBg5, drawPsycheTint5 } from './boss.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
-export function drawMushroom5(e){
-  const bob = RM ? 0 : Math.sin(G.clk * 4.5 + e.phase) * .7;
-  const X = Math.round(e.x), Y = Math.round(e.y + bob), w = Math.floor(G.clk * 6 + e.phase) % 2;
-  const flash = e.hitT > 0;
-  if (e.kind === 'boss'){
-    // Boss Amanite Impériale (26x20) avec halo radial cramoisi, couronne sertie et lamelles
-    const bp = RM ? 1 : .84 + .16 * Math.sin(G.clk * 5);
-    d5Glow(X, Y, 24, `rgba(235,54,44,${(.28 * bp).toFixed(3)})`, `rgba(180,28,36,${(.09 * bp).toFixed(3)})`);
-    R(ctx, P.ink, X - 6, Y - 13, 12, 4);
-    R(ctx, '#e0b04a', X - 5, Y - 12, 2, 3); R(ctx, '#ffe078', X - 1, Y - 13, 2, 4); R(ctx, '#e0b04a', X + 3, Y - 12, 2, 3);
-    R(ctx, '#ff4848', X - 1, Y - 11, 2, 1);
-    R(ctx, P.ink, X - 13, Y - 9, 26, 12);
-    R(ctx, flash ? '#fffdf5' : '#9e1c1c', X - 12, Y - 8, 24, 10);
-    R(ctx, flash ? '#fffdf5' : '#cf2d27', X - 10, Y - 8, 17, 6);
-    R(ctx, flash ? '#fffdf5' : '#f25442', X - 8, Y - 7, 8, 3);
-    R(ctx, '#fff4d8', X - 9, Y - 6, 3, 3); R(ctx, '#fff4d8', X + 5, Y - 6, 3, 3); R(ctx, '#ffe694', X - 2, Y - 7, 4, 3);
-    R(ctx, '#5c141c', X - 11, Y + 1, 22, 2);
-    for (let gx = X - 9; gx <= X + 9; gx += 3) R(ctx, '#942c38', gx, Y + 1, 1, 2);
-    R(ctx, P.ink, X - 7, Y + 3, 14, 8 + w);
-    R(ctx, '#f0e4c6', X - 6, Y + 3, 12, 7 + w);
-    R(ctx, '#cfc09b', X + 2, Y + 3, 4, 7 + w);
-    R(ctx, P.ink, X - 5, Y + 5, 3, 2); R(ctx, P.ink, X + 2, Y + 5, 3, 2);
-    R(ctx, '#ffea58', X - 4, Y + 5, 2, 1); R(ctx, '#ffea58', X + 2, Y + 5, 2, 1);
-    R(ctx, '#5e1720', X - 2, Y + 8, 4, 1);
-    R(ctx, P.ink, X - 12, Y - 17, 24, 4);
-    R(ctx, '#26181c', X - 11, Y - 16, 22, 2);
-    R(ctx, '#ff5c4d', X - 11, Y - 16, Math.round(22 * (e.hp / e.maxHp)), 2);
-    R(ctx, '#ffc2aa', X - 11, Y - 16, Math.round(22 * (e.hp / e.maxHp)), 1);
-    return;
-  }
-  const isAm = e.kind === 'amanita', isPf = e.kind === 'puff';
-  const g1 = isAm ? 'rgba(245,74,58,.24)' : isPf ? 'rgba(186,108,255,.26)' : 'rgba(116,245,130,.24)';
-  const g2 = isAm ? 'rgba(215,48,38,.07)' : isPf ? 'rgba(140,72,220,.08)' : 'rgba(68,195,92,.07)';
-  const capD = flash ? '#fffdf5' : isAm ? '#96201c' : isPf ? '#532682' : '#246c38';
-  const capM = flash ? '#fffdf5' : isAm ? '#d4362c' : isPf ? '#8848c8' : '#44ae56';
-  const capL = flash ? '#fffdf5' : isAm ? '#f25c4c' : isPf ? '#b674f2' : '#76e080';
-  const dot = isAm ? '#fff5dc' : isPf ? '#f4ccff' : '#dcff98';
-  const eye = isAm ? '#ffea6e' : isPf ? '#ffa4ff' : '#d2ff72';
-
-  // Halo bioluminescent radial doux (plus de carré dur)
-  d5Glow(X, Y - 1, 12, g1, g2);
-  // Chapeau organique arrondi avec reflet et lamelles
-  R(ctx, P.ink, X - 6, Y - 7, 12, 2);
-  R(ctx, P.ink, X - 7, Y - 5, 14, 6);
-  R(ctx, capD, X - 6, Y - 4, 12, 4);
-  R(ctx, capM, X - 5, Y - 6, 10, 5);
-  R(ctx, capL, X - 4, Y - 6, 5, 2);
-  R(ctx, dot, X - 4, Y - 4, 2, 2);
-  R(ctx, dot, X + 2, Y - 4, 2, 2);
-  R(ctx, dot, X, Y - 6, 1, 1);
-  R(ctx, '#382a2a', X - 5, Y, 10, 1);
-  // Pied ombré + collerette (pour amanite) + yeux brillants
-  R(ctx, P.ink, X - 4, Y + 1, 8, 5 + w);
-  R(ctx, '#f2e6ca', X - 3, Y + 1, 6, 4 + w);
-  R(ctx, '#cbbba0', X + 1, Y + 1, 2, 4 + w);
-  if (isAm) R(ctx, '#fff4d8', X - 4, Y + 1, 8, 1);
-  R(ctx, P.ink, X - 2, Y + 2, 2, 2); R(ctx, P.ink, X + 1, Y + 2, 2, 2);
-  R(ctx, eye, X - 2, Y + 2, 1, 1); R(ctx, eye, X + 1, Y + 2, 1, 1);
-}
 export function drawAtmosphere5(){
   // Vignettage gothique de crypte + fines scanlines 16-bit
   const vg = ctx.createRadialGradient(W * S * .5, H * S * .46, H * S * .36, W * S * .5, H * S * .5, W * S * .66);
@@ -81,7 +24,8 @@ export function drawAtmosphere5(){
 export function d5Render(){
   ctx.save();
   if (D5.shake > 0) ctx.translate(Math.round((rnd() - .5) * 3 * S), Math.round((rnd() - .5) * 3 * S));
-  ctx.drawImage(bg5C, 0, 0);
+  const psyche = !!D5_WAVES[D5.wave].psyche;
+  if (psyche) drawPsycheBg5(); else ctx.drawImage(bg5C, 0, 0);
 
   // 0. Faisceau de clair de lune filtrant par le vitrail central
   ctx.save();
@@ -216,7 +160,7 @@ export function d5Render(){
   }
 
   // 12. Champignons
-  for (const e of D5.enemies) drawMushroom5(e);
+  for (const e of D5.enemies) drawFungus5(e);
 
   // 13. Particules d'explosion antifongique
   for (const p of D5.parts) R(ctx, p.col, p.x, p.y, p.r, p.r);
@@ -225,6 +169,9 @@ export function d5Render(){
   drawCosmoLibrarian(D5.x, 132);
 
   drawAtmosphere5();
+  if (psyche) drawPsycheTint5();
+  const boss = D5.enemies.find(e => e.kind === 'boss');
+  if (boss) drawBossBar5(boss);
   if (D5.bannerT > 0){
     const a = clamp(D5.bannerT, 0, 1);
     T(ctx, D5_WAVES[D5.wave].title, 160, 82, 6, `rgba(255,244,210,${a.toFixed(2)})`, 'center', P.ink, '700');

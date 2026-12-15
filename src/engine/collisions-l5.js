@@ -109,20 +109,25 @@ export function d5Update(dt){
       // Le boss ou les champignons violets peuvent lâcher une spore depuis la formation
       e.sporeCd -= dt;
       if (e.sporeCd <= 0){
-        e.sporeCd = e.kind === 'boss' ? 1.5 : e.kind === 'puff' ? 3.2 + rnd() * 2.2 : 5.5 + rnd() * 3;
+        const isSporeKind = e.kind === 'psilocybe' || e.kind === 'mexican' || e.kind === 'lsd';
+        e.sporeCd = e.kind === 'boss' ? 1.4 : (e.kind === 'lsd' || e.kind === 'mexican') ? 2.6 + rnd() * 1.8 : e.kind === 'psilocybe' ? 3.2 + rnd() * 2.2 : 5.5 + rnd() * 3;
         if (e.kind === 'boss'){
           D5.spores.push({ x: e.x - 6, y: e.y + 8, vx: -16, vy: 82 }, { x: e.x + 6, y: e.y + 8, vx: 16, vy: 82 });
-        } else if (e.kind === 'puff' || (D5.wave >= 2 && rnd() < .35)){
+          if (e.hp <= 6) D5.spores.push({ x: e.x, y: e.y + 10, vx: 0, vy: 90 });
+        } else if (isSporeKind || (D5.wave >= 2 && rnd() < .35)){
           D5.spores.push({ x: e.x, y: e.y + 6, vx: (D5.x - e.x) * .12, vy: 76 + D5.wave * 6 });
         }
       }
     } else if (e.mode === 'dive'){
       e.diveT += dt;
-      const spdY = (e.kind === 'boss' ? 46 : e.kind === 'puff' ? 62 : 54) * spec.speed * (aura >= 3 ? .9 : 1);
+      const baseSpd = e.kind === 'boss' ? 46 : e.kind === 'mexican' ? 66 : e.kind === 'lsd' ? 64 : e.kind === 'psilocybe' ? 62 : 54;
+      const spdY = baseSpd * spec.speed * (aura >= 3 ? .9 : 1);
       e.y += spdY * dt;
-      const sway = Math.sin(e.diveT * (e.kind === 'puff' ? 5.2 : 3.6) + e.phase) * (e.kind === 'puff' ? 34 : 22);
+      const freq = e.kind === 'mexican' ? 5.8 : e.kind === 'psilocybe' ? 5.2 : e.kind === 'lsd' ? 4.8 : 3.6;
+      const amp = e.kind === 'mexican' ? 40 : e.kind === 'lsd' ? 36 : e.kind === 'psilocybe' ? 34 : 22;
+      const sway = Math.sin(e.diveT * freq + e.phase) * amp;
       e.x = clamp(lerp(e.x, e.tx + sway, Math.min(1, dt * 2.6)), 18, W - 18);
-      if (e.kind !== 'mold'){
+      if (e.kind !== 'merule'){
         e.sporeCd -= dt;
         if (e.sporeCd <= 0 && e.y < 105){
           e.sporeCd = 1.8;
@@ -165,7 +170,7 @@ export function d5Update(dt){
           break;
         } else {
           SFX.tap();
-          if (e.kind === 'boss' && e.hp === 4 && !D5.capDropped){
+          if (e.kind === 'boss' && e.hp <= 6 && !D5.capDropped){
             D5.capDropped = true;
             D5.caps.push({ x: clamp(e.x, 26, W - 26), y: e.y, vy: 46, kind: 'double' });
           }

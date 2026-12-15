@@ -153,18 +153,21 @@ export function d5KillEnemy(e, viaHepa){
     D5.combo = Math.min(3.0, Math.round((D5.combo + .2) * 10) / 10);
     D5.bestCombo = Math.max(D5.bestCombo, D5.combo);
   }
-  const basePts = e.kind === 'boss' ? 400 : e.kind === 'amanita' ? 120 : e.kind === 'puff' ? 80 : 50;
+  const ptsMap = { boss: 600, lsd: 180, mexican: 140, amanita: 120, psilocybe: 80, merule: 50 };
+  const colMap = { boss: '#9eff6a', lsd: '#ff66e8', mexican: '#ffd34d', amanita: '#ff7060', psilocybe: '#c88aff', merule: '#e6a24c' };
+  const basePts = ptsMap[e.kind] || 50;
   const pts = Math.round(basePts * D5.combo);
   D5.rawScore += pts;
   D5.score = Math.round(D5.rawScore);
   SFX.sporePop();
-  d5Burst(e.x, e.y, e.kind === 'boss' || e.kind === 'amanita' ? '#ff7060' : e.kind === 'puff' ? '#c88aff' : '#8cff6a', e.kind === 'boss' ? 18 : 9);
+  d5Burst(e.x, e.y, colMap[e.kind] || '#8cff6a', e.kind === 'boss' ? 18 : 9);
   float('+' + pts, e.x, e.y - 4, viaHepa ? '#9fd3e6' : '#ffd36a', 4.8);
   // Capsules bonus généreuses (jusqu'à 4 par vague : Tir Laser, Bombe, Double-Jet, HEPA)
   D5.waveKills++;
   const spec = D5_WAVES[D5.wave];
   const bonusKinds = ['laser', 'bomb', 'laser', 'bomb', 'double', 'hepa'];
-  if (D5.waveCaps < 4 && (D5.waveKills === 2 || (spec.dropDouble && D5.waveCaps === 0 && (e.kind === 'amanita' || e.kind === 'puff')) || (!viaHepa && rnd() < .3))){
+  const isSpecial = e.kind === 'amanita' || e.kind === 'psilocybe' || e.kind === 'lsd' || e.kind === 'mexican';
+  if (D5.waveCaps < 4 && (D5.waveKills === 2 || (spec.dropDouble && D5.waveCaps === 0 && isSpecial) || (!viaHepa && rnd() < .3))){
     D5.waveCaps++;
     D5.capDropped = true;
     const kind = D5.waveKills === 2 ? (D5.wave % 2 === 0 ? 'laser' : 'bomb') : (spec.dropDouble && D5.waveCaps === 1) ? 'double' : pick(bonusKinds);

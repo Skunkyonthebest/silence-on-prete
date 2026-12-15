@@ -45,7 +45,7 @@ export function d5SpawnWave(idx){
   let id = 1;
   if (spec.boss){
     D5.enemies.push({
-      id: id++, kind: 'boss', hp: 8, maxHp: 8,
+      id: id++, kind: 'boss', hp: 12, maxHp: 12,
       fx: 160, fy: 24, x: 160, y: -18,
       mode: 'enter', enterT: 0, enterDur: 1.0, sx: 160, sy: -20,
       diveT: 0, tx: 160, sporeCd: 1.2, hitT: 0, phase: 0
@@ -58,7 +58,7 @@ export function d5SpawnWave(idx){
     row.forEach((kind, cIdx) => {
       const fx = n === 1 ? 160 : x0 + (span * cIdx) / (n - 1);
       const fy = startY + rIdx * 18;
-      const hp = kind === 'amanita' ? 3 : kind === 'puff' ? 2 : 1;
+      const hp = kind === 'lsd' ? 4 : (kind === 'amanita' || kind === 'mexican') ? 3 : kind === 'psilocybe' ? 2 : 1;
       const side = (cIdx % 2 === 0 ? -1 : 1);
       D5.enemies.push({
         id: id++, kind, hp, maxHp: hp,

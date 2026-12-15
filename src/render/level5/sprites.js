@@ -11,51 +11,68 @@ export function drawBook5(b){
   const x = b.x, y = D5_BOOK_Y;
   if (!b.alive){
     // Emplacement vide discret : laisse passer le vide (tirs, spores et champignons)
-    R(ctx, 'rgba(10,12,18,.42)', x - 8, y + 7, 16, 2);
-    R(ctx, 'rgba(92,138,60,.28)', x - 5, y + 7, 10, 1);
+    R(ctx, 'rgba(10,12,18,.42)', x - 9, y + 6, 18, 2);
+    R(ctx, 'rgba(92,138,60,.28)', x - 5, y + 6, 10, 1);
     return;
   }
   const hp = b.hp ?? 3, maxHp = b.maxHp ?? 3;
   const flash = b.hurtT > .35;
+  const ink = hp === 1 && Math.floor(G.clk * 8) % 2 === 0 ? '#ff6a54' : P.ink;
 
   // Halo doré radial doux sous « Mulhouse en or »
   if (b.gold){
     const pulse = RM ? .85 : .78 + Math.sin(G.clk * 3.2) * .22;
-    d5Glow(x, y + 3, 20, `rgba(255,220,104,${(.22 * pulse).toFixed(3)})`, `rgba(255,186,62,${(.07 * pulse).toFixed(3)})`);
+    d5Glow(x, y, 22, `rgba(255,220,104,${(.24 * pulse).toFixed(3)})`, `rgba(255,186,62,${(.07 * pulse).toFixed(3)})`);
   }
-  R(ctx, 'rgba(6,5,10,.55)', x - 13, y + 9, 26, 2);
+  // Ombre portée sous le livre
+  R(ctx, 'rgba(5,5,10,.55)', x - 14, y + 8, 28, 2);
 
-  // Reliure-abri 16-bit (26x11) avec dégradation progressive selon les PV (3 -> 2 -> 1)
-  R(ctx, hp === 1 && Math.floor(G.clk * 8) % 2 === 0 ? '#ff6a54' : P.ink, x - 13, y - 2, 26, 11);
-  R(ctx, flash ? '#fffdf5' : b.col, x - 12, y - 1, 24, 9);
-  R(ctx, 'rgba(0,0,0,.26)', x - 12, y + 6, 24, 2);
-  R(ctx, 'rgba(255,255,255,.22)', x - 11, y - 1, 22, 1);
-  R(ctx, '#faf0d8', x - 10, y, 20, 2);
-  R(ctx, '#d9c89e', x - 10, y + 1, 20, 1);
-  R(ctx, b.trim, x - 12, y - 1, 3, 2); R(ctx, b.trim, x + 9, y - 1, 3, 2);
-  R(ctx, b.trim, x - 12, y + 6, 3, 2); R(ctx, b.trim, x + 9, y + 6, 3, 2);
-  R(ctx, P.ink, x - 3, y + 2, 6, 5);
-  R(ctx, b.trim, x - 2, y + 3, 4, 3);
-  if (b.gold){
-    R(ctx, '#fff5ba', x - 11, y + 1, 2, 5);
-    R(ctx, '#fff5ba', x + 9, y + 1, 2, 5);
-    R(ctx, '#e02c2c', x - 1, y + 4, 2, 1);
+  // Couverture rigide extérieure (reliure en dessous qui dépasse)
+  R(ctx, ink, x - 15, y - 6, 30, 15);
+  R(ctx, flash ? '#fffdf5' : b.col, x - 14, y - 5, 28, 13);
+  R(ctx, b.trim, x - 14, y - 5, 3, 2); R(ctx, b.trim, x + 11, y - 5, 3, 2);
+  R(ctx, b.trim, x - 14, y + 6, 3, 2); R(ctx, b.trim, x + 11, y + 6, 3, 2);
+
+  // Épaisseur de la tranche de pages en bas (feuillets empilés)
+  R(ctx, '#c8b48a', x - 12, y + 5, 11, 2); R(ctx, '#b8a276', x + 1, y + 5, 11, 2);
+  R(ctx, '#e8d9b4', x - 12, y + 4, 11, 1); R(ctx, '#d8c69c', x + 1, y + 4, 11, 1);
+
+  // Deux grandes pages ouvertes en parchemin (courbure en V au centre)
+  const pL = flash ? '#ffffff' : b.gold ? '#fff7d6' : '#fbf2db';
+  const pR = flash ? '#ffffff' : b.gold ? '#f6e4aa' : '#f0e2c0';
+  R(ctx, ink, x - 13, y - 8, 12, 13); R(ctx, ink, x + 1, y - 8, 12, 13);
+  R(ctx, pL, x - 12, y - 7, 11, 11); R(ctx, pR, x + 1, y - 7, 11, 11);
+  // Courbe centrale de la reliure (pliure ombrée)
+  R(ctx, '#d2c098', x - 2, y - 6, 1, 10); R(ctx, '#c2ae82', x + 1, y - 6, 1, 10);
+  R(ctx, '#6e5a3e', x - 1, y - 6, 2, 11);
+  R(ctx, ink, x - 1, y - 7, 2, 1); R(ctx, ink, x - 1, y + 6, 2, 2);
+
+  // Lettrine enluminée + lignes de texte manuscrit sur les deux pages
+  R(ctx, b.gold ? '#d4362c' : b.col, x - 10, y - 5, 3, 3);
+  if (b.gold) R(ctx, '#ffe078', x - 9, y - 4, 1, 1);
+  for (let ly = 0; ly < 4; ly++){
+    const py = y - 5 + ly * 2;
+    R(ctx, '#7a664c', ly < 2 ? x - 6 : x - 10, py, ly < 2 ? 3 : 7, 1);
+    R(ctx, '#857054', x + 3, py, ly === 3 ? 5 : 7, 1);
   }
+  // Ruban marque-page qui pend au milieu en bas
+  R(ctx, b.gold ? '#e02c2c' : b.trim, x - 1, y + 5, 2, 5);
+  R(ctx, P.ink, x - 1, y + 9, 1, 1);
+
   // Dégradation visuelle : 1er impact (hp <= 2) puis état critique (hp === 1)
   if (hp <= 2){
-    R(ctx, '#1b171c', x - 8, y - 1, 2, 4); R(ctx, '#1b171c', x - 6, y + 2, 2, 2);
-    R(ctx, '#6ba642', x - 10, y + 1, 4, 2); R(ctx, '#92d65c', x - 9, y + 1, 2, 1);
+    R(ctx, '#5a9438', x - 11, y - 4, 5, 3); R(ctx, '#8ed658', x - 10, y - 3, 3, 1);
+    R(ctx, '#231c20', x - 7, y - 6, 2, 4);
   }
   if (hp === 1){
-    R(ctx, '#1b171c', x + 5, y - 1, 2, 5); R(ctx, '#1b171c', x + 3, y + 3, 2, 3);
-    R(ctx, '#5a8e38', x + 4, y + 2, 6, 3); R(ctx, '#a6e86c', x + 6, y + 3, 3, 1);
-    R(ctx, '#3b3732', x - 4, y + 4, 7, 3);
+    R(ctx, '#4c7e30', x + 3, y - 3, 7, 4); R(ctx, '#9ee466', x + 5, y - 2, 4, 1);
+    R(ctx, '#231c20', x + 6, y - 6, 2, 5); R(ctx, '#3b342e', x - 6, y + 1, 8, 3);
   }
-  // Jauge discrète de résistance (3 points) + code romain
+  // Jauge discrète de résistance (3 points)
   for (let i = 0; i < maxHp; i++){
     const px = x - 6 + i * 5;
-    R(ctx, P.ink, px - 1, y + 9, 4, 3);
-    R(ctx, i < hp ? (hp === 1 ? '#ff6a54' : b.gold ? '#ffe078' : '#7dff8a') : '#2a2430', px, y + 10, 2, 1);
+    R(ctx, P.ink, px - 1, y + 11, 4, 3);
+    R(ctx, i < hp ? (hp === 1 ? '#ff6a54' : b.gold ? '#ffe078' : '#7dff8a') : '#2a2430', px, y + 12, 2, 1);
   }
 }
 export function drawCosmoLibrarian(x, y){

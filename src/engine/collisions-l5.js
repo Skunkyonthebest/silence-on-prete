@@ -41,8 +41,8 @@ export function d5Update(dt){
   // Sprays montants (bloqués par les ouvrages-abris sans les endommager)
   for (const s of D5.sprays){
     s.y += s.vy * dt;
-    if (s.y <= D5_BOOK_Y + 9 && s.y >= D5_BOOK_Y - 2 && D5.books.some(b => b.alive && Math.abs(s.x - b.x) <= 13)){
-      s.dead = true; d5Burst(s.x, D5_BOOK_Y + 9, '#9ff7df', 2);
+    if (s.y <= D5_BOOK_Y + 8 && s.y >= D5_BOOK_Y - 8 && D5.books.some(b => b.alive && Math.abs(s.x - b.x) <= 14)){
+      s.dead = true; d5Burst(s.x, D5_BOOK_Y + 8, '#9ff7df', 2);
     }
   }
   D5.sprays = D5.sprays.filter(s => s.y > -10 && !s.dead);
@@ -186,8 +186,8 @@ export function d5Update(dt){
     if (e.dead) continue;
 
     // Collision avec les 5 ouvrages-abris devant la bibliothécaire
-    if (e.y + er >= D5_BOOK_Y - 2 && e.y - er <= D5_BOOK_Y + 9){
-      const hitBook = D5.books.find(b => b.alive && Math.abs(e.x - b.x) <= 13 + (er > 7 ? 3 : 0));
+    if (e.y + er >= D5_BOOK_Y - 8 && e.y - er <= D5_BOOK_Y + 8){
+      const hitBook = D5.books.find(b => b.alive && Math.abs(e.x - b.x) <= 14 + (er > 7 ? 3 : 0));
       if (hitBook){
         if (e.kind === 'boss'){ e.mode = 'return'; e.y = -12; } else e.dead = true;
         d5HurtBook(hitBook);
@@ -220,8 +220,8 @@ export function d5Update(dt){
       }
     }
     if (sp.dead) continue;
-    if (sp.y >= D5_BOOK_Y - 2 && sp.y <= D5_BOOK_Y + 9){
-      const hitBook = D5.books.find(b => b.alive && Math.abs(sp.x - b.x) <= 13);
+    if (sp.y >= D5_BOOK_Y - 8 && sp.y <= D5_BOOK_Y + 8){
+      const hitBook = D5.books.find(b => b.alive && Math.abs(sp.x - b.x) <= 14);
       if (hitBook){ sp.dead = true; d5HurtBook(hitBook); continue; }
     }
     if (Math.abs(sp.x - D5.x) <= 8 && Math.abs(sp.y - py) <= 11){

@@ -106,11 +106,12 @@ function resolveAudioSrc(src){
     return audioBlobCache[src];
   } catch { return dataUri; }
 }
-export function coolPlayTrack(lvl){
+export function coolPlayTrack(lvl, force = false){
   if (LEVEL === 3) return;
+  if (force && COOL.playingLv > 0) return;
   const maxLv = getMaxAuraUnlocked();
-  if (lvl > maxLv) return;
-  if (COOL.playingLv === lvl && (COOL.mode === 'yt' || COOL.mode === 'mp3')){
+  if (!force && lvl > maxLv) return;
+  if (!force && COOL.playingLv === lvl && (COOL.mode === 'yt' || COOL.mode === 'mp3')){
     coolStop(); closeMusicMenu(); return;
   }
   const tr = AURA_TRACKS.find(t => t.lvl === lvl); if (!tr) return;

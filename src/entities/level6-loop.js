@@ -7,7 +7,7 @@ import { LEVEL, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
 import { $, fr, store } from '../engine/utils.js';
 import { float, updateFloats } from './level1-effects.js';
-import { p6Reset, p6StartRound } from './level6-cups.js';
+import { p6EnterDarkLibrary, p6Reset, p6Rounds, p6StartRound } from './level6-cups.js';
 import { G, P6 } from './state.js';
 import { cv } from '../render/canvas.js';
 import { banner } from '../render/ui/hud-l1.js';
@@ -17,14 +17,15 @@ import { starsHTML } from '../render/ui/icons.js';
 export function p6AdvanceAfterReveal(){
   if (P6.phase !== 'reveal') return;
   if (P6.lastResult === 'win'){
-    if (P6.round + 1 >= P6_ROUNDS.length){
+    if (P6.round + 1 >= p6Rounds().length){
       p6End(true);
     } else {
       p6StartRound(P6.round + 1, true);
     }
   } else {
     if (P6.lives <= 0){
-      p6End(false);
+      if (!P6.darkOral) p6EnterDarkLibrary();
+      else p6End(false);
     } else {
       p6StartRound(P6.round, true);
     }
@@ -80,20 +81,24 @@ export function p6End(win){
   p6Hud();
   $('endCote').textContent = 'N6 · PRO'; $('endEyebrow').textContent = 'Procès-verbal de la Commission';
   $('endSecret').hidden = !win;
-  $('endTitle').textContent = fr(win ? 'Promotion suprême accordée !' : 'Oral ajourné sine die…');
+  const rounds = p6Rounds();
+  $('endTitle').textContent = fr(win ? (P6.darkOral ? 'Promotion occulte accordée !' : 'Promotion suprême accordée !') : 'Oral ajourné sine die…');
   $('endStars').innerHTML = starsHTML(stars);
   $('endMsg').textContent = fr(win
-    ? [
-      '',
-      `Promue « ${P6.grade.rank} » ! Malgré quelques pièges de concours, vous avez convaincu le jury.`,
-      `Solide maîtrise des finances locales, des marchés publics et des bibliothèques ! Vous voilà « ${P6.grade.rank} ».`,
-      `Sans-faute magistral à l’oral de concours ! Le Président s’incline et vous nomme « ${P6.grade.rank} » !`
-    ][stars]
-    : `Le jury a levé la séance à l’échelon ${P6.round + 1} (${P6_ROUNDS[P6.round].tag}). Vous conservez votre grade : « ${P6.grade.rank} ».`);
+    ? (P6.darkOral
+      ? `Sauvée par la Dark Library ! Votre culture en littérature et cinéma d’horreur a conquis le jury : vous voilà « ${P6.grade.rank} » !`
+      : [
+        '',
+        `Promue « ${P6.grade.rank} » ! Malgré quelques pièges de concours, vous avez convaincu le jury.`,
+        `Solide maîtrise des finances locales, des marchés publics et des bibliothèques ! Vous voilà « ${P6.grade.rank} ».`,
+        `Sans-faute magistral à l’oral de concours ! Le Président s’incline et vous nomme « ${P6.grade.rank} » !`
+      ][stars])
+    : `Le jury a levé la séance à l’échelon ${P6.round + 1} (${rounds[P6.round].tag}). Vous conservez votre grade : « ${P6.grade.rank} ».`);
   const st = [
     ['Score', P6.score.toLocaleString('fr-FR') + (record && P6.score ? ' · record' : '')],
     ['Grade atteint', P6.grade.rank],
-    ['Échelons validés', `${P6.promoted} / ${P6_ROUNDS.length}`],
+    ['Registre final', P6.darkOral ? '🌙 Dark Library (Horreur)' : 'Oral FPT classique'],
+    ['Échelons validés', `${P6.promoted} / ${rounds.length}`],
     ['Erreurs d’oral', P6.mistakes],
     ['Recours restants', `${P6.lives} / ${P6_LIVES}`],
     ['Meilleure série', P6.bestStreak]
@@ -101,11 +106,11 @@ export function p6End(win){
   $('endStats').innerHTML = st.map(([k, v]) => `<div><dt>${fr(k)}</dt><dd>${fr(String(v))}</dd></div>`).join('');
   const g = $('endGoal'); g.className = 'goal ' + (win ? 'ok' : 'ko');
   g.textContent = fr(win
-    ? `Objectif rempli : les 5 échelons validés à l’oral avec ${P6.mistakes} erreur${P6.mistakes > 1 ? 's' : ''}.`
-    : `Objectif manqué : ${P6.promoted} / ${P6_ROUNDS.length} échelons validés avant l’épuisement des recours.`);
+    ? `Objectif rempli : les 5 échelons validés${P6.darkOral ? ' (en mode Dark Library)' : ''} avec ${P6.mistakes} erreur${P6.mistakes > 1 ? 's' : ''}.`
+    : `Objectif manqué : ${P6.promoted} / ${rounds.length} échelons validés avant l’épuisement des recours.`);
   $('endNext').innerHTML = fr(win ? 'Fin de la campagne (6 niveaux). Merci d’avoir joué !' : 'C’est le dernier niveau du jeu : retentez l’oral devant la Commission !');
   $('btnNext').hidden = true;
-  banner(win ? 'Archiviste-Plénipotentiaire !' : 'Oral ajourné…');
+  banner(win ? (P6.darkOral ? '🌙 Archiviste de R’lyeh !' : 'Archiviste-Plénipotentiaire !') : 'Oral ajourné…');
   SFX.end();
   setTimeout(() => { if (G.state === 'end' && LEVEL === 6) show('ovEnd'); }, 1200);
 }

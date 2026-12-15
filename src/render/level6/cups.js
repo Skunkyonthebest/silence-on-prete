@@ -50,8 +50,8 @@ export function drawJuryTable6(){
   const dx = 160, dy = 110;
   R(ctx, 'rgba(3,16,8,.46)', dx - 34, dy + 11, 68, 4);
   R(ctx, '#160a0c', dx - 34, dy - 11, 68, 23);
-  R(ctx, '#5c1828', dx - 33, dy - 10, 66, 21);
-  R(ctx, '#f4c848', dx - 33, dy - 10, 66, 1);
+  R(ctx, P6.darkOral ? '#34124a' : '#5c1828', dx - 33, dy - 10, 66, 21);
+  R(ctx, P6.darkOral ? '#d88cff' : '#f4c848', dx - 33, dy - 10, 66, 1);
   R(ctx, '#fbf2db', dx - 30, dy - 8, 29, 17);
   R(ctx, '#f0e2c0', dx + 1, dy - 8, 29, 17);
   R(ctx, '#8c7656', dx - 1, dy - 8, 2, 17);
@@ -59,11 +59,17 @@ export function drawJuryTable6(){
     R(ctx, '#8e7a5e', dx - 26, dy - 4 + i * 3, 21, 1);
     R(ctx, '#8e7a5e', dx + 5, dy - 4 + i * 3, i === 3 ? 14 : 21, 1);
   }
-  const catShort = P6.q ? (P6.q.cat.startsWith('Finances') ? 'FINANCES' : P6.q.cat.startsWith('Monde') ? 'BIBLIOTHÈQUES' : 'MARCHÉS') : 'ORAL';
-  R(ctx, '#1a0a10', dx - 28, dy - 17, 56, 8);
-  R(ctx, '#3e1222', dx - 27, dy - 16, 54, 6);
-  R(ctx, '#f4c848', dx - 27, dy - 16, 54, 1);
-  T(ctx, catShort, dx, dy - 12.6, 3.8, '#ffe68a', 'center', null, '700');
+  const catShort = P6.q ? (
+    P6.q.cat.startsWith('Finances') ? 'FINANCES'
+    : P6.q.cat.startsWith('Monde') ? 'BIBLIOTHÈQUES'
+    : P6.q.cat.startsWith('Marchés') ? 'MARCHÉS'
+    : P6.q.cat.startsWith('Littérature') ? 'LITT. HORREUR'
+    : 'CINÉ HORREUR'
+  ) : 'ORAL';
+  R(ctx, '#1a0a10', dx - 30, dy - 17, 60, 8);
+  R(ctx, P6.darkOral ? '#2b0f3e' : '#3e1222', dx - 29, dy - 16, 58, 6);
+  R(ctx, P6.darkOral ? '#d88cff' : '#f4c848', dx - 29, dy - 16, 58, 1);
+  T(ctx, catShort, dx, dy - 12.6, 3.6, P6.darkOral ? '#f2d4ff' : '#ffe68a', 'center', null, '700');
 
   // 4. Les 5 emplacements de Sceaux d'Or (un par échelon) alignés devant le dossier
   for (let i = 0; i < P6_ROUNDS.length; i++){

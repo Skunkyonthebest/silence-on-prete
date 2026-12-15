@@ -8,7 +8,7 @@ import { $, fr, hhmm, mmss } from '../../engine/utils.js';
 import { mult } from '../../entities/level1-desk.js';
 import { kMult } from '../../entities/level2-kids.js';
 import { mMult, mRenderBubbles } from '../../entities/level4-meeting.js';
-import { p6PickSlot } from '../../entities/level6-cups.js';
+import { p6PickSlot, p6Rounds } from '../../entities/level6-cups.js';
 import { p6AdvanceAfterReveal } from '../../entities/level6-loop.js';
 import { D5, G, HC, K, M, P6, Q } from '../../entities/state.js';
 import { setT, setW } from './hud-l1.js';
@@ -113,17 +113,17 @@ export function d5Hud(){
   updateAuraHud();
 }
 export function p6SyncUI(){
-  const spec = P6_ROUNDS[P6.round] || P6_ROUNDS[0];
+  const rounds = p6Rounds();
   setT('p6GradeIdx', fr(P6.grade.indice));
   setT('p6GradeName', fr(P6.grade.rank));
   setT('p6GradePerk', fr(P6.grade.perk));
   // Échelle des 5 promotions
   const lad = $('p6Ladder');
   if (lad){
-    const key = `${P6.round}|${P6.promoted}`;
+    const key = `${P6.round}|${P6.promoted}|${P6.darkOral ? 1 : 0}`;
     if (HC.p6lad !== key){
       HC.p6lad = key;
-      lad.innerHTML = P6_ROUNDS.map((r, i) => {
+      lad.innerHTML = rounds.map((r, i) => {
         const cls = i < P6.promoted ? 'done' : i === P6.round ? 'cur' : 'todo';
         return `<div class="p6step ${cls}" title="${fr(r.rank)}"><b>${i < P6.promoted ? '✓ ' : ''}Éch. ${i + 1}</b><small>${fr(r.short)}</small></div>`;
       }).join('');
@@ -134,7 +134,7 @@ export function p6SyncUI(){
   if (box && P6.choices){
     const canPick = P6.phase === 'pick' && G.state === 'play';
     const elimSig = P6.choices.map(c => c.eliminated ? '1' : '0').join('');
-    const bKey = `${P6.round}|${P6.attempts}|${P6.phase}|${P6.pickedIdx}|${elimSig}|${P6.lives}`;
+    const bKey = `${P6.round}|${P6.attempts}|${P6.phase}|${P6.pickedIdx}|${elimSig}|${P6.lives}|${P6.darkOral ? 1 : 0}`;
     if (HC.p6btns !== bKey){
       HC.p6btns = bKey;
       box.innerHTML = '';
@@ -160,8 +160,10 @@ export function p6SyncUI(){
         nextBtn.className = 'btn primary p6next-btn';
         nextBtn.textContent = fr(
           P6.lastResult === 'win'
-            ? (P6.round + 1 >= P6_ROUNDS.length ? 'Recevoir le titre suprême →' : 'Échelon suivant →')
-            : (P6.lives <= 0 ? 'Voir le procès-verbal →' : 'Nouvelle question pour cet échelon →')
+            ? (P6.round + 1 >= rounds.length ? 'Recevoir le titre suprême →' : 'Échelon suivant →')
+            : (P6.lives <= 0
+              ? (!P6.darkOral ? '🌙 Basculer en mode Dark Library →' : 'Voir le procès-verbal →')
+              : 'Nouvelle question pour cet échelon →')
         );
         nextBtn.addEventListener('click', () => p6AdvanceAfterReveal());
         box.appendChild(nextBtn);
@@ -170,10 +172,11 @@ export function p6SyncUI(){
   }
 }
 export function p6Hud(){
-  const spec = P6_ROUNDS[P6.round] || P6_ROUNDS[0];
-  setT('hTime', `${P6.round + 1} / ${P6_ROUNDS.length}`);
+  const rounds = p6Rounds();
+  const spec = rounds[P6.round] || rounds[0];
+  setT('hTime', `${P6.round + 1} / ${rounds.length}`);
   setT('hScore', P6.score.toLocaleString('fr-FR'));
-  setT('p6CupsN', `Échelon ${P6.round + 1} / ${P6_ROUNDS.length}`);
+  setT('p6CupsN', `Échelon ${P6.round + 1} / ${rounds.length}`);
   const mult = 1 + Math.min(1.5, Math.max(0, P6.streak - 1) * .25);
   setT('hCombo', '×' + mult.toFixed(1).replace('.', ','));
   const hEl = $('p6Hearts');
@@ -182,11 +185,11 @@ export function p6Hud(){
     hEl.innerHTML = heartsHTML(Math.max(0, P6.lives || 0), P6_LIVES);
   }
   const cat = P6.q ? P6.q.cat : 'Oral de concours';
-  const phaseTxt = P6.phase === 'pick' ? cat : (P6.lastResult === 'win' ? 'Bonne réponse !' : 'Recours consommé');
-  setT('p6Lbl', fr(`Échelon ${P6.round + 1} / ${P6_ROUNDS.length} · ${spec.tag} — ${phaseTxt}`));
+  const phaseTxt = P6.phase === 'pick' ? cat : (P6.lastResult === 'win' ? 'Bonne réponse !' : (!P6.darkOral && P6.lives <= 0 ? '🌙 Dark Library' : 'Recours consommé'));
+  setT('p6Lbl', fr(`${P6.darkOral ? '🌙 ' : ''}Échelon ${P6.round + 1} / ${rounds.length} · ${spec.tag} — ${phaseTxt}`));
   const bar = $('p6Bar');
-  if (bar) bar.style.width = Math.round((P6.promoted / P6_ROUNDS.length) * 100) + '%';
-  setT('p6State', fr(cat));
+  if (bar) bar.style.width = Math.round((P6.promoted / rounds.length) * 100) + '%';
+  setT('p6State', fr((P6.darkOral ? '🌙 ' : '') + cat));
   setT('p6Speech', fr(P6.speech || ''));
   const ph = $('p6Hint');
   if (ph && (HC.p6hint !== P6.hint || HC.p6hcls !== P6.hintCls)){

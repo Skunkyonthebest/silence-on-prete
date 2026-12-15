@@ -1,7 +1,7 @@
 /* =========================================================
    Réglages du niveau 1
    ========================================================= */
-export const W = 320, H = 160, H1 = 192, Y1_OFF = 16, H4 = 200, H5 = 240;
+export const W = 320, H = 160, H1 = 192, Y1_OFF = 16, H4 = 200, H5 = 312;
 export const DESK_X = 190, LANE = 146, EXIT = 156, GAP = 18, MAXQ = 6;
 export const DAY = 180;                     // durée réelle de la matinée (s)
 export const OPEN = 9 * 60, CLOSE = 12 * 60 + 30;

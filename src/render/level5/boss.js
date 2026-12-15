@@ -11,20 +11,20 @@ export function drawPsycheBg5(){
   const t = RM ? 0 : G.clk;
   // Bandes spectrales douces sur les murs de la crypte sans gêner la lisibilité
   ctx.save();
-  for (let i = 0; i < 7; i++){
-    const y = (i * 30 + t * 16) % 210;
-    const hue = Math.round((i * 52 + t * 55) % 360);
+  for (let i = 0; i < 8; i++){
+    const y = (i * 35 + t * 18) % 280;
+    const hue = Math.round((i * 46 + t * 55) % 360);
     ctx.fillStyle = `hsla(${hue}, 82%, 55%, 0.10)`;
-    ctx.fillRect(0, y * S, W * S, 16 * S);
+    ctx.fillRect(0, y * S, W * S, 18 * S);
   }
   const gx = (160 + Math.sin(t * 1.1) * 58) * S;
-  const gy = (96 + Math.cos(t * 0.9) * 32) * S;
-  const rg = ctx.createRadialGradient(gx, gy, 4 * S, gx, gy, 130 * S);
+  const gy = (130 + Math.cos(t * 0.9) * 42) * S;
+  const rg = ctx.createRadialGradient(gx, gy, 4 * S, gx, gy, 150 * S);
   rg.addColorStop(0, `hsla(${Math.round((t * 70) % 360)}, 90%, 62%, 0.16)`);
   rg.addColorStop(0.55, `hsla(${Math.round((t * 70 + 140) % 360)}, 85%, 52%, 0.08)`);
   rg.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = rg;
-  ctx.fillRect(0, 0, W * S, 210 * S);
+  ctx.fillRect(0, 0, W * S, 280 * S);
   ctx.restore();
 }
 
@@ -33,16 +33,16 @@ export function drawPsycheTint5(){
   const h1 = Math.round((t * 80) % 360);
   const h2 = Math.round((t * 80 + 180) % 360);
   ctx.save();
-  const vg = ctx.createRadialGradient(W * S * .5, H5 * S * .5, H5 * S * .32, W * S * .5, H5 * S * .5, W * S * .72);
+  const vg = ctx.createRadialGradient(W * S * .5, H5 * S * .5, H5 * S * .32, W * S * .5, H5 * S * .5, W * S * .78);
   vg.addColorStop(0, 'rgba(0,0,0,0)');
   vg.addColorStop(0.7, `hsla(${h1}, 85%, 52%, 0.08)`);
   vg.addColorStop(1, `hsla(${h2}, 85%, 45%, 0.22)`);
   ctx.fillStyle = vg;
   ctx.fillRect(0, 0, W * S, H5 * S);
   if (!RM){
-    for (let i = 0; i < 10; i++){
+    for (let i = 0; i < 12; i++){
       const px = (i * 41 + Math.sin(t * 1.7 + i) * 18 + W) % W;
-      const py = (i * 23 + t * 20) % 200;
+      const py = (i * 25 + t * 22) % 270;
       const hue = (h1 + i * 45) % 360;
       R(ctx, `hsla(${hue}, 95%, 72%, 0.55)`, px, py, 2, 1);
     }

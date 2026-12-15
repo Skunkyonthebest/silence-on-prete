@@ -51,13 +51,13 @@ export function d5SpawnWave(idx){
       diveT: 0, tx: 160, sporeCd: 1.2, hitT: 0, phase: 0
     });
   }
-  const startY = spec.boss ? 42 : 22;
+  const startY = spec.boss ? 48 : 26;
   spec.rows.forEach((row, rIdx) => {
     const n = row.length, span = Math.min(228, (n - 1) * 34);
     const x0 = 160 - span / 2;
     row.forEach((kind, cIdx) => {
       const fx = n === 1 ? 160 : x0 + (span * cIdx) / (n - 1);
-      const fy = startY + rIdx * 18;
+      const fy = startY + rIdx * 20;
       const hp = kind === 'lsd' ? 4 : (kind === 'amanita' || kind === 'mexican') ? 3 : kind === 'psilocybe' ? 2 : 1;
       const side = (cIdx % 2 === 0 ? -1 : 1);
       D5.enemies.push({

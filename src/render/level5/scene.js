@@ -29,14 +29,14 @@ export function d5Render(){
 
   // 0. Faisceau de clair de lune filtrant par le vitrail central
   ctx.save();
-  const mg = ctx.createLinearGradient(160 * S, 36 * S, 160 * S, 204 * S);
+  const mg = ctx.createLinearGradient(160 * S, 36 * S, 160 * S, 276 * S);
   mg.addColorStop(0, 'rgba(130,176,245,.15)');
   mg.addColorStop(.55, 'rgba(110,158,230,.05)');
   mg.addColorStop(1, 'rgba(100,145,220,0)');
   ctx.fillStyle = mg;
   ctx.beginPath();
   ctx.moveTo(148 * S, 38 * S); ctx.lineTo(172 * S, 38 * S);
-  ctx.lineTo(212 * S, 204 * S); ctx.lineTo(108 * S, 204 * S);
+  ctx.lineTo(222 * S, 276 * S); ctx.lineTo(98 * S, 276 * S);
   ctx.closePath(); ctx.fill();
   ctx.restore();
 
@@ -68,32 +68,32 @@ export function d5Render(){
         R(ctx, 'rgba(170,228,255,.75)', dr.x, dr.y0, 1, 1);
       } else if (cyc < 1.35){
         const p = (cyc - .35) / 1.0;
-        const dy = dr.y0 + p * p * (204 - dr.y0);
+        const dy = dr.y0 + p * p * (276 - dr.y0);
         R(ctx, 'rgba(150,218,248,.68)', dr.x, dy, 1, 2);
       } else if (cyc < 1.54){
-        R(ctx, 'rgba(175,232,255,.52)', dr.x - 2, 204, 1, 1);
-        R(ctx, 'rgba(175,232,255,.52)', dr.x + 2, 204, 1, 1);
+        R(ctx, 'rgba(175,232,255,.52)', dr.x - 2, 276, 1, 1);
+        R(ctx, 'rgba(175,232,255,.52)', dr.x + 2, 276, 1, 1);
       }
     }
   }
 
   // 3. Poussières flottantes dorées / lunaires en suspension
-  for (let i = 0; i < 24; i++){
-    const px = ((i * 47 + G.clk * 7) % W), py = 18 + ((i * 29 + Math.sin(G.clk + i) * 4) % 180);
+  for (let i = 0; i < 28; i++){
+    const px = ((i * 47 + G.clk * 7) % W), py = 18 + ((i * 31 + Math.sin(G.clk + i) * 4) % 248);
     const warm = D5_TORCHES.some(tc => Math.abs(tc.x - px) < 30 && Math.abs(tc.y - py) < 30);
     R(ctx, warm ? 'rgba(255,226,146,.42)' : 'rgba(176,214,242,.20)', px, py, 1, 1);
   }
 
   // 4. Brume rampante douce au ras des dalles de la crypte
   { const mOff = RM ? 0 : (G.clk * 7) % 80;
-    const mg2 = ctx.createLinearGradient(0, 194 * S, 0, 208 * S);
+    const mg2 = ctx.createLinearGradient(0, 266 * S, 0, 280 * S);
     mg2.addColorStop(0, 'rgba(140,185,205,0)');
     mg2.addColorStop(.55, 'rgba(135,180,198,.09)');
     mg2.addColorStop(1, 'rgba(120,165,185,.02)');
-    ctx.fillStyle = mg2; ctx.fillRect(0, 194 * S, W * S, 14 * S);
+    ctx.fillStyle = mg2; ctx.fillRect(0, 266 * S, W * S, 14 * S);
     for (let mx = -80; mx < W + 80; mx += 80){
-      R(ctx, 'rgba(165,205,225,.05)', mx + mOff, 200, 48, 4);
-      R(ctx, 'rgba(135,185,185,.045)', mx - mOff * .7 + 26, 203, 54, 3);
+      R(ctx, 'rgba(165,205,225,.05)', mx + mOff, 272, 48, 4);
+      R(ctx, 'rgba(135,185,185,.045)', mx - mOff * .7 + 26, 275, 54, 3);
     }
   }
 
@@ -175,7 +175,7 @@ export function d5Render(){
   if (boss) drawBossBar5(boss);
   if (D5.bannerT > 0){
     const a = clamp(D5.bannerT, 0, 1);
-    T(ctx, D5_WAVES[D5.wave].title, 160, 82, 6, `rgba(255,244,210,${a.toFixed(2)})`, 'center', P.ink, '700');
+    T(ctx, D5_WAVES[D5.wave].title, 160, 148, 6, `rgba(255,244,210,${a.toFixed(2)})`, 'center', P.ink, '700');
   }
   sqRenderOverlay();
   drawFloats();

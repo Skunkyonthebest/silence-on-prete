@@ -2,14 +2,13 @@ import { H, W } from '../../data/level1-config.js';
 import { drawAuraPixels, getAuraInfo } from '../../engine/aura.js';
 import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
-import { RM, clamp, rnd } from '../../engine/utils.js';
-import { p6SlotX } from '../../entities/level6-cups.js';
+import { RM, rnd } from '../../engine/utils.js';
 import { G, P6 } from '../../entities/state.js';
 import { R, T, bg6C, ctx } from '../canvas.js';
 import { drawHeroine } from '../level1/characters.js';
 import { drawFloats } from '../level1/scene.js';
 import { p6Glow } from './bg-commission.js';
-import { drawAtmosphere6, drawCup6 } from './cups.js';
+import { drawAtmosphere6, drawJuryTable6 } from './cups.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function p6Render(){
@@ -98,7 +97,7 @@ export function p6Render(){
     R(ctx, '#c88820', px - 7, py - 34 + bob, 6, 5); R(ctx, '#c88820', px + 1, py - 34 + bob, 6, 5);
     R(ctx, '#f4c848', px - 7, py - 34 + bob, 6, 1); R(ctx, '#f4c848', px + 1, py - 34 + bob, 6, 1);
     R(ctx, '#fffef8', px - 6, py - 33 + bob, 4, 3); R(ctx, '#fffef8', px + 2, py - 33 + bob, 4, 3);
-    const look = P6.phase === 'pick' && P6.hoverSlot >= 0 ? Math.sign(p6SlotX(P6.hoverSlot, P6.cups.length) - px) : 0;
+    const look = P6.presMood === 'smug' ? -1 : 0;
     if (blink){
       R(ctx, '#8c6448', px - 6, py - 32 + bob, 4, 1); R(ctx, '#8c6448', px + 2, py - 32 + bob, 4, 1);
     } else {
@@ -108,23 +107,19 @@ export function p6Render(){
     if (!RM && (P6.presMood === 'smug' || Math.sin(G.clk * 3.5) > .82)){
       R(ctx, '#ffffff', px + 2, py - 33 + bob, 2, 1); R(ctx, '#fff8b0', px + 5, py - 34 + bob, 1, 1);
     }
-    // Moustache impériale sculptée en croc (plus lisible, fini l'effet « sourire blanc »)
+    // Moustache impériale sculptée en croc
     R(ctx, '#16080c', px - 9, py - 29 + bob, 2, 2); R(ctx, '#16080c', px + 7, py - 29 + bob, 2, 2);
     R(ctx, '#16080c', px - 8, py - 28 + bob, 16, 4);
     R(ctx, '#b8b2a8', px - 7, py - 26 + bob, 14, 2);
     R(ctx, '#ded8ce', px - 7, py - 27 + bob, 14, 2);
     R(ctx, '#fffcf4', px - 6, py - 28 + bob, 5, 2); R(ctx, '#fffcf4', px + 1, py - 28 + bob, 5, 2);
     R(ctx, '#ded8ce', px - 9, py - 28 + bob, 2, 1); R(ctx, '#ded8ce', px + 7, py - 28 + bob, 2, 1);
-    R(ctx, '#9a948a', px, py - 26 + bob, 1, 2); // raie centrale de la moustache
+    R(ctx, '#9a948a', px, py - 26 + bob, 1, 2);
     if (P6.presMood === 'happy') R(ctx, '#c83448', px - 2, py - 24 + bob, 4, 2);
 
-    // Mains gantées de blanc du croupier (avec manchettes bordeaux & boutons dorés)
+    // Mains gantées de blanc du Président (applaudit si bonne réponse)
     let lx = px - 22, ly = py - 2, rx = px + 22, ry = py - 2;
-    if (P6.phase === 'shuffle' && P6.activeSwaps.length){
-      const sw = P6.activeSwaps[0];
-      lx = clamp((sw.a.x * .62 + px * .38), 54, 266); ly = py - 1 + Math.round(Math.sin(G.clk * 22) * 2);
-      rx = clamp((sw.b.x * .62 + px * .38), 54, 266); ry = py - 1 - Math.round(Math.sin(G.clk * 22) * 2);
-    } else if (P6.phase === 'reveal' && P6.lastResult === 'win'){
+    if (P6.phase === 'reveal' && P6.lastResult === 'win'){
       ly = py - 14 + Math.round(Math.sin(G.clk * 14) * 2);
       ry = py - 14 - Math.round(Math.sin(G.clk * 14) * 2);
     }
@@ -135,36 +130,23 @@ export function p6Render(){
     }
   }
 
-  // 3. Rayons dorés de victoire Mega Drive derrière le gobelet gagnant
-  if (P6.phase === 'reveal' && P6.lastResult === 'win' && P6.pickedCup){
-    const wx = P6.pickedCup.x, wy = P6.pickedCup.y - 6;
-    p6Glow(wx, wy, 32, 'rgba(255,232,126,.34)', 'rgba(255,196,64,.10)');
+  // 3. Rayons dorés de victoire lors d'une promotion accordée
+  if (P6.phase === 'reveal' && P6.lastResult === 'win'){
+    const wx = 160, wy = 112;
+    p6Glow(wx, wy, 42, 'rgba(255,232,126,.34)', 'rgba(255,196,64,.10)');
     ctx.save();
     ctx.translate(wx * S, wy * S);
     ctx.rotate(RM ? 0 : G.clk * 1.4);
-    ctx.fillStyle = 'rgba(255,236,130,.24)';
+    ctx.fillStyle = 'rgba(255,236,130,.22)';
     for (let i = 0; i < 8; i++){
       ctx.rotate(Math.PI / 4);
-      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-4 * S, -34 * S); ctx.lineTo(4 * S, -34 * S); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-4 * S, -40 * S); ctx.lineTo(4 * S, -40 * S); ctx.closePath(); ctx.fill();
     }
     ctx.restore();
   }
 
-  // 4. Les gobelets 16-bit (triés par Y pour une profondeur 2.5D impeccable)
-  const ordered = [...P6.cups].sort((a, b) => a.y - b.y);
-  const isPick = P6.phase === 'pick' && G.state === 'play';
-  for (const c of ordered){
-    drawCup6(c, isPick && c.slot === P6.hoverSlot, isPick);
-  }
-
-  // Flèche « ▼ SCEAU » façon borne arcade pendant la révélation initiale
-  if (P6.phase === 'show'){
-    const sc = P6.cups.find(c => c.hasSeal);
-    if (sc){
-      const bob = RM ? 0 : Math.round(Math.sin(G.clk * 9) * 2);
-      T(ctx, '▼ SCEAU', sc.x, sc.y - sc.lift - 35 + bob, 5.4, '#fff290', 'center', '#16060c', '700');
-    }
-  }
+  // 4. Table d'oral de concours (codes CGCT, marteau, dossier ouvert, 5 Sceaux d'Or)
+  drawJuryTable6();
 
   // 5. Notre héroïne au premier plan gauche + Aura scintillante
   { const hx = 22, hy = 154;

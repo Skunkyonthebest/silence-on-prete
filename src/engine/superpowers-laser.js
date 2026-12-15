@@ -134,13 +134,19 @@ export function fireLaserPower(){
     return;
   }
   if (LEVEL === 6){
-    const winCup = P6.cups && P6.cups.find(c => c.hasSeal);
-    const targets = winCup ? [[winCup.x, winCup.y - 10]] : [[160, 118]];
-    SQ.beam = { t: .55, dur: .55, from: [[157, 46], [163, 46]], targets };
+    SQ.beam = { t: .55, dur: .55, from: [[157, 46], [163, 46]], targets: [[160, 110]] };
     SQ.xrayT = 3.2;
     SQ.laserCd = laserNightCd();
     sqSfxLaser();
-    float('VISION RAYONS X !', 160, 68, '#ff5c72', 6);
+    if (P6.phase === 'pick' && P6.choices){
+      const wrongs = P6.choices.filter(c => !c.ok && !c.eliminated);
+      for (let i = 0; i < Math.min(2, wrongs.length); i++) wrongs[i].eliminated = true;
+      const box = document.getElementById('p6CupBtns');
+      if (box) box.querySelectorAll('.p6ans-btn').forEach((btn, i) => {
+        if (P6.choices[i] && P6.choices[i].eliminated){ btn.classList.add('elim'); btn.disabled = true; }
+      });
+    }
+    float('RAYONS X · 2 PIÈGES ÉLIMINÉS !', 160, 68, '#ff5c72', 5.4);
     sqSyncUI();
   }
 }

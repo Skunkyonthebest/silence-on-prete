@@ -55,15 +55,16 @@ export function sqUpdateAnimals(dt){
   if (LEVEL === 3 && typeof Q !== 'undefined' && Q.rats){
     for (const r of Q.rats) if (!r.ally) r.ally = true;
   }
-  // Niveau 6 : Pluton flaire le Sceau d'Or au début de chaque phase de choix
-  if (LEVEL === 6 && typeof P6 !== 'undefined' && P6.phase === 'pick'){
+  // Niveau 6 : Pluton souffle la bonne réponse au début de chaque question
+  if (LEVEL === 6 && typeof P6 !== 'undefined' && P6.phase === 'pick' && P6.choices){
     const key = P6.round * 100 + P6.attempts;
     if (SQ.p6HintRound !== key){
       SQ.p6HintRound = key;
       SQ.p6PawT = 2.4;
       P6.catPurr = 1.6;
+      const good = P6.choices.find(c => c.ok);
       try { SFX.meow('happy'); } catch {}
-      float('Pluton flaire le Sceau ! 🐾', 160, 66, '#ffe680', 5.2);
+      float(`Pluton miaule : réponse ${good ? good.letter : '?'} ! 🐾`, 160, 66, '#ffe680', 5.0);
     }
   }
   if (SQ.allyRaven) return;

@@ -148,10 +148,10 @@ export function initKeyInput() {
     if (LEVEL === 6){
       if (G.state === 'play'){
         if (k === 'p' || k === 'Escape'){ e.preventDefault(); pause(); }
-        else if (k >= '1' && k <= '6' && k.length === 1){
-          const idx = +k - 1;
-          if (P6.phase === 'pick' && idx < P6.cups.length){ e.preventDefault(); p6PickSlot(idx); }
-        } else if ((k === ' ' || k === 'Enter') && P6.phase === 'reveal' && P6.phaseT < 1.35){
+        else if (P6.phase === 'pick' && k.length === 1 && ((k >= '1' && k <= '4') || 'abcd'.includes(k.toLowerCase()))){
+          const idx = k >= '1' && k <= '4' ? +k - 1 : 'abcd'.indexOf(k.toLowerCase());
+          if (P6.choices && idx < P6.choices.length){ e.preventDefault(); p6PickSlot(idx); }
+        } else if ((k === ' ' || k === 'Enter') && P6.phase === 'reveal'){
           e.preventDefault(); p6AdvanceAfterReveal();
         }
       } else if (G.state === 'pause' && (k === 'p' || k === 'Escape')){ e.preventDefault(); resume(); }

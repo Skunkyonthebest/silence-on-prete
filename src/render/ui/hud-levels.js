@@ -9,6 +9,7 @@ import { mult } from '../../entities/level1-desk.js';
 import { kMult } from '../../entities/level2-kids.js';
 import { mMult, mRenderBubbles } from '../../entities/level4-meeting.js';
 import { p6PickSlot } from '../../entities/level6-cups.js';
+import { p6AdvanceAfterReveal } from '../../entities/level6-loop.js';
 import { D5, G, HC, K, M, P6, Q } from '../../entities/state.js';
 import { setT, setW } from './hud-l1.js';
 import { heartsHTML } from './icons.js';
@@ -124,28 +125,46 @@ export function p6SyncUI(){
       HC.p6lad = key;
       lad.innerHTML = P6_ROUNDS.map((r, i) => {
         const cls = i < P6.promoted ? 'done' : i === P6.round ? 'cur' : 'todo';
-        return `<div class="p6step ${cls}" title="${fr(r.rank)}"><b>${i < P6.promoted ? '✓ ' : ''}${r.cups} gob.</b><small>${fr(r.short)}</small></div>`;
+        return `<div class="p6step ${cls}" title="${fr(r.rank)}"><b>${i < P6.promoted ? '✓ ' : ''}Éch. ${i + 1}</b><small>${fr(r.short)}</small></div>`;
       }).join('');
     }
   }
-  // Boutons gobelets 1..N
+  // 4 propositions de réponse A–D + bouton Suivant en phase reveal
   const box = $('p6CupBtns');
-  if (box){
+  if (box && P6.choices){
     const canPick = P6.phase === 'pick' && G.state === 'play';
-    const bKey = `${spec.cups}|${canPick ? 1 : 0}`;
+    const elimSig = P6.choices.map(c => c.eliminated ? '1' : '0').join('');
+    const bKey = `${P6.round}|${P6.attempts}|${P6.phase}|${P6.pickedIdx}|${elimSig}|${P6.lives}`;
     if (HC.p6btns !== bKey){
       HC.p6btns = bKey;
       box.innerHTML = '';
-      for (let i = 0; i < spec.cups; i++){
+      P6.choices.forEach((c, i) => {
         const b = document.createElement('button');
         b.type = 'button';
-        b.className = 'p6cup-btn';
-        b.disabled = !canPick;
-        b.innerHTML = `<span class="key">${i + 1}</span><b>Gobelet ${i + 1}</b><small>${canPick ? 'Choisir' : 'Mélange…'}</small>`;
+        let cls = 'p6cup-btn p6ans-btn';
+        if (c.eliminated && P6.phase === 'pick') cls += ' elim';
+        if (P6.phase === 'reveal'){
+          if (c.ok) cls += ' ok';
+          else if (i === P6.pickedIdx) cls += ' ko';
+        }
+        b.className = cls;
+        b.disabled = !canPick || c.eliminated;
+        const badge = c.eliminated && P6.phase === 'pick' ? '<span class="p6aura-tag">Aura</span>' : '';
+        b.innerHTML = `<span class="key">${c.letter}</span><span class="p6ans-txt">${fr(c.text)}</span>${badge}`;
         b.addEventListener('click', () => p6PickSlot(i));
-        b.addEventListener('pointerenter', () => { if (P6.phase === 'pick') P6.hoverSlot = i; });
-        b.addEventListener('pointerleave', () => { if (P6.hoverSlot === i) P6.hoverSlot = -1; });
         box.appendChild(b);
+      });
+      if (P6.phase === 'reveal' && G.state === 'play'){
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn primary p6next-btn';
+        nextBtn.textContent = fr(
+          P6.lastResult === 'win'
+            ? (P6.round + 1 >= P6_ROUNDS.length ? 'Recevoir le titre suprême →' : 'Échelon suivant →')
+            : (P6.lives <= 0 ? 'Voir le procès-verbal →' : 'Nouvelle question pour cet échelon →')
+        );
+        nextBtn.addEventListener('click', () => p6AdvanceAfterReveal());
+        box.appendChild(nextBtn);
       }
     }
   }
@@ -154,7 +173,7 @@ export function p6Hud(){
   const spec = P6_ROUNDS[P6.round] || P6_ROUNDS[0];
   setT('hTime', `${P6.round + 1} / ${P6_ROUNDS.length}`);
   setT('hScore', P6.score.toLocaleString('fr-FR'));
-  setT('p6CupsN', `${spec.cups} gobelets`);
+  setT('p6CupsN', `Échelon ${P6.round + 1} / ${P6_ROUNDS.length}`);
   const mult = 1 + Math.min(1.5, Math.max(0, P6.streak - 1) * .25);
   setT('hCombo', '×' + mult.toFixed(1).replace('.', ','));
   const hEl = $('p6Hearts');
@@ -162,14 +181,12 @@ export function p6Hud(){
     HC.p6h = P6.lives;
     hEl.innerHTML = heartsHTML(Math.max(0, P6.lives || 0), P6_LIVES);
   }
-  const phaseTxt = P6.phase === 'show' || P6.phase === 'lower' ? 'Observez le Sceau'
-    : P6.phase === 'shuffle' ? 'Mélange en cours…'
-    : P6.phase === 'pick' ? 'Choisissez un gobelet !'
-    : P6.lastResult === 'win' ? 'Promotion accordée !' : 'Recours consommé';
-  setT('p6Lbl', fr(`Manche ${P6.round + 1} / ${P6_ROUNDS.length} · ${spec.tag} (${spec.cups} gobelets) — ${phaseTxt}`));
+  const cat = P6.q ? P6.q.cat : 'Oral de concours';
+  const phaseTxt = P6.phase === 'pick' ? cat : (P6.lastResult === 'win' ? 'Bonne réponse !' : 'Recours consommé');
+  setT('p6Lbl', fr(`Échelon ${P6.round + 1} / ${P6_ROUNDS.length} · ${spec.tag} — ${phaseTxt}`));
   const bar = $('p6Bar');
   if (bar) bar.style.width = Math.round((P6.promoted / P6_ROUNDS.length) * 100) + '%';
-  setT('p6State', fr(`${spec.cups} gobelets · ${spec.tag}`));
+  setT('p6State', fr(cat));
   setT('p6Speech', fr(P6.speech || ''));
   const ph = $('p6Hint');
   if (ph && (HC.p6hint !== P6.hint || HC.p6hcls !== P6.hintCls)){

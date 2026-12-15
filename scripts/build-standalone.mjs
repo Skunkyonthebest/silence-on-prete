@@ -54,6 +54,7 @@ const seedFirst = [
   'src/data/level4-config.js',
   'src/data/level5-config.js',
   'src/data/level6-config.js',
+  'src/data/level6-questions.js',
   'src/entities/state.js',
   'src/render/canvas.js',
   'src/main.js'

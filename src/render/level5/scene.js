@@ -1,4 +1,4 @@
-import { H, W } from '../../data/level1-config.js';
+import { H5, W } from '../../data/level1-config.js';
 import { D5_DRIPS, D5_PLAYER_Y, D5_TORCHES, D5_WAVES } from '../../data/level5-config.js';
 import { P } from '../../data/palette.js';
 import { S } from '../../engine/runtime.js';
@@ -14,12 +14,12 @@ import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function drawAtmosphere5(){
   // Vignettage gothique de crypte + fines scanlines 16-bit
-  const vg = ctx.createRadialGradient(W * S * .5, H * S * .46, H * S * .36, W * S * .5, H * S * .5, W * S * .66);
+  const vg = ctx.createRadialGradient(W * S * .5, H5 * S * .46, H5 * S * .36, W * S * .5, H5 * S * .5, W * S * .74);
   vg.addColorStop(0, 'rgba(0,0,0,0)');
   vg.addColorStop(1, 'rgba(4,6,12,.34)');
-  ctx.fillStyle = vg; ctx.fillRect(0, 0, W * S, H * S);
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W * S, H5 * S);
   ctx.fillStyle = 'rgba(0,0,0,.036)';
-  for (let y = 0; y < H * S; y += 2) ctx.fillRect(0, y, W * S, 1);
+  for (let y = 0; y < H5 * S; y += 2) ctx.fillRect(0, y, W * S, 1);
 }
 export function d5Render(){
   ctx.save();
@@ -29,14 +29,14 @@ export function d5Render(){
 
   // 0. Faisceau de clair de lune filtrant par le vitrail central
   ctx.save();
-  const mg = ctx.createLinearGradient(160 * S, 36 * S, 160 * S, 134 * S);
+  const mg = ctx.createLinearGradient(160 * S, 36 * S, 160 * S, 204 * S);
   mg.addColorStop(0, 'rgba(130,176,245,.15)');
   mg.addColorStop(.55, 'rgba(110,158,230,.05)');
   mg.addColorStop(1, 'rgba(100,145,220,0)');
   ctx.fillStyle = mg;
   ctx.beginPath();
   ctx.moveTo(148 * S, 38 * S); ctx.lineTo(172 * S, 38 * S);
-  ctx.lineTo(202 * S, 134 * S); ctx.lineTo(118 * S, 134 * S);
+  ctx.lineTo(212 * S, 204 * S); ctx.lineTo(108 * S, 204 * S);
   ctx.closePath(); ctx.fill();
   ctx.restore();
 
@@ -68,32 +68,32 @@ export function d5Render(){
         R(ctx, 'rgba(170,228,255,.75)', dr.x, dr.y0, 1, 1);
       } else if (cyc < 1.35){
         const p = (cyc - .35) / 1.0;
-        const dy = dr.y0 + p * p * (133 - dr.y0);
+        const dy = dr.y0 + p * p * (204 - dr.y0);
         R(ctx, 'rgba(150,218,248,.68)', dr.x, dy, 1, 2);
       } else if (cyc < 1.54){
-        R(ctx, 'rgba(175,232,255,.52)', dr.x - 2, 133, 1, 1);
-        R(ctx, 'rgba(175,232,255,.52)', dr.x + 2, 133, 1, 1);
+        R(ctx, 'rgba(175,232,255,.52)', dr.x - 2, 204, 1, 1);
+        R(ctx, 'rgba(175,232,255,.52)', dr.x + 2, 204, 1, 1);
       }
     }
   }
 
   // 3. Poussières flottantes dorées / lunaires en suspension
-  for (let i = 0; i < 20; i++){
-    const px = ((i * 47 + G.clk * 7) % W), py = 18 + ((i * 23 + Math.sin(G.clk + i) * 4) % 110);
+  for (let i = 0; i < 24; i++){
+    const px = ((i * 47 + G.clk * 7) % W), py = 18 + ((i * 29 + Math.sin(G.clk + i) * 4) % 180);
     const warm = D5_TORCHES.some(tc => Math.abs(tc.x - px) < 30 && Math.abs(tc.y - py) < 30);
     R(ctx, warm ? 'rgba(255,226,146,.42)' : 'rgba(176,214,242,.20)', px, py, 1, 1);
   }
 
   // 4. Brume rampante douce au ras des dalles de la crypte
   { const mOff = RM ? 0 : (G.clk * 7) % 80;
-    const mg2 = ctx.createLinearGradient(0, 122 * S, 0, 136 * S);
+    const mg2 = ctx.createLinearGradient(0, 194 * S, 0, 208 * S);
     mg2.addColorStop(0, 'rgba(140,185,205,0)');
     mg2.addColorStop(.55, 'rgba(135,180,198,.09)');
     mg2.addColorStop(1, 'rgba(120,165,185,.02)');
-    ctx.fillStyle = mg2; ctx.fillRect(0, 122 * S, W * S, 14 * S);
+    ctx.fillStyle = mg2; ctx.fillRect(0, 194 * S, W * S, 14 * S);
     for (let mx = -80; mx < W + 80; mx += 80){
-      R(ctx, 'rgba(165,205,225,.05)', mx + mOff, 128, 48, 4);
-      R(ctx, 'rgba(135,185,185,.045)', mx - mOff * .7 + 26, 131, 54, 3);
+      R(ctx, 'rgba(165,205,225,.05)', mx + mOff, 200, 48, 4);
+      R(ctx, 'rgba(135,185,185,.045)', mx - mOff * .7 + 26, 203, 54, 3);
     }
   }
 

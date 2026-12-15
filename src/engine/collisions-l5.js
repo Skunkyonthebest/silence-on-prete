@@ -1,4 +1,4 @@
-import { H, W } from '../data/level1-config.js';
+import { H5, W } from '../data/level1-config.js';
 import { D5_BOOK_Y, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
 import { SFX } from './audio.js';
 import { getAuraInfo } from './aura.js';
@@ -77,7 +77,7 @@ export function d5Update(dt){
       D5.hintCls = 'tip';
     }
   }
-  D5.caps = D5.caps.filter(c => !c.dead && c.y < H + 8);
+  D5.caps = D5.caps.filter(c => !c.dead && c.y < H5 + 8);
 
   // Formation Galaga & piqués des champignons
   const formOffX = Math.sin(D5.waveT * (1.15 + D5.wave * .18)) * 26;
@@ -135,12 +135,12 @@ export function d5Update(dt){
       e.x = clamp(lerp(e.x, e.tx + sway, Math.min(1, dt * 2.6)), 18, W - 18);
       if (e.kind !== 'merule'){
         e.sporeCd -= dt;
-        if (e.sporeCd <= 0 && e.y < 105){
+        if (e.sporeCd <= 0 && e.y < D5_BOOK_Y - 12){
           e.sporeCd = 1.8;
           D5.spores.push({ x: e.x, y: e.y + 6, vx: 0, vy: 92 });
         }
       }
-      if (e.y > H + 12){
+      if (e.y > H5 + 12){
         e.mode = 'return';
         e.y = -12;
         e.x = goalX;
@@ -230,7 +230,7 @@ export function d5Update(dt){
       if (G.state !== 'play') return;
     }
   }
-  D5.spores = D5.spores.filter(sp => !sp.dead && sp.y < H + 4);
+  D5.spores = D5.spores.filter(sp => !sp.dead && sp.y < H5 + 4);
 
   // Passage à la vague suivante ou victoire finale
   if (D5.enemies.length === 0){

@@ -117,6 +117,16 @@ export function initPointerInput() {
   cv.addEventListener('pointerup', () => { if (LEVEL === 5) D5_IN.ptrDown = false; });
   cv.addEventListener('pointercancel', () => { if (LEVEL === 5) D5_IN.ptrDown = false; });
   cv.addEventListener('lostpointercapture', () => { if (LEVEL === 5) D5_IN.ptrDown = false; });
+  { const gm = $('game');
+    if (gm){
+      gm.addEventListener('pointerdown', e => {
+        if (LEVEL !== 5 || G.state !== 'play' || e.target === cv || e.target.closest('button, .overlay')) return;
+        e.preventDefault(); audio(); d5UpdatePtr(e); D5_IN.ptrDown = true; d5Shoot();
+      });
+      gm.addEventListener('pointermove', e => { if (LEVEL === 5 && G.state === 'play' && D5_IN.ptrDown) d5UpdatePtr(e); });
+      for (const ev of ['pointerup', 'pointercancel']) window.addEventListener(ev, () => { if (LEVEL === 5) D5_IN.ptrDown = false; });
+    }
+  }
   { const mb = $('m4MeowBtn'); if (mb) mb.addEventListener('click', () => { if (LEVEL === 4 && G.state === 'play') mMeow('normal', 'Miaou !', true); }); }
   { const svg4 = $('m4CatSvg');
     if (svg4){

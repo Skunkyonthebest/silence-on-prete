@@ -56,7 +56,7 @@ export function d5FireLaser(alive){
   // Vise la ligne du champignon devant le spray, sinon la ligne la plus basse
   const aimed = alive.filter(e => Math.abs(e.x - D5.x) <= 22).sort((a, b) => b.y - a.y)[0];
   const target = aimed || alive.reduce((best, e) => (!best || e.y > best.y ? e : best), null);
-  const rowY = clamp(target.y, 16, 128);
+  const rowY = clamp(target.y, 16, D5_BOOK_Y - 10);
   D5.laserFx.push({ x: D5.x, y: rowY, t: 0, dur: .46 });
   D5.shake = RM ? 0 : .22;
   SFX.laser();

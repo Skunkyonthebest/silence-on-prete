@@ -17,14 +17,14 @@ export function drawBG5(g){
   const pickR = a => a[Math.floor(rng() * a.length)];
 
   // 1. Fond de grotte profonde & gradient vertical
-  R(g, '#090b12', 0, 0, W, 140);
-  R(g, '#0f131d', 0, 26, W, 110);
-  R(g, '#141926', 0, 68, W, 68);
-  R(g, '#1a2030', 0, 106, W, 30);
+  R(g, '#090b12', 0, 0, W, 206);
+  R(g, '#0f131d', 0, 36, W, 170);
+  R(g, '#141926', 0, 96, W, 110);
+  R(g, '#1a2030', 0, 154, W, 52);
 
   // 2. Maçonnerie de pierre taillée en appareil alterné sur tout le mur de la crypte
   const stones = ['#1c202e', '#212636', '#252b3d', '#191d29', '#232838'];
-  for (let row = 0; row < 15; row++){
+  for (let row = 0; row < 24; row++){
     const sy = 14 + row * 8;
     const off = (row % 2) * 9;
     for (let sx = -9 + off; sx < W; sx += 18){
@@ -39,7 +39,7 @@ export function drawBG5(g){
         R(g, '#0c0e15', fx, sy + 2, 1, 3);
         R(g, '#0c0e15', fx + 1, sy + 4, 2, 1);
       }
-      if (rng() < .16 && (row < 4 || row > 10)){        // mousse humide souterraine
+      if (rng() < .16 && (row < 4 || row > 18)){        // mousse humide souterraine
         R(g, '#1e3c2c', sx + 2, sy + 5, 4 + Math.floor(rng() * 5), 2);
         R(g, '#305e42', sx + 3, sy + 5, 2, 1);
       }
@@ -48,9 +48,9 @@ export function drawBG5(g){
 
   // 3. Trois grandes alcôves gothiques en ogive avec grilles en fer forgé & rayonnages anciens
   const arches = [
-    { cx: 60, w: 66, top: 24, bot: 132, main: false },
-    { cx: 160, w: 88, top: 18, bot: 132, main: true },
-    { cx: 260, w: 66, top: 24, bot: 132, main: false }
+    { cx: 60, w: 66, top: 24, bot: 204, main: false },
+    { cx: 160, w: 88, top: 18, bot: 204, main: true },
+    { cx: 260, w: 66, top: 24, bot: 204, main: false }
   ];
   for (const a of arches){
     const hw = a.w >> 1;
@@ -96,14 +96,14 @@ export function drawBG5(g){
       R(g, '#38415a', a.cx - 13, a.top + 39, 26, 2);
       // Grilles gothiques de réserve en partie basse
       for (let bx = a.cx - 32; bx <= a.cx + 32; bx += 8){
-        R(g, '#161a24', bx, 64, 2, 68);
-        R(g, '#323a4e', bx, 64, 1, 68);
+        R(g, '#161a24', bx, 64, 2, 140);
+        R(g, '#323a4e', bx, 64, 1, 140);
         R(g, '#4a546e', bx, 62, 2, 2);
       }
-      for (const by of [66, 94, 122]){ R(g, '#232938', a.cx - 36, by, 72, 2); R(g, '#3a435a', a.cx - 36, by, 72, 1); }
+      for (const by of [66, 102, 138, 174]){ R(g, '#232938', a.cx - 36, by, 72, 2); R(g, '#3a435a', a.cx - 36, by, 72, 1); }
     } else {
       // Alcôves latérales : rayonnages anciens en bois sombre derrière grilles en fer forgé
-      for (let sy = 56; sy <= 116; sy += 15){
+      for (let sy = 56; sy <= 188; sy += 16){
         R(g, '#261a14', a.cx - 24, sy, 48, 2);
         R(g, '#3f2c20', a.cx - 24, sy, 48, 1);
         for (let bx = a.cx - 22; bx < a.cx + 21; bx += 4){
@@ -117,12 +117,12 @@ export function drawBG5(g){
       }
       // Barreaux de fer forgé avec pointes en fer de lance
       for (let bx = a.cx - 22; bx <= a.cx + 22; bx += 11){
-        R(g, '#141721', bx, 48, 2, 84);
-        R(g, '#343c50', bx, 48, 1, 84);
+        R(g, '#141721', bx, 48, 2, 156);
+        R(g, '#343c50', bx, 48, 1, 156);
         R(g, '#4a546e', bx, 45, 2, 3);
       }
       R(g, '#1f2533', a.cx - 26, 52, 52, 2); R(g, '#333b50', a.cx - 26, 52, 52, 1);
-      R(g, '#1f2533', a.cx - 26, 102, 52, 2); R(g, '#333b50', a.cx - 26, 102, 52, 1);
+      R(g, '#1f2533', a.cx - 26, 126, 52, 2); R(g, '#333b50', a.cx - 26, 126, 52, 1);
     }
 
     // Fines toiles d'araignées dans les coins supérieurs de l'alcôve
@@ -136,26 +136,26 @@ export function drawBG5(g){
 
   // 4. Quatre piliers gothiques cannelés avec chapiteaux et socles sculptés
   for (const px of [9, 108, 212, 311]){
-    R(g, 'rgba(5,6,10,.55)', px + 7, 22, 4, 112);
-    R(g, '#11141d', px - 7, 22, 14, 112);
-    R(g, '#2f3546', px - 6, 22, 12, 112);
-    R(g, '#485068', px - 5, 22, 3, 112);
-    R(g, '#5a6480', px - 5, 22, 1, 112);
-    R(g, '#212634', px + 2, 22, 4, 112);
-    R(g, '#1b1f2c', px - 2, 26, 1, 102);
-    R(g, '#1b1f2c', px + 1, 26, 1, 102);
-    for (const jy of [46, 76, 106]) R(g, '#161924', px - 6, jy, 12, 1);
+    R(g, 'rgba(5,6,10,.55)', px + 7, 22, 4, 184);
+    R(g, '#11141d', px - 7, 22, 14, 184);
+    R(g, '#2f3546', px - 6, 22, 12, 184);
+    R(g, '#485068', px - 5, 22, 3, 184);
+    R(g, '#5a6480', px - 5, 22, 1, 184);
+    R(g, '#212634', px + 2, 22, 4, 184);
+    R(g, '#1b1f2c', px - 2, 26, 1, 174);
+    R(g, '#1b1f2c', px + 1, 26, 1, 174);
+    for (const jy of [56, 100, 144, 182]) R(g, '#161924', px - 6, jy, 12, 1);
     // Chapiteau gothique sculpté
     R(g, '#11141d', px - 9, 17, 18, 7);
     R(g, '#4b546e', px - 8, 18, 16, 2);
     R(g, '#363d52', px - 7, 20, 14, 3);
     R(g, '#667090', px - 8, 18, 6, 1);
     // Socle de colonne en bas
-    R(g, '#11141d', px - 9, 128, 18, 7);
-    R(g, '#424960', px - 8, 129, 16, 2);
-    R(g, '#2c3242', px - 8, 131, 16, 3);
-    R(g, '#244632', px - 8, 132, 5, 2);
-    R(g, '#366848', px - 7, 132, 2, 1);
+    R(g, '#11141d', px - 9, 200, 18, 7);
+    R(g, '#424960', px - 8, 201, 16, 2);
+    R(g, '#2c3242', px - 8, 203, 16, 3);
+    R(g, '#244632', px - 8, 204, 5, 2);
+    R(g, '#366848', px - 7, 204, 2, 1);
   }
 
   // 5. Appliques murales en fer forgé pour les 4 torches
@@ -194,7 +194,7 @@ export function drawBG5(g){
     R(g, '#222736', sx - 1, sh - 3, 2, 3);
     R(g, '#667698', sx, sh - 2, 1, 2);
   }
-  for (let y = 14; y < 134; y += 12){
+  for (let y = 14; y < 206; y += 12){
     const wl = 3 + ((y * 7) % 4), wr = 3 + ((y * 11) % 4);
     R(g, '#11141d', 0, y, wl, 12); R(g, '#282e3f', 0, y, wl - 1, 9);
     R(g, '#11141d', W - wr, y, wr, 12); R(g, '#282e3f', W - wr + 1, y, wr - 1, 9);
@@ -212,15 +212,15 @@ export function drawBG5(g){
   T(g, '12°C 78%', 26, 31, 3.2, '#96f6c8', 'center');
 
   // 7. Sol dallé en pierre de crypte jusqu'en bas (zone de déplacement derrière les 5 ouvrages-abris)
-  R(g, '#10131d', 0, 128, W, 32);
-  for (let row = 0; row < 4; row++){
-    const fy = 129 + row * 8, off = (row % 2) * 8;
+  R(g, '#10131d', 0, 204, W, 36);
+  for (let row = 0; row < 5; row++){
+    const fy = 205 + row * 7, off = (row % 2) * 8;
     for (let fx = -8 + off; fx < W; fx += 16){
-      R(g, row < 2 ? '#232938' : '#2a3042', fx + 1, fy, 14, 6);
+      R(g, row < 2 ? '#232938' : '#2a3042', fx + 1, fy, 14, 5);
       R(g, row < 2 ? '#363f54' : '#414a63', fx + 1, fy, 13, 1);
-      R(g, '#161a26', fx + 1, fy + 6, 14, 1);
+      R(g, '#161a26', fx + 1, fy + 5, 14, 1);
     }
   }
-  R(g, '#dca844', 0, 128, W, 1);
-  R(g, 'rgba(220,168,68,.28)', 0, 129, W, 1);
+  R(g, '#dca844', 0, 204, W, 1);
+  R(g, 'rgba(220,168,68,.28)', 0, 205, W, 1);
 }

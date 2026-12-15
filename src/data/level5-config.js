@@ -1,7 +1,7 @@
 export const D5_SUIT = 3;
 export const D5_BOOK_HP = 3;
-export const D5_BOOK_Y = 109;
-export const D5_PLAYER_Y = 154;
+export const D5_BOOK_Y = 178;
+export const D5_PLAYER_Y = 232;
 export const D5_BOOKS = [
   { code: 'I', name: 'Chronique du Rhin', col: '#a8321f', trim: '#e0b04a', x: 32 },
   { code: 'II', name: 'Herbier d’Alsace', col: '#2c6b4f', trim: '#c9d89c', x: 96 },

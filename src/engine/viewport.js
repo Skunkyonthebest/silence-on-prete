@@ -1,4 +1,4 @@
-import { H, H1, H4, W } from '../data/level1-config.js';
+import { H, H1, H4, H5, W } from '../data/level1-config.js';
 import { LEVEL, S, setS } from './runtime.js';
 import { $, clamp } from './utils.js';
 import { bg2C, bg3C, bg4C, bg5C, bg6C, bgC, ctx, cv, dkC, drawLayers } from '../render/canvas.js';
@@ -29,7 +29,7 @@ export function fitOnce(landscapePhone){
   }
   const pad = landscapePhone ? 4 : (LEVEL === 1 || LEVEL === 3 || LEVEL === 5) ? 4 : 10;
   const other = (bottom - top) - sr.height + pad;
-  const aspect = LEVEL === 4 ? (W / H4) : LEVEL === 1 ? (W / H1) : 2;
+  const aspect = LEVEL === 5 ? (W / H5) : LEVEL === 4 ? (W / H4) : LEVEL === 1 ? (W / H1) : 2;
   const minW = landscapePhone ? 240 : LEVEL === 1 ? 680 : LEVEL === 4 ? 480 : 420;
   stage.style.maxWidth = Math.max(minW, Math.floor((window.innerHeight - other) * aspect)) + 'px';
 }
@@ -37,15 +37,16 @@ export const refit = () => requestAnimationFrame(() => { fitStage(); resize(); }
 export function resize(force){
   const w = cv.getBoundingClientRect().width || 960;
   const ns = clamp(Math.round(w * (window.devicePixelRatio || 1) / W), 3, 8);
-  const curH = LEVEL === 4 ? H4 : LEVEL === 1 ? H1 : H;
+  const curH = LEVEL === 5 ? H5 : LEVEL === 4 ? H4 : LEVEL === 1 ? H1 : H;
   if (!force && ns === S && cv.width === W * ns && cv.height === curH * ns) return;
   const scaleChanged = force || ns !== S || bgC.width !== W * ns;
   setS(ns);
   cv.width = W * S; cv.height = curH * S;
   if (scaleChanged){
-    for (const c of [dkC, bg2C, bg3C, bg5C, bg6C]){ c.width = W * S; c.height = H * S; }
+    for (const c of [dkC, bg2C, bg3C, bg6C]){ c.width = W * S; c.height = H * S; }
     bgC.width = W * S; bgC.height = H1 * S;
     bg4C.width = W * S; bg4C.height = H4 * S;
+    bg5C.width = W * S; bg5C.height = H5 * S;
     drawLayers();
   }
   ctx.imageSmoothingEnabled = false;

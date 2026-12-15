@@ -68,10 +68,8 @@
 .page.side.lvl4 .m4pal-btn{padding:4px 6px 6px}
 
 /* ---------- Niveau 5 : Le dépoussiérage patrimonial (Galaga) ---------- */
-.d5panel{display:grid; grid-template-columns:1fr; gap:6px; padding-inline:4px; align-items:start}
-.d5panel .dialog{min-height:0; padding:7px 11px 8px; gap:3px}
-.d5panel .speech{min-height:0; font-size:15.5px; line-height:1.28}
-.d5panel .hint{font-size:12.5px; line-height:1.25}
+.page.lvl5 .game{touch-action:none}
+.d5panel{display:none !important}
 .d5shelf{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; padding:4px 2px 0; width:100%}
 .d5card{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 6px 5px; background:linear-gradient(180deg,#25222d 0%,#141219 100%); color:#fff4d4; border:2px solid var(--ink); box-shadow:0 3px 0 var(--ink), inset 0 1px 0 rgba(224,176,74,.45); text-align:center; line-height:1.15; min-width:0}
 .d5card.gold{background:linear-gradient(180deg,#523811 0%,#291b07 100%); border-color:#181108; box-shadow:0 3px 0 var(--ink), inset 0 0 0 1.5px #ffd36a}

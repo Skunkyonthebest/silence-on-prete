@@ -1,5 +1,5 @@
 import { H, W } from '../data/level1-config.js';
-import { D5_WAVES } from '../data/level5-config.js';
+import { D5_BOOK_Y, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
 import { SFX } from './audio.js';
 import { getAuraInfo } from './aura.js';
 import { coolBeatHz } from './jukebox.js';
@@ -25,6 +25,7 @@ export function d5Update(dt){
   D5.waveT += dt;
   const spec = D5_WAVES[D5.wave];
   const aura = getAuraInfo().level;
+  const py = D5_PLAYER_Y - 12;
 
   // Déplacement horizontal de la bibliothécaire cosmonaute
   const dir = (D5_IN.right ? 1 : 0) - (D5_IN.left ? 1 : 0);
@@ -37,8 +38,13 @@ export function d5Update(dt){
   }
   if (D5_IN.fire || D5_IN.ptrDown) d5Shoot();
 
-  // Sprays montants
-  for (const s of D5.sprays) s.y += s.vy * dt;
+  // Sprays montants (bloqués par les ouvrages-abris sans les endommager)
+  for (const s of D5.sprays){
+    s.y += s.vy * dt;
+    if (s.y <= D5_BOOK_Y + 9 && s.y >= D5_BOOK_Y - 2 && D5.books.some(b => b.alive && Math.abs(s.x - b.x) <= 13)){
+      s.dead = true; d5Burst(s.x, D5_BOOK_Y + 9, '#9ff7df', 2);
+    }
+  }
   D5.sprays = D5.sprays.filter(s => s.y > -10 && !s.dead);
 
   // Ondes HEPA montantes
@@ -48,7 +54,7 @@ export function d5Update(dt){
   // Capsules bonus (Tir Laser / Bombe au prochain tir, Double-Jet, Souffleur HEPA)
   for (const c of D5.caps){
     c.y += c.vy * dt;
-    if (Math.abs(c.x - D5.x) <= 13 && Math.abs(c.y - 127) <= 12){
+    if (Math.abs(c.x - D5.x) <= 13 && Math.abs(c.y - py) <= 14){
       c.dead = true;
       SFX.pickup();
       if (c.kind === 'laser'){
@@ -179,27 +185,26 @@ export function d5Update(dt){
     }
     if (e.dead) continue;
 
-    // Collision avec la bibliothécaire cosmonaute
-    if (Math.abs(e.x - D5.x) <= 7 + er && Math.abs(e.y - 127) <= 9 + er){
-      e.dead = true;
-      d5HurtSuit('Champignon sur combinaison !');
-      if (G.state !== 'play') return;
-      continue;
-    }
-
-    // Collision avec les 5 livres patrimoniaux en bas
-    if (e.y + er >= 140){
+    // Collision avec les 5 ouvrages-abris devant la bibliothécaire
+    if (e.y + er >= D5_BOOK_Y - 2 && e.y - er <= D5_BOOK_Y + 9){
       const hitBook = D5.books.find(b => b.alive && Math.abs(e.x - b.x) <= 13 + (er > 7 ? 3 : 0));
       if (hitBook){
-        e.dead = true;
+        if (e.kind === 'boss'){ e.mode = 'return'; e.y = -12; } else e.dead = true;
         d5HurtBook(hitBook);
-        if (G.state !== 'play') return;
+        continue;
       }
+    }
+
+    // Collision avec la bibliothécaire cosmonaute (derrière les ouvrages)
+    if (Math.abs(e.x - D5.x) <= 7 + er && Math.abs(e.y - py) <= 10 + er){
+      if (e.kind === 'boss'){ e.mode = 'return'; e.y = -12; } else e.dead = true;
+      d5HurtSuit('Champignon sur combinaison !');
+      if (G.state !== 'play') return;
     }
   }
   D5.enemies = D5.enemies.filter(e => !e.dead);
 
-  // Spores tombantes (neutralisables au spray / HEPA, blessent la combinaison si elles la touchent)
+  // Spores tombantes (interceptées par les ouvrages-abris, neutralisables au spray/HEPA)
   for (const sp of D5.spores){
     sp.x += sp.vx * dt;
     sp.y += sp.vy * dt;
@@ -215,13 +220,17 @@ export function d5Update(dt){
       }
     }
     if (sp.dead) continue;
-    if (Math.abs(sp.x - D5.x) <= 8 && Math.abs(sp.y - 126) <= 10){
+    if (sp.y >= D5_BOOK_Y - 2 && sp.y <= D5_BOOK_Y + 9){
+      const hitBook = D5.books.find(b => b.alive && Math.abs(sp.x - b.x) <= 13);
+      if (hitBook){ sp.dead = true; d5HurtBook(hitBook); continue; }
+    }
+    if (Math.abs(sp.x - D5.x) <= 8 && Math.abs(sp.y - py) <= 11){
       sp.dead = true;
       d5HurtSuit('Spore toxique ! -1');
       if (G.state !== 'play') return;
     }
   }
-  D5.spores = D5.spores.filter(sp => !sp.dead && sp.y < 148);
+  D5.spores = D5.spores.filter(sp => !sp.dead && sp.y < H + 4);
 
   // Passage à la vague suivante ou victoire finale
   if (D5.enemies.length === 0){

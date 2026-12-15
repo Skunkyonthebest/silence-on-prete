@@ -3901,6 +3901,9 @@ const M4_ZONES=[
 {id:'nose',name:'Truffe',c:4,nx:90,ny:58,d:'M 83,55 Q 90,53 97,55 Q 95,63 90,63 Q 85,63 83,55 Z'}
 ];
 const D5_SUIT=3;
+const D5_BOOK_HP=3;
+const D5_BOOK_Y=109;
+const D5_PLAYER_Y=154;
 const D5_BOOKS=[
 {code:'I',name:'Chronique du Rhin',col:'#a8321f',trim:'#e0b04a',x:32},
 {code:'II',name:'Herbier d’Alsace',col:'#2c6b4f',trim:'#c9d89c',x:96},
@@ -4644,9 +4647,9 @@ bonusQueue:[],laserUsed:0,bombUsed:0,
 cleared:0,shots:0,hits:0,capDropped:false,waveCaps:0,waveKills:0,
 diveCd:1.6,shake:0,flash:0,win:false,
 speech:D5_WAVES[0].msg,
-hint:'Visez les champignons · les capsules Laser et Bombe s’activent automatiquement au prochain tir !',
+hint:'Abritez-vous derrière les 5 ouvrages (3 coups chacun) et sortez entre eux pour tirer !',
 hintCls:'tip',
-books:D5_BOOKS.map(b=>({...b,alive:true,hurtT:0})),
+books:D5_BOOKS.map(b=>({...b,alive:true,hp:D5_BOOK_HP,maxHp:D5_BOOK_HP,hurtT:0})),
 enemies:[],sprays:[],spores:[],caps:[],waves:[],laserFx:[],bombFx:[],parts:[]
 });
 G.floats=[];
@@ -6291,12 +6294,12 @@ if(HC.d5hclsBtn!==cls){HC.d5hclsBtn=cls;hb.className=cls;}
 }
 const shelf=$('d5Shelf');
 if(shelf&&D5.books){
-const skey=D5.books.map(b=>b.alive?'1':'0').join('');
+const skey=D5.books.map(b=>b.alive?String(b.hp??3):'0').join('');
 if(HC.d5shelf!==skey){
 HC.d5shelf=skey;
 shelf.innerHTML=D5.books.map(b=>
 `<div class="d5card${b.gold ? ' gold' : ''}${b.alive ? '' : ' ko'}">`
-+`<span class="d5card-top"><i class="d5card-dot" style="background:${b.alive ? b.col : '#6b9445'}"></i>${fr(b.alive ? b.code : 'Contaminé')}</span>`
++`<span class="d5card-top"><i class="d5card-dot" style="background:${b.alive ? b.col : '#6b9445'}"></i>${fr(b.alive ? `${b.code} · ${b.hp ?? 3}/${b.maxHp ?? 3}` : 'Détruit')}</span>`
 +`<span class="d5card-title">${fr(b.name)}</span></div>`
 ).join('');
 }
@@ -6757,14 +6760,15 @@ const dbl=D5.doubleT>0||sqActive('necro');
 D5.fireCd=(dbl?.17:.21)*(aura>=2?.82:1);
 D5.recoil=.1;
 SFX.spray();
+const sy=D5_PLAYER_Y-30;
 if(dbl){
-D5.sprays.push({x:D5.x-8,y:106,vy:-215,w:3,h:7},{x:D5.x+8,y:106,vy:-215,w:3,h:7});
+D5.sprays.push({x:D5.x-8,y:sy+4,vy:-215,w:3,h:7},{x:D5.x+8,y:sy+4,vy:-215,w:3,h:7});
 D5.shots+=2;
 }else{
-D5.sprays.push({x:D5.x,y:102,vy:-215,w:3,h:7});
+D5.sprays.push({x:D5.x,y:sy,vy:-215,w:3,h:7});
 D5.shots++;
 }
-d5Burst(D5.x,102,'#a9f3e2',3);
+d5Burst(D5.x,sy,'#a9f3e2',3);
 }
 function d5Hepa(){
 if(LEVEL!==5||G.state!=='play')return;
@@ -6772,10 +6776,10 @@ if(D5.hepa<=0||D5.hepaCd>0)return;
 D5.hepa--;
 D5.hepaCd=1.6;
 D5.hepaUsed++;
-D5.waves.push({x:D5.x,y:104,vy:-185,hw:56+getAuraInfo().level*10});
+D5.waves.push({x:D5.x,y:D5_PLAYER_Y-28,vy:-185,hw:56+getAuraInfo().level*10});
 D5.shake=RM?0:.18;
 SFX.hepa();
-float('Souffleur HEPA !',D5.x,102,'#9fd3e6',5);
+float('Souffleur HEPA !',D5.x,D5_PLAYER_Y-32,'#9fd3e6',5);
 }
 function d5FireLaser(alive){
 D5.laserUsed++;
@@ -6852,25 +6856,29 @@ D5.combo=1;
 D5.streak=0;
 D5.shake=RM?0:.3;
 SFX.err();
-d5Burst(D5.x,126,'#ff8e72',12);
-float(reason,D5.x,106,P.red,5.2);
-D5.hint='Votre combinaison a été touchée ! Esquivez les champignons et leurs spores.';
+d5Burst(D5.x,D5_PLAYER_Y-12,'#ff8e72',12);
+float(reason,D5.x,D5_PLAYER_Y-30,P.red,5.2);
+D5.hint='Votre combinaison a été touchée ! Abritez-vous derrière les ouvrages.';
 D5.hintCls='err';
 if(D5.suit<=0)d5End(false,'Votre combinaison de cosmonaute est saturée de spores !');
 }
 function d5HurtBook(book){
 if(!book||!book.alive)return;
+book.hp=Math.max(0,(book.hp??1)-1);
+book.hurtT=.55;
+if(book.hp>0){
+SFX.tap();
+d5Burst(book.x,D5_BOOK_Y+2,'#d6c896',7);
+float(`${book.code} · ${book.hp}/${book.maxHp}`,clamp(book.x,36,W-36),D5_BOOK_Y-6,'#ffe078',4.6);
+return;
+}
 book.alive=false;
-book.hurtT=1.0;
-D5.combo=1;
-D5.streak=0;
-D5.shake=RM?0:.32;
+D5.shake=RM?0:.22;
 SFX.err();
-d5Burst(book.x,146,'#90e060',14);
-float(book.name+' contaminé !',clamp(book.x,48,W-48),130,P.red,5);
-D5.hint=book.name+' a été touché par un champignon ! Protégez les ouvrages restants !';
+d5Burst(book.x,D5_BOOK_Y+2,'#90e060',14);
+float(book.name+' détruit !',clamp(book.x,48,W-48),D5_BOOK_Y-8,P.red,4.8);
+D5.hint=book.name+' a cédé sous les spores ! Vous pouvez continuer, protégez votre combinaison !';
 D5.hintCls='err';
-if(D5.books.every(b=>!b.alive))d5End(false,'Tous les ouvrages patrimoniaux ont été contaminés par les champignons !');
 }
 function d5KillEnemy(e,viaHepa){
 D5.cleared++;
@@ -6917,6 +6925,7 @@ D5.t+=dt;
 D5.waveT+=dt;
 const spec=D5_WAVES[D5.wave];
 const aura=getAuraInfo().level;
+const py=D5_PLAYER_Y-12;
 const dir=(D5_IN.right?1:0)-(D5_IN.left?1:0);
 if(dir!==0){
 D5_IN.ptrX=null;
@@ -6926,13 +6935,18 @@ const dx=D5_IN.ptrX-D5.x;
 D5.x=clamp(D5.x+Math.sign(dx)*Math.min(Math.abs(dx),175*dt),20,W-20);
 }
 if(D5_IN.fire||D5_IN.ptrDown)d5Shoot();
-for(const s of D5.sprays)s.y+=s.vy*dt;
+for(const s of D5.sprays){
+s.y+=s.vy*dt;
+if(s.y<=D5_BOOK_Y+9&&s.y>=D5_BOOK_Y-2&&D5.books.some(b=>b.alive&&Math.abs(s.x-b.x)<=13)){
+s.dead=true;d5Burst(s.x,D5_BOOK_Y+9,'#9ff7df',2);
+}
+}
 D5.sprays=D5.sprays.filter(s=>s.y>-10&&!s.dead);
 for(const w of D5.waves)w.y+=w.vy*dt;
 D5.waves=D5.waves.filter(w=>w.y>-14);
 for(const c of D5.caps){
 c.y+=c.vy*dt;
-if(Math.abs(c.x-D5.x)<=13&&Math.abs(c.y-127)<=12){
+if(Math.abs(c.x-D5.x)<=13&&Math.abs(c.y-py)<=14){
 c.dead=true;
 SFX.pickup();
 if(c.kind==='laser'){
@@ -7053,19 +7067,18 @@ D5.caps.push({x:clamp(e.x,26,W-26),y:e.y,vy:46,kind:'double'});
 }
 }
 if(e.dead)continue;
-if(Math.abs(e.x-D5.x)<=7+er&&Math.abs(e.y-127)<=9+er){
-e.dead=true;
-d5HurtSuit('Champignon sur combinaison !');
-if(G.state!=='play')return;
-continue;
-}
-if(e.y+er>=140){
+if(e.y+er>=D5_BOOK_Y-2&&e.y-er<=D5_BOOK_Y+9){
 const hitBook=D5.books.find(b=>b.alive&&Math.abs(e.x-b.x)<=13+(er>7?3:0));
 if(hitBook){
-e.dead=true;
+if(e.kind==='boss'){e.mode='return';e.y=-12;}else e.dead=true;
 d5HurtBook(hitBook);
-if(G.state!=='play')return;
+continue;
 }
+}
+if(Math.abs(e.x-D5.x)<=7+er&&Math.abs(e.y-py)<=10+er){
+if(e.kind==='boss'){e.mode='return';e.y=-12;}else e.dead=true;
+d5HurtSuit('Champignon sur combinaison !');
+if(G.state!=='play')return;
 }
 }
 D5.enemies=D5.enemies.filter(e=>!e.dead);
@@ -7084,13 +7097,17 @@ break;
 }
 }
 if(sp.dead)continue;
-if(Math.abs(sp.x-D5.x)<=8&&Math.abs(sp.y-126)<=10){
+if(sp.y>=D5_BOOK_Y-2&&sp.y<=D5_BOOK_Y+9){
+const hitBook=D5.books.find(b=>b.alive&&Math.abs(sp.x-b.x)<=13);
+if(hitBook){sp.dead=true;d5HurtBook(hitBook);continue;}
+}
+if(Math.abs(sp.x-D5.x)<=8&&Math.abs(sp.y-py)<=11){
 sp.dead=true;
 d5HurtSuit('Spore toxique ! -1');
 if(G.state!=='play')return;
 }
 }
-D5.spores=D5.spores.filter(sp=>!sp.dead&&sp.y<148);
+D5.spores=D5.spores.filter(sp=>!sp.dead&&sp.y<H+4);
 if(D5.enemies.length===0){
 if(D5.wave+1<D5_WAVES.length){
 d5SpawnWave(D5.wave+1);
@@ -10996,82 +11013,60 @@ R(g,'#0d0f15',13,26,26,9);
 R(g,'#2a241b',14,27,24,7);
 R(g,'#dfa944',14,27,24,1);
 T(g,'12°C 78%',26,31,3.2,'#96f6c8','center');
-R(g,'#141722',0,132,W,8);
-for(let fx=0;fx<W;fx+=16){
-R(g,'#292f3f',fx+1,133,14,5);
-R(g,'#3e465c',fx+1,133,13,1);
-R(g,'#1b1f2c',fx+1,137,14,1);
+R(g,'#10131d',0,128,W,32);
+for(let row=0;row<4;row++){
+const fy=129+row*8,off=(row%2)*8;
+for(let fx=-8+off;fx<W;fx+=16){
+R(g,row<2?'#232938':'#2a3042',fx+1,fy,14,6);
+R(g,row<2?'#363f54':'#414a63',fx+1,fy,13,1);
+R(g,'#161a26',fx+1,fy+6,14,1);
 }
-R(g,'#0c0e15',0,139,W,21);
-R(g,'#363c4e',4,139,W-8,20);
-R(g,'#555e78',4,139,W-8,1);
-for(let dx=8;dx<W-8;dx+=8)R(g,'#1d212e',dx,140,4,2);
-R(g,'#3a111b',8,141,W-16,17);
-R(g,'#5c1d2c',10,142,W-20,15);
-R(g,'#78293c',10,142,W-20,2);
-for(let vx=14;vx<W-14;vx+=10){
-if(vx>=130&&vx<=188)continue;
-R(g,'rgba(28,6,12,.28)',vx,143,2,14);
-R(g,'rgba(165,58,78,.18)',vx+3,143,2,13);
 }
-R(g,'#dca844',8,141,W-16,1);
-R(g,'#a87d2c',8,157,W-16,1);
-R(g,'#291b06',132,141,56,17);
-R(g,'#6e4a12',134,142,52,15);
-R(g,'#8a5e18',136,143,48,13);
-R(g,'#ffe078',133,141,54,1);
-R(g,'#ffe078',133,142,1,15);
-R(g,'#ffe078',186,142,1,15);
+R(g,'#dca844',0,128,W,1);
+R(g,'rgba(220,168,68,.28)',0,129,W,1);
 }
 function drawBook5(b){
-const x=b.x,y=141;
-R(ctx,P.ink,x-14,151,28,8);
-R(ctx,b.alive?(b.gold?'#52380e':'#211d2a'):'#182117',x-13,152,26,6);
-R(ctx,b.alive?(b.gold?'#ffe078':'#a88444'):'#4e6644',x-13,152,26,1);
-T(ctx,b.code,x,155.3,4.3,!b.alive?'#8aa376':b.gold?'#ffec94':'#fff4d8','center',null,'700');
+const x=b.x,y=D5_BOOK_Y;
 if(!b.alive){
-R(ctx,'rgba(0,0,0,.48)',x-12,y+8,24,2);
-R(ctx,P.ink,x-11,y-1,22,10);
-R(ctx,'#3b3732',x-10,y,20,8);
-R(ctx,'#5c8a3c',x-9,y+1,6,3);
-R(ctx,'#80b854',x+2,y+3,7,3);
-R(ctx,'#a6db6c',x-7,y+2,2,1);
-R(ctx,'#c9962c',x-10,y+4,20,2);
-R(ctx,'#1b1a18',x-6,y+4,3,2);R(ctx,'#1b1a18',x+3,y+4,3,2);
-if(!RM){
-const wisp=(G.clk*.9+x)%1;
-R(ctx,`rgba(140,225,95,${((1 - wisp) * .45).toFixed(2)})`,x+Math.sin(wisp*6)*4,y-2-wisp*8,2,1);
-}
+R(ctx,'rgba(10,12,18,.42)',x-8,y+7,16,2);
+R(ctx,'rgba(92,138,60,.28)',x-5,y+7,10,1);
 return;
 }
+const hp=b.hp??3,maxHp=b.maxHp??3;
+const flash=b.hurtT>.35;
 if(b.gold){
 const pulse=RM?.85:.78+Math.sin(G.clk*3.2)*.22;
-d5Glow(x,y+3,22,`rgba(255,220,104,${(.24 * pulse).toFixed(3)})`,`rgba(255,186,62,${(.08 * pulse).toFixed(3)})`);
-if(!RM){
-for(let i=0;i<2;i++){
-const ph=(G.clk*.65+i*.5)%1;
-R(ctx,`rgba(255,244,180,${(Math.sin(ph * Math.PI) * .7).toFixed(2)})`,x-8+i*16+Math.sin(ph*5)*2,y-2-ph*10,1,1);
+d5Glow(x,y+3,20,`rgba(255,220,104,${(.22 * pulse).toFixed(3)})`,`rgba(255,186,62,${(.07 * pulse).toFixed(3)})`);
 }
-}
-}
-R(ctx,'rgba(8,5,10,.58)',x-12,y+8,24,2);
-R(ctx,P.ink,x-12,y-2,24,11);
-R(ctx,b.col,x-11,y-1,22,9);
-R(ctx,'rgba(0,0,0,.26)',x-11,y+6,22,2);
-R(ctx,'rgba(255,255,255,.22)',x-10,y-1,20,1);
-R(ctx,'#faf0d8',x-9,y,18,2);
-R(ctx,'#d9c89e',x-9,y+1,18,1);
-R(ctx,b.trim,x-11,y-1,3,2);R(ctx,b.trim,x+8,y-1,3,2);
-R(ctx,b.trim,x-11,y+6,3,2);R(ctx,b.trim,x+8,y+6,3,2);
+R(ctx,'rgba(6,5,10,.55)',x-13,y+9,26,2);
+R(ctx,hp===1&&Math.floor(G.clk*8)%2===0?'#ff6a54':P.ink,x-13,y-2,26,11);
+R(ctx,flash?'#fffdf5':b.col,x-12,y-1,24,9);
+R(ctx,'rgba(0,0,0,.26)',x-12,y+6,24,2);
+R(ctx,'rgba(255,255,255,.22)',x-11,y-1,22,1);
+R(ctx,'#faf0d8',x-10,y,20,2);
+R(ctx,'#d9c89e',x-10,y+1,20,1);
+R(ctx,b.trim,x-12,y-1,3,2);R(ctx,b.trim,x+9,y-1,3,2);
+R(ctx,b.trim,x-12,y+6,3,2);R(ctx,b.trim,x+9,y+6,3,2);
 R(ctx,P.ink,x-3,y+2,6,5);
 R(ctx,b.trim,x-2,y+3,4,3);
 if(b.gold){
-R(ctx,'#fff5ba',x-10,y+1,2,5);
-R(ctx,'#fff5ba',x+8,y+1,2,5);
+R(ctx,'#fff5ba',x-11,y+1,2,5);
+R(ctx,'#fff5ba',x+9,y+1,2,5);
 R(ctx,'#e02c2c',x-1,y+4,2,1);
-const gl=Math.floor(G.clk*4)%5;
-if(gl===0)R(ctx,'#fffdf5',x+5,y+2,2,1);
-else if(gl===2)R(ctx,'#fffdf5',x-6,y+4,1,1);
+}
+if(hp<=2){
+R(ctx,'#1b171c',x-8,y-1,2,4);R(ctx,'#1b171c',x-6,y+2,2,2);
+R(ctx,'#6ba642',x-10,y+1,4,2);R(ctx,'#92d65c',x-9,y+1,2,1);
+}
+if(hp===1){
+R(ctx,'#1b171c',x+5,y-1,2,5);R(ctx,'#1b171c',x+3,y+3,2,3);
+R(ctx,'#5a8e38',x+4,y+2,6,3);R(ctx,'#a6e86c',x+6,y+3,3,1);
+R(ctx,'#3b3732',x-4,y+4,7,3);
+}
+for(let i=0;i<maxHp;i++){
+const px=x-6+i*5;
+R(ctx,P.ink,px-1,y+9,4,3);
+R(ctx,i<hp?(hp===1?'#ff6a54':b.gold?'#ffe078':'#7dff8a'):'#2a2430',px,y+10,2,1);
 }
 }
 function drawCosmoLibrarian(x,y){
@@ -11478,8 +11473,9 @@ T(ctx,ch,c.x,c.y+.4,4.5,'#fffdf5','center',null,'700');
 }
 for(const l of D5.laserFx){
 const a=1-l.t/l.dur;
-R(ctx,`rgba(255,95,185,${(a * .58).toFixed(2)})`,l.x-4,l.y,8,100-l.y);
-R(ctx,`rgba(255,245,252,${a.toFixed(2)})`,l.x-1,l.y,2,100-l.y);
+const ly0=D5_PLAYER_Y-32;
+R(ctx,`rgba(255,95,185,${(a * .58).toFixed(2)})`,l.x-4,l.y,8,ly0-l.y);
+R(ctx,`rgba(255,245,252,${a.toFixed(2)})`,l.x-1,l.y,2,ly0-l.y);
 R(ctx,`rgba(255,80,175,${(a * .68).toFixed(2)})`,0,l.y-6,W,12);
 R(ctx,`rgba(255,245,252,${a.toFixed(2)})`,0,l.y-2,W,4);
 }
@@ -11503,7 +11499,7 @@ R(ctx,'#f6ffe0',sp.x,sp.y-1,1,1);
 }
 for(const e of D5.enemies)drawFungus5(e);
 for(const p of D5.parts)R(ctx,p.col,p.x,p.y,p.r,p.r);
-drawCosmoLibrarian(D5.x,132);
+drawCosmoLibrarian(D5.x,D5_PLAYER_Y);
 drawAtmosphere5();
 if(psyche)drawPsycheTint5();
 const boss=D5.enemies.find(e=>e.kind==='boss');
@@ -14616,7 +14612,7 @@ const g4=bg4C.getContext('2d');g4.clearRect(0,0,bg4C.width,bg4C.height);drawBG4(
 const g5=bg5C.getContext('2d');g5.clearRect(0,0,bg5C.width,bg5C.height);drawBG5(g5);
 const g6=bg6C.getContext('2d');g6.clearRect(0,0,bg6C.width,bg6C.height);drawBG6(g6);
 }
-const OVERLAYS_HTML="    <!-- Briefing -->\n    <div class=\"overlay\" id=\"ovBrief\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N1 · ACC</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 1</p><h2>L’accueil</h2></div>\n        <p class=\"lede\">9&#8239;h. Les portes s’ouvrent. Vous tenez la banque d’accueil jusqu’à 12&#8239;h&#8239;30.</p>\n        <ul class=\"rules\">\n          <li><b>Lisez la demande</b> de l’usager <b>et son dossier</b> dans le SIGB. Une carte expirée bloque le prêt.</li>\n          <li><b>Choisissez la bonne action.</b> Une erreur coûte des points et de la patience.</li>\n          <li>Les retours s’empilent sur le <b>chariot</b> (10 documents au plus)&#8239;: videz-le avant qu’il déborde.</li>\n          <li>Servez <b>5 usagers sans erreur</b> à la suite pour faire monter le <b>combo</b> et débloquer le mode <b>Dark Library</b>.</li>\n          <li>En cas de <b>panne réseau</b>, le SIGB ne répond plus&#8239;: plus de prêts ni de retours. Appelez <b>Boris</b>, le magicien du réseau (touche <kbd>B</kbd>).</li>\n          <li>Les jours d’orage, des usagers <b>insolites</b> passent la porte. Leur demande reste classique, et les servir rapporte un bonus.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Servir 10 usagers avec au moins 50&#8239;% de satisfaction.</div>\n        <p class=\"keys\">Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> actions · <kbd>C</kbd> chariot · <kbd>B</kbd> appeler Boris · <kbd>Échap</kbd> annuler · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo\" type=\"button\">Ouvrir les portes</button><button class=\"btn\" id=\"btnBack\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 2 -->\n    <div class=\"overlay\" id=\"ovBrief2\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N2 · JEU</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 2</p><h2>L’espace jeunesse</h2></div>\n        <p class=\"lede\">Mercredi, 14&#8239;h. Les enfants foncent vers vous. Donnez à chacun le livre qu’il veut avant qu’il vous agrippe, et tenez jusqu’à l’heure du conte, à 16&#8239;h&#8239;30. Au programme&#8239;: <i>Le Petit Cthulhu</i>.</p>\n        <ul class=\"rules\">\n          <li>La <b>bulle</b> au-dessus de chaque enfant montre le livre qu’il veut. Choisissez ce livre, puis <b>cliquez sur l’enfant</b> pour le lui lancer.</li>\n          <li>Avec le bon livre, l’enfant s’assoit et lit. Avec le mauvais, il boude quelques secondes puis repart.</li>\n          <li>Les <b>tout-petits</b> avancent à quatre pattes, par à-coups. Les <b>agités</b> changent de couloir sans arrêt.</li>\n          <li>Certains enfants viennent de très loin&#8239;: les <b>petits extraterrestres</b> se téléportent d’un couloir à l’autre (ils clignotent juste avant).</li>\n          <li>Les livres sont <b>illimités</b>. Calmez <b>10 enfants sans erreur</b> à la suite pour activer le mode <b>Dark Library</b> (et éveiller <b>Call of Cthulhu</b>).</li>\n          <li>Tous les six enfants calmés, vous regagnez un <b>cœur</b> de calme.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Tenir jusqu’à 16&#8239;h&#8239;30 sans perdre tout votre calme (6 cœurs).</div>\n        <p class=\"keys\">Clic ou doigt sur un enfant&#8239;: lancer · <kbd>1</kbd>–<kbd>5</kbd> choisir le livre · <kbd>Espace</kbd> viser l’enfant le plus proche · <kbd>C</kbd> Call of Cthulhu · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo2\" type=\"button\">C’est parti</button><button class=\"btn\" id=\"btnBack2\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 3 -->\n    <div class=\"overlay\" id=\"ovBrief3\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N3 · RÉS</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 3</p><h2>Le 8e sous-sol</h2></div>\n        <p class=\"lede\">Le conservateur vous attend dans son bureau, au milieu des ouvrages patrimoniaux. Mi-Merlin, mi-fonctionnaire, il lui faut trois livres. Des livres… improbables.</p>\n        <ul class=\"rules\">\n          <li>Trouvez le livre demandé&#8239;: il brille d’un <b>halo doré</b> dans le noir. Rapportez-le au <b>bureau</b> du conservateur, en bas à gauche.</li>\n          <li>Les <b>fantômes</b> traversent certains rayonnages abîmés et se cachent dans l’ombre&#8239;: on n’y voit parfois que leurs yeux.</li>\n          <li>Les <b>rats</b>, plus rapides, surgissent des trous dans les murs. Un grattement annonce leur arrivée.</li>\n          <li>Les <b>ampoules</b> s’usent&#8239;: restez trop longtemps dans une zone et elle s’éteint. Avancez&#8239;!</li>\n          <li>Ramassez une <b>lanterne</b> (il y en a une dans chaque coin)&#8239;: pendant 8 secondes, les fantômes ont peur. Touchez-les pour les renvoyer dans leur crypte&#8239;; les rats, eux, rentrent dans leurs trous.</li>\n          <li>Le <b>tampon</b> du conservateur (<kbd>Espace</kbd>, ou le bouton au centre de la croix) fige tout le monde 4 secondes. Deux tampons par ouvrage.</li>\n          <li><b>Cinq vies.</b> Si l’on vous attrape avec le livre, vous le lâchez sur place&#8239;: il suffit de repasser le prendre. Les pages éparpillées rapportent quelques points.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Rapporter les trois ouvrages demandés au conservateur.</div>\n        <p class=\"keys\">Maintenez une flèche (ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>) pour avancer, relâchez pour vous arrêter · sur téléphone ou souris&#8239;: glissez sur le labyrinthe pour avancer (un toucher arrête) · <kbd>Espace</kbd> tampon · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo3\" type=\"button\">Descendre au sous-sol</button><button class=\"btn\" id=\"btnBack3\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 4 -->\n    <div class=\"overlay\" id=\"ovBrief4\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N4 · RÉU</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 4</p><h2>La réunion</h2></div>\n        <p class=\"lede\">17&#8239;h&#8239;00. La porte de la salle de réunion se referme. Pendant que les collègues s’écharpent à coups de bulles de BD entre grimoires, CGCT et <i>Château</i> de Kafka, occupez-vous en coloriant discrètement votre chat sur votre dossier.</p>\n        <ul class=\"rules\">\n          <li><b>20 zones numérotées</b> composent le dessin du chat&#8239;: terminez tout le coloriage avant 18&#8239;h&#8239;30 (fin de la réunion).</li>\n          <li>Choisissez un <b>crayon</b> (<kbd>1</kbd> à <kbd>6</kbd> ou clic sur la palette), puis cliquez ou glissez sur les zones portant le même numéro.</li>\n          <li>Enchaînez les bonnes zones sans vous tromper de couleur pour faire grimper le <b>combo</b> et votre score.</li>\n          <li>Votre <b>Aura</b> met discrètement en surbrillance les zones correspondant au crayon sélectionné et augmente vos points.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Colorier les 20 zones du chat avant la fin de la réunion (18&#8239;h&#8239;30).</div>\n        <p class=\"keys\">Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> choisir le crayon · Souris ou doigt&#8239;: cliquer ou glisser sur le chat · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo4\" type=\"button\">Entrer en salle de réunion</button><button class=\"btn\" id=\"btnBack4\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 5 -->\n    <div class=\"overlay\" id=\"ovBrief5\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N5 · PAT</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 5</p><h2>Le dépoussiérage patrimonial</h2></div>\n        <p class=\"lede\">Alerte mycologique dans la crypte voûtée du sous-sol&#8239;! Combinaison de cosmonaute et spray antifongique au poing, repoussez l’invasion de champignons surgie des stalactites à la lueur des torches.</p>\n        <ul class=\"rules\">\n          <li><b>5 ouvrages patrimoniaux</b> reposent sur les présentoirs du bas&#8239;: <i>Chronique du Rhin</i>, <i>Herbier d’Alsace</i>, <b><i>Mulhouse en or</i></b>, <i>Atlas des Vosges</i> et <i>Codex du Bollwerk</i>.</li>\n          <li>Évitez que les <b>champignons</b> ou leurs <b>spores</b> ne touchent les livres ou votre combinaison (3 cœurs d’intégrité).</li>\n          <li>Pulvérisez les escadrons avec votre <b>spray</b> (<kbd>Espace</kbd>, <kbd>↑</kbd> ou clic maintenu) pour les éliminer en vol et enchaîner le <b>combo</b>.</li>\n          <li>Attrapez les <b>capsules bonus</b>&#8239;: <b>Tir Laser</b> (élimine toute une ligne au prochain tir), <b>Bombe</b> (élimine 5 adversaires d’un coup au prochain tir), <b>Double-Jet</b> et <b>Souffleur HEPA</b> (<kbd>S</kbd>).</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Repousser 5 vagues de champignons (Mérule, Psilocybe, Amanite tue-mouche, Mexicain, LSD) puis vaincre le boss, <b>le Grand Mycelium</b>, en protégeant les livres et la bibliothécaire.</div>\n        <p class=\"keys\">Souris ou <kbd>←</kbd><kbd>→</kbd> / <kbd>Q</kbd><kbd>D</kbd>&#8239;: déplacer · Clic ou <kbd>Espace</kbd>&#8239;: tir (bonus auto) · <kbd>S</kbd>&#8239;: souffleur HEPA · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo5\" type=\"button\">Enfiler la combinaison</button><button class=\"btn\" id=\"btnBack5\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 6 -->\n    <div class=\"overlay\" id=\"ovBrief6\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N6 · PRO</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 6 · dernier niveau</p><h2>La promotion</h2></div>\n        <p class=\"lede\">La Commission Paritaire d’Avancement siège solennellement autour d’un tapis vert&#8239;! Suivez le <b>Sceau de Promotion</b> sous les gobelets du Président pour gravir cinq grades administratifs aussi désuets qu’absurdes.</p>\n        <ul class=\"rules\">\n          <li><b>5 échelons successifs</b>&#8239;: commencez par une <b>promotion nulle</b> (<b>2 gobelets</b>, +0,00&#8239;€), puis enchaînez <b>3</b>, <b>4</b>, <b>5</b> et enfin <b>6 gobelets</b>&#8239;!</li>\n          <li>Au début de chaque manche, un gobelet se soulève pour révéler le <b>Sceau d’Or</b>, puis le Président mélange les gobelets de plus en plus vite.</li>\n          <li>Une fois le mélange terminé, <b>cliquez sur le bon gobelet</b> (ou appuyez sur <kbd>1</kbd> à <kbd>6</kbd>) pour décrocher le grade supérieur.</li>\n          <li>Vous disposez de <b>3 recours gracieux</b> (cœurs)&#8239;: une erreur vous fait rejouer la manche en cours sans redescendre de grade.</li>\n          <li>Votre <b>Aura</b> augmente vos points et, au rang maximal, ralentit légèrement les mélanges les plus rapides.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Décrocher les 5 promotions successives (2, 3, 4, 5 puis 6 gobelets) avant d’épuiser vos 3 recours.</div>\n        <p class=\"keys\">Souris ou doigt&#8239;: cliquer sur un gobelet · Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> choisir un gobelet · <kbd>Espace</kbd> manche suivante · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo6\" type=\"button\">Passer devant la Commission</button><button class=\"btn\" id=\"btnBack6\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Pause -->\n    <div class=\"overlay\" id=\"ovPause\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">PAUSE</div>\n        <div class=\"card-head\"><p class=\"eyebrow\" id=\"pauseEyebrow\">Pause café</p><h2 id=\"pauseTitle\">Le guichet est en pause</h2></div>\n        <p class=\"lede\" id=\"pauseLede\">Les usagers attendent sagement. Personne ne perd patience tant que la pause dure.</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnResume\" type=\"button\">Reprendre</button><button class=\"btn\" id=\"btnQuit\" type=\"button\">Abandonner le niveau</button></div>\n      </div>\n    </div>\n\n    <!-- Dark Library (combo sans erreur) -->\n    <div class=\"overlay\" id=\"ovDark\" hidden>\n      <div class=\"card dark-card\">\n        <div class=\"cote\">DARK LIBRARY</div>\n        <div class=\"card-head\"><p class=\"eyebrow\" id=\"darkEyebrow\">Combo ×5 sans erreur&#8239;!</p><h2>Passer en mode Dark Library&#8239;?</h2></div>\n        <p class=\"lede\" id=\"darkLede\">Cinq usagers servis sans la moindre faute… Les lumières vacillent, les éclairs grondent derrière la verrière et la musique gothique s’éveille. Osez-vous activer le mode <b>Dark Library</b>, ou ça vous fait trop peur&#8239;?</p>\n        <div class=\"btns\"><button class=\"btn primary dark-yes\" id=\"btnDarkYes\" type=\"button\">&#x1F319; Oui, entrer dans la Dark Library</button><button class=\"btn\" id=\"btnDarkNo\" type=\"button\">&#x1F630; Non, ça me fait trop peur…</button></div>\n      </div>\n    </div>\n\n    <!-- Bilan -->\n    <div class=\"overlay\" id=\"ovEnd\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\" id=\"endCote\">N1 · ACC</div>\n        <div class=\"card-head\"><p class=\"eyebrow\" id=\"endEyebrow\">Bilan de la matinée</p><h2 id=\"endTitle\">12&#8239;h&#8239;30, on ferme&#8239;!</h2></div>\n        <div class=\"stars big\" id=\"endStars\"></div>\n        <p class=\"lede\" id=\"endMsg\"></p>\n        <div class=\"secret\" id=\"endSecret\" hidden>\n          <strong>Tu es digne d’être bibliothécaire&#8239;!</strong>\n          <p>Tu as tenu l’accueil, calmé l’espace jeunesse, survécu au 8<sup>e</sup> sous-sol, résisté à la réunion d’équipe, sauvé les ouvrages patrimoniaux et décroché la plus absurde des promotions au bonneteau. Le conservateur t’accorde le titre perpétuel d’Archiviste-Plénipotentiaire des ouvrages improbables.</p>\n        </div>\n        <dl class=\"stats\" id=\"endStats\"></dl>\n        <p class=\"goal\" id=\"endGoal\"></p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnRetry\" type=\"button\">Rejouer le niveau</button><button class=\"btn\" id=\"btnNext\" type=\"button\">Niveau suivant</button><button class=\"btn\" id=\"btnMenu\" type=\"button\">Menu</button></div>\n        <p class=\"next\" id=\"endNext\">Niveau suivant&#8239;: <b>L’espace jeunesse</b>.</p>\n      </div>\n    </div>\n\n    <!-- Quêtes annexes & Super-pouvoirs -->\n    <div class=\"overlay\" id=\"ovQuests\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">QUÊTES</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Pouvoirs secrets</p><h2>Quêtes annexes &amp; Super-pouvoirs</h2></div>\n        <p class=\"lede\">Explorez les décors et cliquez sur les éléments cachés au fil des 6 niveaux pour développer de véritables super-pouvoirs de bibliothécaire&#8239;!</p>\n        <div class=\"sq-list\" id=\"sqList\"></div>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnCloseQuests\" type=\"button\">Fermer</button></div>\n      </div>\n    </div>";
+const OVERLAYS_HTML="    <!-- Briefing -->\n    <div class=\"overlay\" id=\"ovBrief\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N1 · ACC</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 1</p><h2>L’accueil</h2></div>\n        <p class=\"lede\">9&#8239;h. Les portes s’ouvrent. Vous tenez la banque d’accueil jusqu’à 12&#8239;h&#8239;30.</p>\n        <ul class=\"rules\">\n          <li><b>Lisez la demande</b> de l’usager <b>et son dossier</b> dans le SIGB. Une carte expirée bloque le prêt.</li>\n          <li><b>Choisissez la bonne action.</b> Une erreur coûte des points et de la patience.</li>\n          <li>Les retours s’empilent sur le <b>chariot</b> (10 documents au plus)&#8239;: videz-le avant qu’il déborde.</li>\n          <li>Servez <b>5 usagers sans erreur</b> à la suite pour faire monter le <b>combo</b> et débloquer le mode <b>Dark Library</b>.</li>\n          <li>En cas de <b>panne réseau</b>, le SIGB ne répond plus&#8239;: plus de prêts ni de retours. Appelez <b>Boris</b>, le magicien du réseau (touche <kbd>B</kbd>).</li>\n          <li>Les jours d’orage, des usagers <b>insolites</b> passent la porte. Leur demande reste classique, et les servir rapporte un bonus.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Servir 10 usagers avec au moins 50&#8239;% de satisfaction.</div>\n        <p class=\"keys\">Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> actions · <kbd>C</kbd> chariot · <kbd>B</kbd> appeler Boris · <kbd>Échap</kbd> annuler · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo\" type=\"button\">Ouvrir les portes</button><button class=\"btn\" id=\"btnBack\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 2 -->\n    <div class=\"overlay\" id=\"ovBrief2\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N2 · JEU</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 2</p><h2>L’espace jeunesse</h2></div>\n        <p class=\"lede\">Mercredi, 14&#8239;h. Les enfants foncent vers vous. Donnez à chacun le livre qu’il veut avant qu’il vous agrippe, et tenez jusqu’à l’heure du conte, à 16&#8239;h&#8239;30. Au programme&#8239;: <i>Le Petit Cthulhu</i>.</p>\n        <ul class=\"rules\">\n          <li>La <b>bulle</b> au-dessus de chaque enfant montre le livre qu’il veut. Choisissez ce livre, puis <b>cliquez sur l’enfant</b> pour le lui lancer.</li>\n          <li>Avec le bon livre, l’enfant s’assoit et lit. Avec le mauvais, il boude quelques secondes puis repart.</li>\n          <li>Les <b>tout-petits</b> avancent à quatre pattes, par à-coups. Les <b>agités</b> changent de couloir sans arrêt.</li>\n          <li>Certains enfants viennent de très loin&#8239;: les <b>petits extraterrestres</b> se téléportent d’un couloir à l’autre (ils clignotent juste avant).</li>\n          <li>Les livres sont <b>illimités</b>. Calmez <b>10 enfants sans erreur</b> à la suite pour activer le mode <b>Dark Library</b> (et éveiller <b>Call of Cthulhu</b>).</li>\n          <li>Tous les six enfants calmés, vous regagnez un <b>cœur</b> de calme.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Tenir jusqu’à 16&#8239;h&#8239;30 sans perdre tout votre calme (6 cœurs).</div>\n        <p class=\"keys\">Clic ou doigt sur un enfant&#8239;: lancer · <kbd>1</kbd>–<kbd>5</kbd> choisir le livre · <kbd>Espace</kbd> viser l’enfant le plus proche · <kbd>C</kbd> Call of Cthulhu · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo2\" type=\"button\">C’est parti</button><button class=\"btn\" id=\"btnBack2\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 3 -->\n    <div class=\"overlay\" id=\"ovBrief3\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N3 · RÉS</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 3</p><h2>Le 8e sous-sol</h2></div>\n        <p class=\"lede\">Le conservateur vous attend dans son bureau, au milieu des ouvrages patrimoniaux. Mi-Merlin, mi-fonctionnaire, il lui faut trois livres. Des livres… improbables.</p>\n        <ul class=\"rules\">\n          <li>Trouvez le livre demandé&#8239;: il brille d’un <b>halo doré</b> dans le noir. Rapportez-le au <b>bureau</b> du conservateur, en bas à gauche.</li>\n          <li>Les <b>fantômes</b> traversent certains rayonnages abîmés et se cachent dans l’ombre&#8239;: on n’y voit parfois que leurs yeux.</li>\n          <li>Les <b>rats</b>, plus rapides, surgissent des trous dans les murs. Un grattement annonce leur arrivée.</li>\n          <li>Les <b>ampoules</b> s’usent&#8239;: restez trop longtemps dans une zone et elle s’éteint. Avancez&#8239;!</li>\n          <li>Ramassez une <b>lanterne</b> (il y en a une dans chaque coin)&#8239;: pendant 8 secondes, les fantômes ont peur. Touchez-les pour les renvoyer dans leur crypte&#8239;; les rats, eux, rentrent dans leurs trous.</li>\n          <li>Le <b>tampon</b> du conservateur (<kbd>Espace</kbd>, ou le bouton au centre de la croix) fige tout le monde 4 secondes. Deux tampons par ouvrage.</li>\n          <li><b>Cinq vies.</b> Si l’on vous attrape avec le livre, vous le lâchez sur place&#8239;: il suffit de repasser le prendre. Les pages éparpillées rapportent quelques points.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Rapporter les trois ouvrages demandés au conservateur.</div>\n        <p class=\"keys\">Maintenez une flèche (ou <kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd>, <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>) pour avancer, relâchez pour vous arrêter · sur téléphone ou souris&#8239;: glissez sur le labyrinthe pour avancer (un toucher arrête) · <kbd>Espace</kbd> tampon · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo3\" type=\"button\">Descendre au sous-sol</button><button class=\"btn\" id=\"btnBack3\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 4 -->\n    <div class=\"overlay\" id=\"ovBrief4\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N4 · RÉU</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 4</p><h2>La réunion</h2></div>\n        <p class=\"lede\">17&#8239;h&#8239;00. La porte de la salle de réunion se referme. Pendant que les collègues s’écharpent à coups de bulles de BD entre grimoires, CGCT et <i>Château</i> de Kafka, occupez-vous en coloriant discrètement votre chat sur votre dossier.</p>\n        <ul class=\"rules\">\n          <li><b>20 zones numérotées</b> composent le dessin du chat&#8239;: terminez tout le coloriage avant 18&#8239;h&#8239;30 (fin de la réunion).</li>\n          <li>Choisissez un <b>crayon</b> (<kbd>1</kbd> à <kbd>6</kbd> ou clic sur la palette), puis cliquez ou glissez sur les zones portant le même numéro.</li>\n          <li>Enchaînez les bonnes zones sans vous tromper de couleur pour faire grimper le <b>combo</b> et votre score.</li>\n          <li>Votre <b>Aura</b> met discrètement en surbrillance les zones correspondant au crayon sélectionné et augmente vos points.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Colorier les 20 zones du chat avant la fin de la réunion (18&#8239;h&#8239;30).</div>\n        <p class=\"keys\">Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> choisir le crayon · Souris ou doigt&#8239;: cliquer ou glisser sur le chat · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo4\" type=\"button\">Entrer en salle de réunion</button><button class=\"btn\" id=\"btnBack4\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 5 -->\n    <div class=\"overlay\" id=\"ovBrief5\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N5 · PAT</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 5</p><h2>Le dépoussiérage patrimonial</h2></div>\n        <p class=\"lede\">Alerte mycologique dans la crypte voûtée du sous-sol&#8239;! Combinaison de cosmonaute et spray antifongique au poing, repoussez l’invasion de champignons surgie des stalactites à la lueur des torches.</p>\n        <ul class=\"rules\">\n          <li><b>5 ouvrages patrimoniaux</b> vous servent d’abris devant vous&#8239;: <i>Chronique du Rhin</i>, <i>Herbier d’Alsace</i>, <b><i>Mulhouse en or</i></b>, <i>Atlas des Vosges</i> et <i>Codex du Bollwerk</i>. Chaque ouvrage encaisse <b>3 coups</b> (spores ou champignons) avant de céder.</li>\n          <li><b>Abritez-vous derrière les ouvrages</b> pour esquiver les attaques, puis <b>décalez-vous entre eux pour tirer</b>&#8239;: votre spray est bloqué par les livres (sans les abîmer).</li>\n          <li>Vous ne perdez <b>que si votre combinaison est touchée 3 fois</b> (3 cœurs d’intégrité). Les ouvrages encore debout à la fin rapportent un bonus de score et comptent pour les étoiles.</li>\n          <li>Attrapez les <b>capsules bonus</b>&#8239;: <b>Tir Laser</b> (ligne entière), <b>Bombe</b> (5 adversaires d’un coup), <b>Double-Jet</b> et <b>Souffleur HEPA</b> (<kbd>S</kbd>).</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Repousser 5 vagues de champignons (Mérule, Psilocybe, Amanite tue-mouche, Mexicain, LSD) puis vaincre le boss, <b>le Grand Mycelium</b>, sans perdre vos 3 cœurs de combinaison.</div>\n        <p class=\"keys\">Souris ou <kbd>←</kbd><kbd>→</kbd> / <kbd>Q</kbd><kbd>D</kbd>&#8239;: déplacer · Clic ou <kbd>Espace</kbd>&#8239;: tir (bonus auto) · <kbd>S</kbd>&#8239;: souffleur HEPA · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo5\" type=\"button\">Enfiler la combinaison</button><button class=\"btn\" id=\"btnBack5\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Briefing niveau 6 -->\n    <div class=\"overlay\" id=\"ovBrief6\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">N6 · PRO</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Niveau 6 · dernier niveau</p><h2>La promotion</h2></div>\n        <p class=\"lede\">La Commission Paritaire d’Avancement siège solennellement autour d’un tapis vert&#8239;! Suivez le <b>Sceau de Promotion</b> sous les gobelets du Président pour gravir cinq grades administratifs aussi désuets qu’absurdes.</p>\n        <ul class=\"rules\">\n          <li><b>5 échelons successifs</b>&#8239;: commencez par une <b>promotion nulle</b> (<b>2 gobelets</b>, +0,00&#8239;€), puis enchaînez <b>3</b>, <b>4</b>, <b>5</b> et enfin <b>6 gobelets</b>&#8239;!</li>\n          <li>Au début de chaque manche, un gobelet se soulève pour révéler le <b>Sceau d’Or</b>, puis le Président mélange les gobelets de plus en plus vite.</li>\n          <li>Une fois le mélange terminé, <b>cliquez sur le bon gobelet</b> (ou appuyez sur <kbd>1</kbd> à <kbd>6</kbd>) pour décrocher le grade supérieur.</li>\n          <li>Vous disposez de <b>3 recours gracieux</b> (cœurs)&#8239;: une erreur vous fait rejouer la manche en cours sans redescendre de grade.</li>\n          <li>Votre <b>Aura</b> augmente vos points et, au rang maximal, ralentit légèrement les mélanges les plus rapides.</li>\n        </ul>\n        <div class=\"objective\"><span>Objectif</span>Décrocher les 5 promotions successives (2, 3, 4, 5 puis 6 gobelets) avant d’épuiser vos 3 recours.</div>\n        <p class=\"keys\">Souris ou doigt&#8239;: cliquer sur un gobelet · Clavier&#8239;: <kbd>1</kbd>–<kbd>6</kbd> choisir un gobelet · <kbd>Espace</kbd> manche suivante · <kbd>P</kbd> pause</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnGo6\" type=\"button\">Passer devant la Commission</button><button class=\"btn\" id=\"btnBack6\" type=\"button\">Retour</button></div>\n      </div>\n    </div>\n\n    <!-- Pause -->\n    <div class=\"overlay\" id=\"ovPause\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">PAUSE</div>\n        <div class=\"card-head\"><p class=\"eyebrow\" id=\"pauseEyebrow\">Pause café</p><h2 id=\"pauseTitle\">Le guichet est en pause</h2></div>\n        <p class=\"lede\" id=\"pauseLede\">Les usagers attendent sagement. Personne ne perd patience tant que la pause dure.</p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnResume\" type=\"button\">Reprendre</button><button class=\"btn\" id=\"btnQuit\" type=\"button\">Abandonner le niveau</button></div>\n      </div>\n    </div>\n\n    <!-- Dark Library (combo sans erreur) -->\n    <div class=\"overlay\" id=\"ovDark\" hidden>\n      <div class=\"card dark-card\">\n        <div class=\"cote\">DARK LIBRARY</div>\n        <div class=\"card-head\"><p class=\"eyebrow\" id=\"darkEyebrow\">Combo ×5 sans erreur&#8239;!</p><h2>Passer en mode Dark Library&#8239;?</h2></div>\n        <p class=\"lede\" id=\"darkLede\">Cinq usagers servis sans la moindre faute… Les lumières vacillent, les éclairs grondent derrière la verrière et la musique gothique s’éveille. Osez-vous activer le mode <b>Dark Library</b>, ou ça vous fait trop peur&#8239;?</p>\n        <div class=\"btns\"><button class=\"btn primary dark-yes\" id=\"btnDarkYes\" type=\"button\">&#x1F319; Oui, entrer dans la Dark Library</button><button class=\"btn\" id=\"btnDarkNo\" type=\"button\">&#x1F630; Non, ça me fait trop peur…</button></div>\n      </div>\n    </div>\n\n    <!-- Bilan -->\n    <div class=\"overlay\" id=\"ovEnd\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\" id=\"endCote\">N1 · ACC</div>\n        <div class=\"card-head\"><p class=\"eyebrow\" id=\"endEyebrow\">Bilan de la matinée</p><h2 id=\"endTitle\">12&#8239;h&#8239;30, on ferme&#8239;!</h2></div>\n        <div class=\"stars big\" id=\"endStars\"></div>\n        <p class=\"lede\" id=\"endMsg\"></p>\n        <div class=\"secret\" id=\"endSecret\" hidden>\n          <strong>Tu es digne d’être bibliothécaire&#8239;!</strong>\n          <p>Tu as tenu l’accueil, calmé l’espace jeunesse, survécu au 8<sup>e</sup> sous-sol, résisté à la réunion d’équipe, sauvé les ouvrages patrimoniaux et décroché la plus absurde des promotions au bonneteau. Le conservateur t’accorde le titre perpétuel d’Archiviste-Plénipotentiaire des ouvrages improbables.</p>\n        </div>\n        <dl class=\"stats\" id=\"endStats\"></dl>\n        <p class=\"goal\" id=\"endGoal\"></p>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnRetry\" type=\"button\">Rejouer le niveau</button><button class=\"btn\" id=\"btnNext\" type=\"button\">Niveau suivant</button><button class=\"btn\" id=\"btnMenu\" type=\"button\">Menu</button></div>\n        <p class=\"next\" id=\"endNext\">Niveau suivant&#8239;: <b>L’espace jeunesse</b>.</p>\n      </div>\n    </div>\n\n    <!-- Quêtes annexes & Super-pouvoirs -->\n    <div class=\"overlay\" id=\"ovQuests\" hidden>\n      <div class=\"card\">\n        <div class=\"cote\">QUÊTES</div>\n        <div class=\"card-head\"><p class=\"eyebrow\">Pouvoirs secrets</p><h2>Quêtes annexes &amp; Super-pouvoirs</h2></div>\n        <p class=\"lede\">Explorez les décors et cliquez sur les éléments cachés au fil des 6 niveaux pour développer de véritables super-pouvoirs de bibliothécaire&#8239;!</p>\n        <div class=\"sq-list\" id=\"sqList\"></div>\n        <div class=\"btns\"><button class=\"btn primary\" id=\"btnCloseQuests\" type=\"button\">Fermer</button></div>\n      </div>\n    </div>";
 function mountOverlays(){
 const game=document.getElementById('game');
 if(game&&!document.getElementById('ovBrief')){

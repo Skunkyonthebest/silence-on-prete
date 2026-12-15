@@ -1,4 +1,4 @@
-import { D5_BOOKS, D5_SUIT, D5_WAVES } from '../data/level5-config.js';
+import { D5_BOOKS, D5_BOOK_HP, D5_SUIT, D5_WAVES } from '../data/level5-config.js';
 import { SFX } from '../engine/audio.js';
 import { getAuraInfo } from '../engine/aura.js';
 import { rnd } from '../engine/utils.js';
@@ -21,9 +21,9 @@ export function d5Reset(){
     cleared: 0, shots: 0, hits: 0, capDropped: false, waveCaps: 0, waveKills: 0,
     diveCd: 1.6, shake: 0, flash: 0, win: false,
     speech: D5_WAVES[0].msg,
-    hint: 'Visez les champignons · les capsules Laser et Bombe s’activent automatiquement au prochain tir !',
+    hint: 'Abritez-vous derrière les 5 ouvrages (3 coups chacun) et sortez entre eux pour tirer !',
     hintCls: 'tip',
-    books: D5_BOOKS.map(b => ({ ...b, alive: true, hurtT: 0 })),
+    books: D5_BOOKS.map(b => ({ ...b, alive: true, hp: D5_BOOK_HP, maxHp: D5_BOOK_HP, hurtT: 0 })),
     enemies: [], sprays: [], spores: [], caps: [], waves: [], laserFx: [], bombFx: [], parts: []
   });
   G.floats = [];

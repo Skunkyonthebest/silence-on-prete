@@ -1,5 +1,5 @@
 import { W } from '../data/level1-config.js';
-import { D5_WAVES } from '../data/level5-config.js';
+import { D5_BOOK_Y, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
 import { P } from '../data/palette.js';
 import { SFX } from '../engine/audio.js';
 import { getAuraInfo } from '../engine/aura.js';
@@ -29,14 +29,15 @@ export function d5Shoot(){
   D5.fireCd = (dbl ? .17 : .21) * (aura >= 2 ? .82 : 1);
   D5.recoil = .1;
   SFX.spray();
+  const sy = D5_PLAYER_Y - 30;
   if (dbl){
-    D5.sprays.push({ x: D5.x - 8, y: 106, vy: -215, w: 3, h: 7 }, { x: D5.x + 8, y: 106, vy: -215, w: 3, h: 7 });
+    D5.sprays.push({ x: D5.x - 8, y: sy + 4, vy: -215, w: 3, h: 7 }, { x: D5.x + 8, y: sy + 4, vy: -215, w: 3, h: 7 });
     D5.shots += 2;
   } else {
-    D5.sprays.push({ x: D5.x, y: 102, vy: -215, w: 3, h: 7 });
+    D5.sprays.push({ x: D5.x, y: sy, vy: -215, w: 3, h: 7 });
     D5.shots++;
   }
-  d5Burst(D5.x, 102, '#a9f3e2', 3);
+  d5Burst(D5.x, sy, '#a9f3e2', 3);
 }
 export function d5Hepa(){
   if (LEVEL !== 5 || G.state !== 'play') return;
@@ -44,10 +45,10 @@ export function d5Hepa(){
   D5.hepa--;
   D5.hepaCd = 1.6;
   D5.hepaUsed++;
-  D5.waves.push({ x: D5.x, y: 104, vy: -185, hw: 56 + getAuraInfo().level * 10 });
+  D5.waves.push({ x: D5.x, y: D5_PLAYER_Y - 28, vy: -185, hw: 56 + getAuraInfo().level * 10 });
   D5.shake = RM ? 0 : .18;
   SFX.hepa();
-  float('Souffleur HEPA !', D5.x, 102, '#9fd3e6', 5);
+  float('Souffleur HEPA !', D5.x, D5_PLAYER_Y - 32, '#9fd3e6', 5);
 }
 export function d5FireLaser(alive){
   D5.laserUsed++;
@@ -126,25 +127,29 @@ export function d5HurtSuit(reason){
   D5.streak = 0;
   D5.shake = RM ? 0 : .3;
   SFX.err();
-  d5Burst(D5.x, 126, '#ff8e72', 12);
-  float(reason, D5.x, 106, P.red, 5.2);
-  D5.hint = 'Votre combinaison a été touchée ! Esquivez les champignons et leurs spores.';
+  d5Burst(D5.x, D5_PLAYER_Y - 12, '#ff8e72', 12);
+  float(reason, D5.x, D5_PLAYER_Y - 30, P.red, 5.2);
+  D5.hint = 'Votre combinaison a été touchée ! Abritez-vous derrière les ouvrages.';
   D5.hintCls = 'err';
   if (D5.suit <= 0) d5End(false, 'Votre combinaison de cosmonaute est saturée de spores !');
 }
 export function d5HurtBook(book){
   if (!book || !book.alive) return;
+  book.hp = Math.max(0, (book.hp ?? 1) - 1);
+  book.hurtT = .55;
+  if (book.hp > 0){
+    SFX.tap();
+    d5Burst(book.x, D5_BOOK_Y + 2, '#d6c896', 7);
+    float(`${book.code} · ${book.hp}/${book.maxHp}`, clamp(book.x, 36, W - 36), D5_BOOK_Y - 6, '#ffe078', 4.6);
+    return;
+  }
   book.alive = false;
-  book.hurtT = 1.0;
-  D5.combo = 1;
-  D5.streak = 0;
-  D5.shake = RM ? 0 : .32;
+  D5.shake = RM ? 0 : .22;
   SFX.err();
-  d5Burst(book.x, 146, '#90e060', 14);
-  float(book.name + ' contaminé !', clamp(book.x, 48, W - 48), 130, P.red, 5);
-  D5.hint = book.name + ' a été touché par un champignon ! Protégez les ouvrages restants !';
+  d5Burst(book.x, D5_BOOK_Y + 2, '#90e060', 14);
+  float(book.name + ' détruit !', clamp(book.x, 48, W - 48), D5_BOOK_Y - 8, P.red, 4.8);
+  D5.hint = book.name + ' a cédé sous les spores ! Vous pouvez continuer, protégez votre combinaison !';
   D5.hintCls = 'err';
-  if (D5.books.every(b => !b.alive)) d5End(false, 'Tous les ouvrages patrimoniaux ont été contaminés par les champignons !');
 }
 export function d5KillEnemy(e, viaHepa){
   D5.cleared++;

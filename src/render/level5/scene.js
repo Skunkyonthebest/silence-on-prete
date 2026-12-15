@@ -1,5 +1,5 @@
 import { H, W } from '../../data/level1-config.js';
-import { D5_DRIPS, D5_TORCHES, D5_WAVES } from '../../data/level5-config.js';
+import { D5_DRIPS, D5_PLAYER_Y, D5_TORCHES, D5_WAVES } from '../../data/level5-config.js';
 import { P } from '../../data/palette.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp, rnd } from '../../engine/utils.js';
@@ -131,8 +131,9 @@ export function d5Render(){
   // 9. Faisceaux du Tir Laser (vertical + ligne horizontale complète)
   for (const l of D5.laserFx){
     const a = 1 - l.t / l.dur;
-    R(ctx, `rgba(255,95,185,${(a * .58).toFixed(2)})`, l.x - 4, l.y, 8, 100 - l.y);
-    R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, l.x - 1, l.y, 2, 100 - l.y);
+    const ly0 = D5_PLAYER_Y - 32;
+    R(ctx, `rgba(255,95,185,${(a * .58).toFixed(2)})`, l.x - 4, l.y, 8, ly0 - l.y);
+    R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, l.x - 1, l.y, 2, ly0 - l.y);
     R(ctx, `rgba(255,80,175,${(a * .68).toFixed(2)})`, 0, l.y - 6, W, 12);
     R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, 0, l.y - 2, W, 4);
   }
@@ -165,8 +166,8 @@ export function d5Render(){
   // 13. Particules d'explosion antifongique
   for (const p of D5.parts) R(ctx, p.col, p.x, p.y, p.r, p.r);
 
-  // 14. Bibliothécaire cosmonaute avec son spray & lampe frontale
-  drawCosmoLibrarian(D5.x, 132);
+  // 14. Bibliothécaire cosmonaute derrière les 5 ouvrages-abris
+  drawCosmoLibrarian(D5.x, D5_PLAYER_Y);
 
   drawAtmosphere5();
   if (psyche) drawPsycheTint5();

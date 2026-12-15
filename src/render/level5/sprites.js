@@ -1,3 +1,4 @@
+import { D5_BOOK_Y } from '../../data/level5-config.js';
 import { AGENT, P } from '../../data/palette.js';
 import { drawAuraPixels, getAuraInfo } from '../../engine/aura.js';
 import { S } from '../../engine/runtime.js';
@@ -7,60 +8,54 @@ import { R, T, ctx } from '../canvas.js';
 import { d5Glow } from './bg-crypt.js';
 
 export function drawBook5(b){
-  const x = b.x, y = 141;
-  // Cartouche gravé doré liant l'ouvrage sur l'autel à son cartel HTML en dessous
-  R(ctx, P.ink, x - 14, 151, 28, 8);
-  R(ctx, b.alive ? (b.gold ? '#52380e' : '#211d2a') : '#182117', x - 13, 152, 26, 6);
-  R(ctx, b.alive ? (b.gold ? '#ffe078' : '#a88444') : '#4e6644', x - 13, 152, 26, 1);
-  T(ctx, b.code, x, 155.3, 4.3, !b.alive ? '#8aa376' : b.gold ? '#ffec94' : '#fff4d8', 'center', null, '700');
-
+  const x = b.x, y = D5_BOOK_Y;
   if (!b.alive){
-    // Ouvrage contaminé envahi de mycélium + fumerolles vertes
-    R(ctx, 'rgba(0,0,0,.48)', x - 12, y + 8, 24, 2);
-    R(ctx, P.ink, x - 11, y - 1, 22, 10);
-    R(ctx, '#3b3732', x - 10, y, 20, 8);
-    R(ctx, '#5c8a3c', x - 9, y + 1, 6, 3);
-    R(ctx, '#80b854', x + 2, y + 3, 7, 3);
-    R(ctx, '#a6db6c', x - 7, y + 2, 2, 1);
-    R(ctx, '#c9962c', x - 10, y + 4, 20, 2);
-    R(ctx, '#1b1a18', x - 6, y + 4, 3, 2); R(ctx, '#1b1a18', x + 3, y + 4, 3, 2);
-    if (!RM){
-      const wisp = (G.clk * .9 + x) % 1;
-      R(ctx, `rgba(140,225,95,${((1 - wisp) * .45).toFixed(2)})`, x + Math.sin(wisp * 6) * 4, y - 2 - wisp * 8, 2, 1);
-    }
+    // Emplacement vide discret : laisse passer le vide (tirs, spores et champignons)
+    R(ctx, 'rgba(10,12,18,.42)', x - 8, y + 7, 16, 2);
+    R(ctx, 'rgba(92,138,60,.28)', x - 5, y + 7, 10, 1);
     return;
   }
+  const hp = b.hp ?? 3, maxHp = b.maxHp ?? 3;
+  const flash = b.hurtT > .35;
 
-  // Halo doré radial doux sous « Mulhouse en or » + étoiles montantes
+  // Halo doré radial doux sous « Mulhouse en or »
   if (b.gold){
     const pulse = RM ? .85 : .78 + Math.sin(G.clk * 3.2) * .22;
-    d5Glow(x, y + 3, 22, `rgba(255,220,104,${(.24 * pulse).toFixed(3)})`, `rgba(255,186,62,${(.08 * pulse).toFixed(3)})`);
-    if (!RM){
-      for (let i = 0; i < 2; i++){
-        const ph = (G.clk * .65 + i * .5) % 1;
-        R(ctx, `rgba(255,244,180,${(Math.sin(ph * Math.PI) * .7).toFixed(2)})`, x - 8 + i * 16 + Math.sin(ph * 5) * 2, y - 2 - ph * 10, 1, 1);
-      }
-    }
+    d5Glow(x, y + 3, 20, `rgba(255,220,104,${(.22 * pulse).toFixed(3)})`, `rgba(255,186,62,${(.07 * pulse).toFixed(3)})`);
   }
-  R(ctx, 'rgba(8,5,10,.58)', x - 12, y + 8, 24, 2);
-  // Reliure 16-bit enluminée avec tranche parchemin, nerfs et fermoirs
-  R(ctx, P.ink, x - 12, y - 2, 24, 11);
-  R(ctx, b.col, x - 11, y - 1, 22, 9);
-  R(ctx, 'rgba(0,0,0,.26)', x - 11, y + 6, 22, 2);
-  R(ctx, 'rgba(255,255,255,.22)', x - 10, y - 1, 20, 1);
-  R(ctx, '#faf0d8', x - 9, y, 18, 2);
-  R(ctx, '#d9c89e', x - 9, y + 1, 18, 1);
-  R(ctx, b.trim, x - 11, y - 1, 3, 2); R(ctx, b.trim, x + 8, y - 1, 3, 2);
-  R(ctx, b.trim, x - 11, y + 6, 3, 2); R(ctx, b.trim, x + 8, y + 6, 3, 2);
+  R(ctx, 'rgba(6,5,10,.55)', x - 13, y + 9, 26, 2);
+
+  // Reliure-abri 16-bit (26x11) avec dégradation progressive selon les PV (3 -> 2 -> 1)
+  R(ctx, hp === 1 && Math.floor(G.clk * 8) % 2 === 0 ? '#ff6a54' : P.ink, x - 13, y - 2, 26, 11);
+  R(ctx, flash ? '#fffdf5' : b.col, x - 12, y - 1, 24, 9);
+  R(ctx, 'rgba(0,0,0,.26)', x - 12, y + 6, 24, 2);
+  R(ctx, 'rgba(255,255,255,.22)', x - 11, y - 1, 22, 1);
+  R(ctx, '#faf0d8', x - 10, y, 20, 2);
+  R(ctx, '#d9c89e', x - 10, y + 1, 20, 1);
+  R(ctx, b.trim, x - 12, y - 1, 3, 2); R(ctx, b.trim, x + 9, y - 1, 3, 2);
+  R(ctx, b.trim, x - 12, y + 6, 3, 2); R(ctx, b.trim, x + 9, y + 6, 3, 2);
   R(ctx, P.ink, x - 3, y + 2, 6, 5);
   R(ctx, b.trim, x - 2, y + 3, 4, 3);
   if (b.gold){
-    R(ctx, '#fff5ba', x - 10, y + 1, 2, 5);
-    R(ctx, '#fff5ba', x + 8, y + 1, 2, 5);
+    R(ctx, '#fff5ba', x - 11, y + 1, 2, 5);
+    R(ctx, '#fff5ba', x + 9, y + 1, 2, 5);
     R(ctx, '#e02c2c', x - 1, y + 4, 2, 1);
-    const gl = Math.floor(G.clk * 4) % 5;
-    if (gl === 0) R(ctx, '#fffdf5', x + 5, y + 2, 2, 1);
-    else if (gl === 2) R(ctx, '#fffdf5', x - 6, y + 4, 1, 1);
+  }
+  // Dégradation visuelle : 1er impact (hp <= 2) puis état critique (hp === 1)
+  if (hp <= 2){
+    R(ctx, '#1b171c', x - 8, y - 1, 2, 4); R(ctx, '#1b171c', x - 6, y + 2, 2, 2);
+    R(ctx, '#6ba642', x - 10, y + 1, 4, 2); R(ctx, '#92d65c', x - 9, y + 1, 2, 1);
+  }
+  if (hp === 1){
+    R(ctx, '#1b171c', x + 5, y - 1, 2, 5); R(ctx, '#1b171c', x + 3, y + 3, 2, 3);
+    R(ctx, '#5a8e38', x + 4, y + 2, 6, 3); R(ctx, '#a6e86c', x + 6, y + 3, 3, 1);
+    R(ctx, '#3b3732', x - 4, y + 4, 7, 3);
+  }
+  // Jauge discrète de résistance (3 points) + code romain
+  for (let i = 0; i < maxHp; i++){
+    const px = x - 6 + i * 5;
+    R(ctx, P.ink, px - 1, y + 9, 4, 3);
+    R(ctx, i < hp ? (hp === 1 ? '#ff6a54' : b.gold ? '#ffe078' : '#7dff8a') : '#2a2430', px, y + 10, 2, 1);
   }
 }
 export function drawCosmoLibrarian(x, y){

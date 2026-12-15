@@ -211,33 +211,16 @@ export function drawBG5(g){
   R(g, '#dfa944', 14, 27, 24, 1);
   T(g, '12°C 78%', 26, 31, 3.2, '#96f6c8', 'center');
 
-  // 7. Sol dallé en pierre de crypte + autel gothique drapé de velours plissé pour les 5 livres
-  R(g, '#141722', 0, 132, W, 8);
-  for (let fx = 0; fx < W; fx += 16){
-    R(g, '#292f3f', fx + 1, 133, 14, 5);
-    R(g, '#3e465c', fx + 1, 133, 13, 1);
-    R(g, '#1b1f2c', fx + 1, 137, 14, 1);
+  // 7. Sol dallé en pierre de crypte jusqu'en bas (zone de déplacement derrière les 5 ouvrages-abris)
+  R(g, '#10131d', 0, 128, W, 32);
+  for (let row = 0; row < 4; row++){
+    const fy = 129 + row * 8, off = (row % 2) * 8;
+    for (let fx = -8 + off; fx < W; fx += 16){
+      R(g, row < 2 ? '#232938' : '#2a3042', fx + 1, fy, 14, 6);
+      R(g, row < 2 ? '#363f54' : '#414a63', fx + 1, fy, 13, 1);
+      R(g, '#161a26', fx + 1, fy + 6, 14, 1);
+    }
   }
-  R(g, '#0c0e15', 0, 139, W, 21);
-  R(g, '#363c4e', 4, 139, W - 8, 20);
-  R(g, '#555e78', 4, 139, W - 8, 1);
-  for (let dx = 8; dx < W - 8; dx += 8) R(g, '#1d212e', dx, 140, 4, 2);
-  // Drap de velours bordeaux profond avec plis verticaux et galon or
-  R(g, '#3a111b', 8, 141, W - 16, 17);
-  R(g, '#5c1d2c', 10, 142, W - 20, 15);
-  R(g, '#78293c', 10, 142, W - 20, 2);
-  for (let vx = 14; vx < W - 14; vx += 10){
-    if (vx >= 130 && vx <= 188) continue;
-    R(g, 'rgba(28,6,12,.28)', vx, 143, 2, 14);
-    R(g, 'rgba(165,58,78,.18)', vx + 3, 143, 2, 13);
-  }
-  R(g, '#dca844', 8, 141, W - 16, 1);
-  R(g, '#a87d2c', 8, 157, W - 16, 1);
-  // Alcôve dorée centrale spéciale pour « Mulhouse en or »
-  R(g, '#291b06', 132, 141, 56, 17);
-  R(g, '#6e4a12', 134, 142, 52, 15);
-  R(g, '#8a5e18', 136, 143, 48, 13);
-  R(g, '#ffe078', 133, 141, 54, 1);
-  R(g, '#ffe078', 133, 142, 1, 15);
-  R(g, '#ffe078', 186, 142, 1, 15);
+  R(g, '#dca844', 0, 128, W, 1);
+  R(g, 'rgba(220,168,68,.28)', 0, 129, W, 1);
 }

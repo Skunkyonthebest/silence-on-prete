@@ -113,12 +113,12 @@ export function d5Hud(){
   }
   const shelf = $('d5Shelf');
   if (shelf && D5.books){
-    const skey = D5.books.map(b => b.alive ? '1' : '0').join('');
+    const skey = D5.books.map(b => b.alive ? String(b.hp ?? 3) : '0').join('');
     if (HC.d5shelf !== skey){
       HC.d5shelf = skey;
       shelf.innerHTML = D5.books.map(b =>
         `<div class="d5card${b.gold ? ' gold' : ''}${b.alive ? '' : ' ko'}">`
-        + `<span class="d5card-top"><i class="d5card-dot" style="background:${b.alive ? b.col : '#6b9445'}"></i>${fr(b.alive ? b.code : 'Contaminé')}</span>`
+        + `<span class="d5card-top"><i class="d5card-dot" style="background:${b.alive ? b.col : '#6b9445'}"></i>${fr(b.alive ? `${b.code} · ${b.hp ?? 3}/${b.maxHp ?? 3}` : 'Détruit')}</span>`
         + `<span class="d5card-title">${fr(b.name)}</span></div>`
       ).join('');
     }

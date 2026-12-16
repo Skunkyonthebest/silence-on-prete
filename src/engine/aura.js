@@ -1,4 +1,4 @@
-import { AURA_RANKS, AURA_TRACKS, MEDAL_NAMES } from '../data/aura.js';
+import { AURA_RANKS, AURA_TRACKS, MEDAL_LIST, MEDAL_NAMES } from '../data/aura.js';
 import { sqSfxPower } from './audio.js';
 import { coolSyncUI } from './jukebox.js';
 import { sqUnlockedCount } from './quests.js';
@@ -104,4 +104,36 @@ export function drawAuraPixels(cx, cy, lvl, small){
     const col = i % 2 === 0 ? `rgba(255,220,110,${(.55 + .35 * pulse).toFixed(2)})` : `rgba(205,165,255,${(.45 + .35 * pulse).toFixed(2)})`;
     R(ctx, col, sx, sy, 1, 1);
   }
+}
+export function getMedalStats(){
+  const map = store.get('sop.medals') || {};
+  const count = MEDAL_LIST.filter(m => !!map[m.id]).length;
+  return { count, total: MEDAL_LIST.length, map };
+}
+export function renderMedalsModal(){
+  const box = $('sqMedalsList');
+  if (!box) return;
+  const { count, total, map } = getMedalStats();
+  const tabM = $('sqTabMedals');
+  if (tabM) tabM.textContent = `🏅 Médailles (${count}/${total})`;
+  box.innerHTML = MEDAL_LIST.map(m => {
+    const got = !!map[m.id];
+    const hiddenSecret = !got && m.secret;
+    const title = hiddenSecret ? 'Médaille secrète' : m.name;
+    const icon = hiddenSecret ? '🔒' : m.icon;
+    const desc = hiddenSecret ? 'Accomplissez un exploit majeur de la campagne pour la révéler.' : m.hint;
+    const badge = got ? 'OBTENUE ✓' : (m.secret ? 'SECRET' : m.lvl);
+    return `<div class="medal-card${got ? ' unlocked' : ''}${hiddenSecret ? ' secret' : ''}">`
+      + `<div class="sq-head"><b>${icon} ${fr(title)}</b><span class="sq-badge">${fr(badge)}</span></div>`
+      + `<p class="sq-clue">${fr(desc)}</p></div>`;
+  }).join('');
+}
+export function setQuestsTab(tab){
+  const isMedals = tab === 'medals';
+  const qList = $('sqList'), mList = $('sqMedalsList');
+  const tQ = $('sqTabQuests'), tM = $('sqTabMedals');
+  if (qList) qList.hidden = isMedals;
+  if (mList) mList.hidden = !isMedals;
+  if (tQ){ tQ.classList.toggle('active', !isMedals); tQ.setAttribute('aria-selected', String(!isMedals)); }
+  if (tM){ tM.classList.toggle('active', isMedals); tM.setAttribute('aria-selected', String(isMedals)); }
 }

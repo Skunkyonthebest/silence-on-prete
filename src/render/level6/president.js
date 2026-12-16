@@ -87,9 +87,10 @@ function drawNormalPresident6(px, py, bob, blink, ctx){
 }
 
 function drawFrankensteinPresident6(px, py, bob, blink, ctx){
-  const spark = !RM && ((G.clk * 2.4) % 1) > .84;
+  const surge = P6.gavelT > 0;
+  const spark = !RM && (surge || ((G.clk * 2.4) % 1) > .84);
   // Halo vert-électrique + violet gothique derrière le Jury Frankenstein
-  p6Glow(px, py - 25, 36, spark ? 'rgba(128,248,255,.28)' : 'rgba(104,232,126,.18)', 'rgba(126,64,224,.07)');
+  p6Glow(px, py - 25, surge ? 44 : 36, spark ? 'rgba(128,248,255,.34)' : 'rgba(104,232,126,.18)', 'rgba(126,64,224,.09)');
 
   // Épaules carrées massives + redingote sombre rapiécée 4 tons
   R(ctx, '#0b0810', px - 20, py - 25 + bob, 40, 26);
@@ -176,6 +177,11 @@ function drawFrankensteinPresident6(px, py, bob, blink, ctx){
   if (spark){
     R(ctx, '#7ef4ff', px - 20, py - 40 + bob, 3, 1); R(ctx, '#ffffff', px - 18, py - 38 + bob, 2, 1);
     R(ctx, '#7ef4ff', px + 17, py - 37 + bob, 3, 1); R(ctx, '#ffffff', px + 16, py - 39 + bob, 2, 1);
+    if (surge){
+      const j = Math.floor(G.clk * 24) % 2;
+      R(ctx, '#96fbff', px - 24, py - 42 + j + bob, 4, 1); R(ctx, '#ffffff', px - 22, py - 44 + j + bob, 2, 2);
+      R(ctx, '#96fbff', px + 20, py - 42 - j + bob, 4, 1); R(ctx, '#ffffff', px + 21, py - 44 - j + bob, 2, 2);
+    }
   }
 
   // Grandes mains vertes cousues de Frankenstein (applaudit si bonne réponse)

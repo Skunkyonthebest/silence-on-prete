@@ -11,6 +11,7 @@ import { p6Glow } from './bg-commission.js';
 import { drawAssessors6 } from './assessors.js';
 import { drawAtmosphere6, drawJuryTable6 } from './cups.js';
 import { drawPresident6 } from './president.js';
+import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function p6Render(){
@@ -138,4 +139,5 @@ export function p6Render(){
   sqRenderOverlay();
   drawFloats();
   ctx.restore();
+  applyHD2DPost(6, isNightMode() || P6.darkOral);
 }

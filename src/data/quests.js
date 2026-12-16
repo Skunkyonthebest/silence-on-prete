@@ -10,7 +10,7 @@ export const SIDE_QUESTS = [
     id: 'animals', icon: '🐾', title: 'L’Ami des Animaux', goal: 10, sub: { cat: 5, raven: 5 }, power: 'cat',
     powerName: '🐾 L’Ami des Animaux',
     clue: 'Caressez 5 fois Pluton le chat noir (N1, N2, N4, N6) ET cliquez 5 fois sur le Corbeau (N1, N2) au fil de la partie.',
-    desc: 'Les animaux viennent vous prêter main-forte régulièrement ! Le Corbeau range le chariot ou calme la file (N1), livre un livre aux enfants (N2) ou attaque un champignon (N5) ; Pluton colorie une zone (N4), flaire le Sceau d’Or (N6) et offre +15 % de score !'
+    desc: 'Les animaux viennent vous prêter main-forte régulièrement ! Le Corbeau range le chariot ou calme la file (N1), livre un livre aux enfants (N2) ou attaque un champignon (N5) ; Pluton colorie une zone (N4), souffle la bonne réponse à l’oral (N6) et offre +15 % de score !'
   },
   {
     id: 'necro', icon: '📖', title: 'Malédiction du Necronomicon', goal: 5, power: 'necro',

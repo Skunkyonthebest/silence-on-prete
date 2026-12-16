@@ -1,9 +1,9 @@
-import { M4_COLORS, M4_ZONES, M_DAY } from '../data/level4-config.js';
+import { M4_COLORS, M4_WATCH, M4_ZONES, M_DAY } from '../data/level4-config.js';
 import { P } from '../data/palette.js';
 import { SFX, audio } from '../engine/audio.js';
 import { getAuraInfo } from '../engine/aura.js';
 import { LEVEL } from '../engine/runtime.js';
-import { $, RM } from '../engine/utils.js';
+import { $, RM, pick } from '../engine/utils.js';
 import { float } from './level1-effects.js';
 import { mEnd, mMult } from './level4-meeting.js';
 import { G, M } from './state.js';
@@ -42,6 +42,21 @@ export function mMeow(kind = 'normal', label = 'Miaou !', onSheet = false){
 }
 export function mPaintZone(zoneId){
   if (LEVEL !== 4 || G.state !== 'play' || M.win) return;
+  if (M.watchPhase === 'look'){
+    if (!M.watchCaught){
+      M.watchCaught = true;
+      M.watchHits = (M.watchHits || 0) + 1;
+      M.mistakes++; M.streak = 0; M.combo = 1;
+      M.t = Math.min(M_DAY - .2, M.t + M4_WATCH.penSec);
+      M.shake = RM ? 0 : .32; M.flash = .4; M.heroAct = 'oops'; M.heroActT = .85; M.paintDown = false;
+      SFX.err();
+      float('GRILLÉE ! −4 s', 248, 142, P.red, 5.6);
+      M.hint = `${M.watchWho} : « ${pick(M4_WATCH.caughtLines)} »`;
+      M.hintCls = 'err';
+      mHud();
+    }
+    return;
+  }
   const z = M4_ZONES.find(item => item.id === zoneId);
   if (!z) return;
   if (M.filled && M.filled[z.id]){

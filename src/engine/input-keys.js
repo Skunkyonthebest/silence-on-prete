@@ -2,6 +2,7 @@ import { ACTIONS, SPACES } from '../data/level1-config.js';
 import { BOOKS } from '../data/level2-config.js';
 import { SFX, audio } from './audio.js';
 import { getMusicVol, getSfxVol, setMusicVol, setSfxVol } from './audio-fx.js';
+import { setQuestsTab } from './aura.js';
 import { kFront, kSelect, kThrow } from './collisions-l2.js';
 import { closeMusicMenu, coolSyncUI, syncMusicVolume, toggleMusicMenu } from './jukebox.js';
 import { closeQuests, openQuests, sqHas } from './quests.js';
@@ -67,9 +68,11 @@ export function initKeyInput() {
     const sm = $('soundMenu'), sw = $('soundWrap');
     if (sm && !sm.hidden && sw && !sw.contains(e.target)) closeSoundMenu();
   });
-  $('btnQuests').addEventListener('click', openQuests);
-  $('btnQuestsTitle').addEventListener('click', openQuests);
+  $('btnQuests').addEventListener('click', () => openQuests('quests'));
+  $('btnQuestsTitle').addEventListener('click', () => openQuests('quests'));
   $('btnCloseQuests').addEventListener('click', closeQuests);
+  if ($('sqTabQuests')) $('sqTabQuests').addEventListener('click', () => setQuestsTab('quests'));
+  if ($('sqTabMedals')) $('sqTabMedals').addEventListener('click', () => setQuestsTab('medals'));
   {
     const bs = $('btnSound'), sm = $('soundMenu'), bm = $('btnSoundMute'), vm = $('volMusic'), vs = $('volSfx');
     const syncSoundUI = () => {

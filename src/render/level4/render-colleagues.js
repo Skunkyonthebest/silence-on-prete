@@ -2,7 +2,7 @@ import { P } from '../../data/palette.js';
 import { S } from '../../engine/runtime.js';
 import { RM } from '../../engine/utils.js';
 import { G, M } from '../../entities/state.js';
-import { R, ctx } from '../canvas.js';
+import { R, T, ctx } from '../canvas.js';
 
 export function mRenderColleagues() {
   // 7. Rangée arrière : 3 collègues expressifs 16-bit dans des fauteuils club en cuir vert
@@ -121,6 +121,28 @@ export function mRenderColleagues() {
       R(ctx, '#3d6fb6', x - 10, y - 12 - bob, 3, 5);
       R(ctx, '#f0c85e', x - 10, y - 12 - bob, 1, 5);
       R(ctx, '#fffaf0', x - 9, y - 11 - bob, 2, 1);
+    }
+  }
+  // Regard suspicieux de la Direction ou du conservateur vers le carnet de coloriage
+  if (M.watchPhase === 'warn' || M.watchPhase === 'look'){
+    const isDir = M.watchWho === 'Direction';
+    const wx = isDir ? 86 : 158, wy = isDir ? 116 : 116;
+    const pulse = RM ? 1 : (.65 + .35 * Math.sin(G.clk * 14));
+    if (M.watchPhase === 'look'){
+      ctx.save();
+      const col = M.watchCaught ? `rgba(225,48,60,${(.36 * pulse).toFixed(2)})` : `rgba(255,196,64,${(.26 * pulse).toFixed(2)})`;
+      const cg = ctx.createLinearGradient(wx * S, wy * S, 242 * S, 152 * S);
+      cg.addColorStop(0, col); cg.addColorStop(1, 'rgba(255,90,64,0)');
+      ctx.fillStyle = cg;
+      ctx.beginPath();
+      ctx.moveTo(wx * S, wy * S);
+      ctx.lineTo(222 * S, 166 * S);
+      ctx.lineTo(264 * S, 140 * S);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+      T(ctx, M.watchCaught ? '!!' : '👀', wx, wy - 20, 7, M.watchCaught ? '#ff4a5a' : '#ffe066', 'center', P.ink, '700');
+    } else {
+      T(ctx, '!', wx, wy - 20, 7.5, '#ffd36a', 'center', P.ink, '700');
     }
   }
 }

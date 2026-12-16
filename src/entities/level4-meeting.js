@@ -1,11 +1,11 @@
 import { H4, W } from '../data/level1-config.js';
-import { M4_ZONES, M_DAY, M_DEBATE } from '../data/level4-config.js';
+import { M4_WATCH, M4_ZONES, M_DAY, M_DEBATE } from '../data/level4-config.js';
 import { SFX, audio } from '../engine/audio.js';
 import { notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
 import { sqProgress } from '../engine/quests.js';
 import { LEVEL, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
-import { $, clamp, fr, pick, store } from '../engine/utils.js';
+import { $, clamp, fr, pick, rnd, store } from '../engine/utils.js';
 import { float, updateFloats } from './level1-effects.js';
 import { mMeow } from './level4-coloring.js';
 import { G, HC, M } from './state.js';
@@ -16,6 +16,7 @@ import { mHud } from '../render/ui/hud-levels.js';
 import { starsHTML } from '../render/ui/icons.js';
 
 export function mReset(){
+  const [d0, d1] = M4_WATCH.firstDelay;
   Object.assign(M, {
     t: 0, score: 0, rawScore: 0, combo: 1, bestCombo: 1, streak: 0, mistakes: 0,
     colored: 0, selColor: 1, filled: {}, paintDown: false,
@@ -25,6 +26,8 @@ export function mReset(){
     hint: 'Choisissez un crayon (1 à 6) et coloriez les 20 zones du chat avant 18 h 30 !',
     hintCls: 'tip',
     borisAtProj: false, heroAct: null, heroActT: 0,
+    watchPhase: 'idle', watchWho: 'Direction', watchT: d0 + rnd() * (d1 - d0),
+    watchCaught: false, watchSafe: 0, watchHits: 0,
     shake: 0, flash: 0, catPurr: 0, catMeow: 0, catPets: 0, paintFresh: false, win: false
   });
   const sayEl = $('m4CatSay');
@@ -115,6 +118,35 @@ export function mUpdate(dt){
     else SFX.page();
   }
 
+  // Cycle de vigilance : la Direction ou le conservateur jette un œil vers le carnet !
+  M.watchT -= dt;
+  if (M.watchPhase === 'idle' && M.watchT <= 0 && M.t < M_DAY - 4 && !M.win){
+    M.watchPhase = 'warn';
+    M.watchWho = rnd() < .6 ? 'Direction' : 'Le conservateur';
+    M.watchT = M4_WATCH.warnDur;
+    M.watchCaught = false;
+    SFX.bip();
+    M.hint = `⚠️ ${M.watchWho} tourne la tête vers vous… posez le crayon !`;
+    M.hintCls = 'err';
+  } else if (M.watchPhase === 'warn' && M.watchT <= 0){
+    M.watchPhase = 'look';
+    M.watchT = M4_WATCH.lookDur;
+    M.hint = `👀 ${M.watchWho} vous observe ! Ne coloriez pas !`;
+    M.hintCls = 'err';
+  } else if (M.watchPhase === 'look' && M.watchT <= 0){
+    const [g0, g1] = M4_WATCH.gap;
+    M.watchPhase = 'idle';
+    M.watchT = g0 + rnd() * (g1 - g0);
+    if (!M.watchCaught){
+      M.watchSafe++;
+      M.rawScore += M4_WATCH.safeBonus; M.score = Math.round(M.rawScore);
+      M.heroAct = 'happy'; M.heroActT = .55;
+      float(`Discrète ! +${M4_WATCH.safeBonus}`, 248, 146, '#7dff8a', 5.0);
+      M.hint = 'Ouf, personne n’a rien vu ! Reprenez votre coloriage.';
+      M.hintCls = 'tip';
+    }
+  }
+
   if (M.t >= M_DAY && !M.win){
     mEnd(false);
     return;
@@ -129,6 +161,7 @@ export function mEnd(win){
   if (G.state !== 'play') return;
   G.state = 'end'; M.win = win;
   M.paintDown = false;
+  M.watchPhase = 'idle';
   const total = M4_ZONES.length;
   const timeUsed = Math.min(M_DAY, Math.round(M.t));
   const timeLeft = Math.max(0, Math.round(M_DAY - M.t));
@@ -156,15 +189,15 @@ export function mEnd(win){
     ['Temps utilisé', `${timeUsed} s`],
     ['Temps restant', `${timeLeft} s`],
     ['Erreurs de crayon', M.mistakes],
-    ['Meilleur combo', '×' + M.bestCombo.toFixed(1).replace('.', ',')],
-    ['Répliques entendues', (M.beatIdx + 1) + ' / ' + M_DEBATE.length]
+    ['Regards esquivés', `${M.watchSafe || 0}${M.watchHits ? ` (${M.watchHits} grillée${M.watchHits > 1 ? 's' : ''})` : ''}`],
+    ['Meilleur combo', '×' + M.bestCombo.toFixed(1).replace('.', ',')]
   ];
   $('endStats').innerHTML = st.map(([k, v]) => `<div><dt>${fr(k)}</dt><dd>${fr(String(v))}</dd></div>`).join('');
   const g = $('endGoal'); g.className = 'goal ' + (win ? 'ok' : 'ko');
   g.textContent = fr(win
     ? `Objectif rempli : 20 / 20 zones coloriées en ${timeUsed} s (${M.mistakes} erreur${M.mistakes > 1 ? 's' : ''}).`
     : `Objectif manqué : ${M.colored} / ${total} zones coloriées à 18 h 30.`);
-  $('endNext').innerHTML = fr(win ? 'Niveau suivant : <b>Le dépoussiérage patrimonial</b>, le dernier.' : 'Encore un effort : le dernier niveau vous attend.');
+  $('endNext').innerHTML = fr(win ? 'Niveau suivant : <b>Le dépoussiérage patrimonial</b>.' : 'Encore un effort : le dépoussiérage patrimonial vous attend.');
   $('btnNext').hidden = !win;
   banner(win ? 'Coloriage terminé !' : '18 h 30 · Temps écoulé !');
   SFX.end();

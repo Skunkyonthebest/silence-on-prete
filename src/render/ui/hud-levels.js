@@ -77,6 +77,19 @@ export function mHud(){
   const pcol = pct >= 100 ? 'var(--green)' : leftSec <= 12 && pct < 75 ? 'var(--red)' : 'var(--brass)';
   if (pb && HC.m4pc !== pcol){ HC.m4pc = pcol; pb.style.background = pcol; }
   setT('m4ErrTxt', String(M.mistakes || 0));
+  const cw = $('m4ColorWrap'), wp = $('m4WatchPill');
+  const wSig = `${M.watchPhase || 'idle'}|${M.watchCaught ? 1 : 0}|${M.watchWho || ''}`;
+  if (cw && HC.m4w !== wSig){
+    HC.m4w = wSig;
+    const isWarn = M.watchPhase === 'warn', isLook = M.watchPhase === 'look';
+    cw.classList.toggle('watch-warn', isWarn);
+    cw.classList.toggle('watch-look', isLook);
+    cw.classList.toggle('watch-caught', isLook && !!M.watchCaught);
+    if (wp){
+      wp.hidden = !isWarn && !isLook;
+      wp.textContent = fr(isLook ? (M.watchCaught ? '🚨 GRILLÉE ! −4 s' : `👀 ${M.watchWho} regarde !`) : isWarn ? `⚠️ ${M.watchWho}…` : '');
+    }
+  }
   mRenderBubbles();
   updateAuraHud();
 }

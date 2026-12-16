@@ -1,7 +1,7 @@
 import { W } from '../data/level1-config.js';
 import { SIDE_QUESTS } from '../data/quests.js';
 import { audio, sqSfxPower } from './audio.js';
-import { unlockMedal, updateAuraHud } from './aura.js';
+import { getMedalStats, renderMedalsModal, setQuestsTab, unlockMedal, updateAuraHud } from './aura.js';
 import { isNightMode } from './jukebox.js';
 import { LEVEL, setLast } from './runtime.js';
 import { OVERLAYS, show } from './screens.js';
@@ -48,9 +48,9 @@ function syncPowerBtn(btn, showBtn, night, cd, icon, label, nightTitle){
   btn.title = fr(night ? nightTitle : 'En veille (Bibliothèque normale) · cliquez ou lancez une musique 🎧 pour passer en Mode Nuit');
 }
 export function sqSyncUI(){
-  const unlocked = sqUnlockedCount(), night = isNightMode();
+  const unlocked = sqUnlockedCount(), night = isNightMode(), med = getMedalStats();
   const cnt = $('sqTitleCount'), hint = $('sqTitleHint'), qBtn = $('btnQuests');
-  if (cnt) cnt.textContent = `${unlocked} / ${SIDE_QUESTS.length}`;
+  if (cnt) cnt.textContent = `${unlocked}/${SIDE_QUESTS.length} ★ · ${med.count}/${med.total} 🏅`;
   if (hint){
     hint.textContent = fr(unlocked === 0
       ? 'Cliquez sur les soucoupes, Pluton, le Corbeau, le Necronomicon, Cthulhu et Usher !'
@@ -67,6 +67,8 @@ export function sqSyncUI(){
 export function sqRenderModal(){
   const list = $('sqList'); if (!list) return;
   const night = isNightMode();
+  const tabQ = $('sqTabQuests');
+  if (tabQ) tabQ.textContent = `★ Quêtes (${sqUnlockedCount()}/${SIDE_QUESTS.length})`;
   list.innerHTML = SIDE_QUESTS.map(q => {
     const n = sqCount(q.id), done = sqHas(q.power), pct = Math.round(n / q.goal * 100);
     const badge = done
@@ -82,7 +84,7 @@ export function sqRenderModal(){
     </div>`;
   }).join('');
 }
-export function openQuests(){
+export function openQuests(tab){
   audio();
   SQ.prevState = G.state;
   SQ.prevOv = OVERLAYS.find(id => !$(id).hidden) || null;
@@ -91,6 +93,8 @@ export function openQuests(){
     if (LEVEL === 5 && typeof d5ClearInput === 'function') d5ClearInput();
   }
   sqRenderModal();
+  renderMedalsModal();
+  setQuestsTab(tab === 'medals' ? 'medals' : 'quests');
   show('ovQuests');
 }
 export function closeQuests(){

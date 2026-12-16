@@ -2,6 +2,7 @@ import { BORIS } from '../../data/level1-config.js';
 import { M4_COLORS, M4_ZONES, M_DEBATE } from '../../data/level4-config.js';
 import { P } from '../../data/palette.js';
 import { drawAuraPixels, getAuraInfo } from '../../engine/aura.js';
+import { isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM, rnd } from '../../engine/utils.js';
 import { G, M } from '../../entities/state.js';
@@ -11,6 +12,7 @@ import { drawFloats } from '../level1/scene.js';
 import { drawAtmosphere4 } from './bg-meeting.js';
 import { mRenderColleagues } from './render-colleagues.js';
 import { mRenderScreen } from './render-screen.js';
+import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function mRender() {
@@ -90,18 +92,24 @@ export function mRender() {
     drawAuraPixels(hx, hy - 14, getAuraInfo().level, false);
     const mood = M.heroAct === 'oops' ? 'angry' : (M.heroAct === 'happy' || M.combo >= 1.8) ? 'happy' : 'ok';
     drawHeroine(hx, hy, { facing: -1, frame: 0, mood, wave: M.heroAct === 'happy' && Math.floor(G.clk * 4) % 2 === 0 });
-    // Carnet de coloriage secret sur la table avec aperçu en direct + crayons de couleur
+    // Carnet de coloriage secret sur la table (refermé discrètement quand on nous observe !)
+    const hiding = M.watchPhase === 'look' && !M.watchCaught;
     R(ctx, 'rgba(0,0,0,.20)', 232, 152, 15, 1);
     R(ctx, P.ink, 231, 142, 15, 10);
-    R(ctx, '#3d6fb6', 232, 143, 13, 8);
-    R(ctx, '#fffaf0', 233, 144, 11, 6);
-    const curCol = (M4_COLORS[M.selColor - 1] || M4_COLORS[0]).hex;
-    const prog = M4_ZONES.length ? M.colored / M4_ZONES.length : 0;
-    R(ctx, prog > .15 ? '#de7933' : '#d8ccb0', 236, 145, 4, 3);
-    R(ctx, prog > .45 ? '#2e2936' : '#d8ccb0', 235, 147, 6, 2);
-    R(ctx, prog > .75 ? '#ec829c' : '#d8ccb0', 240, 147, 2, 2);
-    const wig = M.heroAct === 'happy' && !RM ? Math.floor(G.clk * 12) % 2 : 0;
-    R(ctx, P.ink, 228, 146 + wig, 5, 2); R(ctx, curCol, 229, 146 + wig, 3, 2);
+    R(ctx, hiding ? '#4e5c48' : '#3d6fb6', 232, 143, 13, 8);
+    if (hiding){
+      R(ctx, '#e6d8b4', 234, 145, 9, 1); R(ctx, '#e6d8b4', 234, 147, 7, 1);
+      R(ctx, '#f0c85e', 243, 144, 1, 6);
+    } else {
+      R(ctx, '#fffaf0', 233, 144, 11, 6);
+      const curCol = (M4_COLORS[M.selColor - 1] || M4_COLORS[0]).hex;
+      const prog = M4_ZONES.length ? M.colored / M4_ZONES.length : 0;
+      R(ctx, prog > .15 ? '#de7933' : '#d8ccb0', 236, 145, 4, 3);
+      R(ctx, prog > .45 ? '#2e2936' : '#d8ccb0', 235, 147, 6, 2);
+      R(ctx, prog > .75 ? '#ec829c' : '#d8ccb0', 240, 147, 2, 2);
+      const wig = M.heroAct === 'happy' && !RM ? Math.floor(G.clk * 12) % 2 : 0;
+      R(ctx, P.ink, 228, 146 + wig, 5, 2); R(ctx, curCol, 229, 146 + wig, 3, 2);
+    }
     // petits crayons posés près du carnet
     R(ctx, '#de7933', 226, 150, 4, 1); R(ctx, '#ec829c', 227, 152, 4, 1);
     if (M.heroAct === 'happy'){
@@ -109,8 +117,12 @@ export function mRender() {
     }
   }
 
+  if (M.flash > 0){
+    R(ctx, `rgba(220,48,64,${(M.flash * .48).toFixed(2)})`, 0, 0, 320, 188);
+  }
   drawAtmosphere4();
   sqRenderOverlay();
   drawFloats();
   ctx.restore();
+  applyHD2DPost(4, isNightMode());
 }

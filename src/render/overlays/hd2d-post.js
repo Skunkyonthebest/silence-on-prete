@@ -1,7 +1,7 @@
-// Post-traitement HD-2D pro (façon Octopath Traveler / Eastward) pour les Niveaux 1, 2 et 3 :
+// Post-traitement HD-2D pro (façon Octopath Traveler / Eastward) pour les Niveaux 1 à 6 :
 // vrai calque Bloom lumineux offscreen + étalonnage cinéma subtil sans jamais flouter les pixels nets.
 import { RM } from '../../engine/utils.js';
-import { COOL, G, K, SQ } from '../../entities/state.js';
+import { COOL, D5, G, M, P6, SQ } from '../../entities/state.js';
 import { ctx, cv } from '../canvas.js';
 
 const bloomC = document.createElement('canvas');
@@ -19,7 +19,7 @@ function ensureBloomSize(){
 }
 
 export function applyHD2DPost(level, night){
-  if (level !== 1 && level !== 2 && level !== 3) return;
+  if (level < 1 || level > 6) return;
   const cw = cv.width, ch = cv.height;
   if (!cw || !ch) return;
 
@@ -29,11 +29,11 @@ export function applyHD2DPost(level, night){
     bctx.save();
     bctx.globalCompositeOperation = 'source-over';
     bctx.clearRect(0, 0, bloomC.width, bloomC.height);
-    // Extraction douce des hautes lumières (bougies, éclairs, lampe torche, lasers, ampoules, livre doré)
+    // Extraction douce des hautes lumières (bougies, éclairs, lampe torche, projecteur, torches, lustre)
     if (hasFilter){
       bctx.filter = night
         ? 'brightness(1.06) contrast(1.52) blur(3.5px)'
-        : level === 3
+        : (level === 3 || level === 5)
           ? 'brightness(1.08) contrast(1.48) blur(3.2px)'
           : 'brightness(1.04) contrast(1.42) blur(3px)';
     }
@@ -41,10 +41,11 @@ export function applyHD2DPost(level, night){
     if (hasFilter) bctx.filter = 'none';
     bctx.restore();
 
-    // Intensité dynamique lors des éclairs, rayons laser, Cthulhu ou rugissement Venom
+    // Intensité dynamique lors des éclairs, rayons laser, Cthulhu, Venom, alertes ou coups de marteau
     const fxBoost = (SQ.beam || SQ.cthulhuAnim || SQ.venomAnim || SQ.necroFlash > .1) ? .11 : 0;
-    const flashBoost = (G.flash > .08 || COOL.bolt || COOL.nightFlash > .1) ? .08 : 0;
-    const baseAlpha = level === 3 ? .26 : night ? .30 : .20;
+    const lvlFlash = (level === 4 && M.flash > .08) || (level === 5 && D5.shake > .08) || (level === 6 && (P6.flash > .08 || P6.gavelT > .15));
+    const flashBoost = (G.flash > .08 || COOL.bolt || COOL.nightFlash > .1 || lvlFlash) ? .08 : 0;
+    const baseAlpha = level === 3 ? .26 : level === 5 ? (night ? .28 : .23) : level === 4 ? (night ? .25 : .17) : night ? .30 : .20;
 
     ctx.save();
     ctx.imageSmoothingEnabled = true;
@@ -54,20 +55,16 @@ export function applyHD2DPost(level, night){
     ctx.restore();
   }
 
-  // 2. Étalonnage couleur cinéma subtil (jour ambré / Dark Library velours-améthyste / 8e sous-sol ardoise-émeraude)
+  // 2. Étalonnage couleur cinéma subtil (jour ambré / Dark Library velours-améthyste / cryptes ardoise-émeraude)
   ctx.save();
-  if (level === 3){
-    ctx.globalCompositeOperation = 'soft-light';
-    ctx.fillStyle = 'rgba(72,148,128,.08)';
-    ctx.fillRect(0, 0, cw, ch);
+  ctx.globalCompositeOperation = 'soft-light';
+  if (level === 3 || (level === 5 && !night)){
+    ctx.fillStyle = level === 3 ? 'rgba(72,148,128,.08)' : 'rgba(92,138,176,.07)';
   } else if (night){
-    ctx.globalCompositeOperation = 'soft-light';
     ctx.fillStyle = 'rgba(136,78,196,.10)';
-    ctx.fillRect(0, 0, cw, ch);
   } else {
-    ctx.globalCompositeOperation = 'soft-light';
-    ctx.fillStyle = 'rgba(255,212,142,.06)';
-    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = level === 6 ? 'rgba(255,216,132,.07)' : 'rgba(255,212,142,.06)';
   }
+  ctx.fillRect(0, 0, cw, ch);
   ctx.restore();
 }

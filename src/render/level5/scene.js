@@ -1,6 +1,7 @@
 import { H5, W } from '../../data/level1-config.js';
 import { D5_DRIPS, D5_PLAYER_Y, D5_TORCHES, D5_WAVES } from '../../data/level5-config.js';
 import { P } from '../../data/palette.js';
+import { isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp, rnd } from '../../engine/utils.js';
 import { D5, G } from '../../entities/state.js';
@@ -10,6 +11,7 @@ import { d5Glow } from './bg-crypt.js';
 import { drawBook5, drawCosmoLibrarian } from './sprites.js';
 import { drawFungus5 } from './fungi.js';
 import { drawBossBar5, drawPsycheBg5, drawPsycheTint5 } from './boss.js';
+import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function drawAtmosphere5(){
@@ -180,4 +182,5 @@ export function d5Render(){
   sqRenderOverlay();
   drawFloats();
   ctx.restore();
+  applyHD2DPost(5, isNightMode());
 }

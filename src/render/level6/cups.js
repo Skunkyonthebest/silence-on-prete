@@ -45,6 +45,18 @@ export function drawJuryTable6(){
   R(ctx, '#68381c', gx - 9, gy - 7 + hit, 9, 8);
   R(ctx, '#f4c848', gx - 9, gy - 7 + hit, 2, 8); R(ctx, '#f4c848', gx - 2, gy - 7 + hit, 2, 8);
   R(ctx, '#fff6bc', gx - 9, gy - 7 + hit, 1, 3);
+  if (P6.gavelT > 0 && !RM){
+    const u = 1 - Math.min(1, P6.gavelT / .55), a = (1 - u) * .78;
+    const isWin = P6.lastResult === 'win';
+    const col = isWin ? `rgba(255,232,120,${a.toFixed(2)})` : `rgba(255,96,112,${a.toFixed(2)})`;
+    p6Glow(gx - 4, gy + 5, 14 + u * 12, col, 'rgba(0,0,0,0)');
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.max(1, S * .55);
+    ctx.beginPath(); ctx.ellipse((gx - 4) * S, (gy + 5) * S, (7 + u * 16) * S, (3 + u * 6) * S, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    for (let i = -1; i <= 1; i += 2) R(ctx, isWin ? '#fff8be' : '#ff8a96', gx - 4 + i * Math.round(6 + u * 10), gy + 2 - Math.round(u * 6), 2, 1);
+  }
 
   // 3. Dossier d'oral ouvert au centre avec l'étiquette du thème en cours
   const dx = 160, dy = 110;

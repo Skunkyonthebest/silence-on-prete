@@ -29,6 +29,13 @@
 .m4meow-btn:active{transform:translateY(1px); box-shadow:0 1px 0 var(--ink)}
 .m4cat-say{position:absolute; top:28px; right:14px; z-index:4; pointer-events:none; padding:4px 10px 5px; background:#fffdf5; color:var(--ink); border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); font-family:"Pixelify Sans", ui-monospace, monospace; font-size:15px; font-weight:700; animation:m4meowPop .22s steps(3) both}
 .m4cat-say[hidden]{display:none}
+.m4watch-pill{position:absolute; left:50%; top:26px; transform:translateX(-50%); z-index:5; pointer-events:none; white-space:nowrap; padding:3px 10px 4px; border:2px solid var(--ink); box-shadow:3px 3px 0 var(--ink); font-family:"Pixelify Sans", ui-monospace, monospace; font-size:13px; font-weight:700; letter-spacing:.03em; background:#ffe382; color:#2b1a0c}
+.m4watch-pill[hidden]{display:none}
+.m4color-wrap.watch-warn{box-shadow:0 0 0 3px #f0b238, var(--px3), inset 0 0 0 2px #f5ce74}
+.m4color-wrap.watch-look{box-shadow:0 0 0 3px #d92b44, 0 0 14px rgba(217,43,68,.55), inset 0 0 0 2px #f29aa6}
+.m4color-wrap.watch-look .m4watch-pill{background:#c8223a; color:#fff8e8; animation:m4watchPulse .45s steps(2) infinite}
+.m4color-wrap.watch-look #m4CatSvg{opacity:.68; cursor:not-allowed}
+@keyframes m4watchPulse{50%{background:#ff4762; color:#ffffff}}
 @keyframes m4meowPop{0%{opacity:0; transform:translateY(4px) scale(.85)} 100%{opacity:1; transform:translateY(0) scale(1)}}
 #m4CatSvg{width:100%; height:100%; flex:1; display:block; cursor:crosshair}
 .m4z{cursor:pointer; transition:fill .12s ease, opacity .12s ease}

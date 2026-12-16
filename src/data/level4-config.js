@@ -42,3 +42,17 @@ export const M4_ZONES = [
   { id: 'muzzle', name: 'Museau', c: 3, nx: 103, ny: 62, d: 'M 70,58 Q 72,51 90,51 Q 108,51 110,58 Q 110,73 90,74 Q 70,73 70,58 Z' },
   { id: 'nose', name: 'Truffe', c: 4, nx: 90, ny: 58, d: 'M 83,55 Q 90,53 97,55 Q 95,63 90,63 Q 85,63 83,55 Z' }
 ];
+export const M4_WATCH = {
+  firstDelay: [7.5, 10],
+  gap: [9.5, 13.5],
+  warnDur: 1.25,
+  lookDur: 2.2,
+  penSec: 4,
+  safeBonus: 25,
+  caughtLines: [
+    'Vous prenez bien des notes, j’espère ? (−4 s)',
+    'C’est un chat dans la marge du CGCT ?! (−4 s)',
+    'On évitera le coloriage en comité de direction ! (−4 s)',
+    'Votre crayon orange m’a l’air bien peu administratif… (−4 s)'
+  ]
+};

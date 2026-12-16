@@ -117,6 +117,7 @@ export function p6PickSlot(idx){
   P6.pickedIdx = idx;
   P6.gavelT = .55;
   P6.explain = P6.q.exp;
+  try { SFX.stamp(); } catch {}
 
   if (choice.ok){
     P6.lastResult = 'win';
@@ -154,6 +155,7 @@ export function p6PickSlot(idx){
     P6.hint = `✘ ${P6.q.exp}`;
     P6.hintCls = 'err';
     SFX.err();
+    if (P6.darkOral) try { thunder(.06); } catch {}
     float(toDark ? '🌙 DARK LIBRARY !' : 'Recours -1', 160, 96, toDark ? '#d8a8ff' : '#ff8e72', 5.2);
     banner(toDark ? '🌙 3 erreurs : bascule en Dark Library !' : P6.lives > 0 ? `Recours utilisé (${P6.lives} restant${P6.lives > 1 ? 's' : ''})` : 'Recours maudits épuisés…');
   }

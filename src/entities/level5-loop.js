@@ -53,7 +53,7 @@ export function d5End(win, msg){
   g.textContent = fr(win
     ? `Objectif rempli : ${booksAlive} / 5 ouvrages préservés face aux 5 vagues et au Grand Mycelium.`
     : msg);
-  $('endNext').innerHTML = fr(win ? 'Niveau suivant : <b>La promotion</b>, le bonneteau administratif.' : 'Encore un effort : la Commission d’avancement vous attend !');
+  $('endNext').innerHTML = fr(win ? 'Niveau suivant : <b>La promotion</b>, l’oral de concours.' : 'Encore un effort : la Commission d’avancement vous attend !');
   $('btnNext').hidden = !win;
   banner(win ? 'Archives purifiées !' : 'Contamination…');
   SFX.end();

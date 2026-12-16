@@ -19,7 +19,20 @@ export const MEDAL_NAMES = {
   chut_imperial: 'Silence absolu',
   as_reunion: 'Survivante de la réunion',
   sauveuse_archives: 'Gardienne des archives',
-  as_promotion: 'Grand Maître du Bonneteau',
+  as_promotion: 'As de la Commission',
   bibliothecaire_mythique: 'Légende de Cool Attitude',
   legendaire: 'Digne du métier'
 };
+export const MEDAL_LIST = [
+  { id: 'sans_faute', icon: '🌟', lvl: 'N1', name: 'Sans faute', hint: 'Réussir l’accueil (N1) sans aucune erreur ni réclamation.' },
+  { id: 'reflexe_boris', icon: '🔧', lvl: 'N1', name: 'Allô Boris !', hint: 'Appeler Boris pour réparer une panne réseau au guichet (N1).' },
+  { id: 'lecteur_necro', icon: '📖', lvl: 'N1', name: 'Club du Necronomicon', hint: 'Cliquer sur le Necronomicon à l’accueil (N1).' },
+  { id: 'ami_betes', icon: '🐾', lvl: 'N1–N6', name: 'Ami des bêtes', hint: 'Caresser Pluton le chat noir 3 fois dans un niveau (ou finir L’Ami des Animaux).' },
+  { id: 'chut_imperial', icon: '🤫', lvl: 'N2', name: 'Silence absolu', hint: 'Réussir l’espace jeunesse (N2) avec un combo ×6 ou sans perdre de calme.' },
+  { id: 'maitre_sous_sol', icon: '🔦', lvl: 'N3', name: 'Maître du sous-sol', hint: 'Triompher du 8e sous-sol (N3) avec 3 ★ ou au moins 4 vies restantes.' },
+  { id: 'as_reunion', icon: '🖍️', lvl: 'N4', name: 'Survivante de la réunion', hint: 'Terminer le coloriage du chat (N4) avec au plus 1 erreur ou 15 s d’avance.' },
+  { id: 'sauveuse_archives', icon: '📚', lvl: 'N5', name: 'Gardienne des archives', hint: 'Préserver les 5 ouvrages patrimoniaux intacts face aux champignons (N5).' },
+  { id: 'as_promotion', icon: '🎓', lvl: 'N6', name: 'As de la Commission', hint: 'Réussir l’oral de promotion (N6) sans la moindre erreur.' },
+  { id: 'bibliothecaire_mythique', icon: '🌙', lvl: 'Secret', name: 'Légende de Cool Attitude', hint: 'Atteindre le niveau 3 d’Aura de Cool Attitude (ou cumuler 7 ★).', secret: true },
+  { id: 'legendaire', icon: '👑', lvl: 'Secret', name: 'Digne du métier', hint: 'Décrocher au moins 1 ★ dans chacun des 6 niveaux de la campagne.', secret: true }
+];

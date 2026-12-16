@@ -9,6 +9,7 @@ import { drawHeroine } from '../level1/characters.js';
 import { drawFloats } from '../level1/scene.js';
 import { p6Glow } from './bg-commission.js';
 import { drawAtmosphere6, drawJuryTable6 } from './cups.js';
+import { drawPresident6 } from './president.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 export function p6Render(){
@@ -45,90 +46,8 @@ export function p6Render(){
   }
   p6Glow(160, 118, 92, 'rgba(130,255,190,.09)', 'rgba(60,210,130,.03)');
 
-  // 2. Le Président de la Commission — Sprite 16-bit Mega Drive détaillé (x = 160, y = 89)
-  { const px = 160, py = 89;
-    const bob = P6.phase === 'shuffle' && !RM ? Math.round(Math.sin(G.clk * 16) * 1) : 0;
-    const blink = !RM && (G.clk % 4.8) > 4.66;
-    // Épaules & robe cérémonielle bordeaux 4 tons + col d'hermine
-    R(ctx, '#14060c', px - 18, py - 24 + bob, 36, 25);
-    R(ctx, '#441022', px - 17, py - 23 + bob, 34, 24);
-    R(ctx, '#761b36', px - 15, py - 22 + bob, 24, 23);
-    R(ctx, '#a42a4c', px - 14, py - 22 + bob, 8, 22);
-    // Collet d'hermine & galons dorés sur les épaules
-    R(ctx, '#f8f2e6', px - 16, py - 23 + bob, 32, 4);
-    R(ctx, '#d4c8b4', px - 16, py - 20 + bob, 32, 1);
-    for (let hx = -13; hx <= 13; hx += 6) R(ctx, '#181014', px + hx, py - 22 + bob, 1, 2);
-    R(ctx, '#f4c848', px - 17, py - 23 + bob, 4, 2); R(ctx, '#f4c848', px + 13, py - 23 + bob, 4, 2);
-    R(ctx, '#fff8c0', px - 16, py - 23 + bob, 2, 1); R(ctx, '#fff8c0', px + 14, py - 23 + bob, 2, 1);
-    // Plastron blanc & nœud papillon rubis
-    R(ctx, '#fffcf4', px - 5, py - 21 + bob, 10, 8);
-    R(ctx, '#dcd4c4', px - 4, py - 15 + bob, 8, 2);
-    R(ctx, '#16060c', px - 4, py - 20 + bob, 8, 4);
-    R(ctx, '#ce2236', px - 3, py - 19 + bob, 6, 2); R(ctx, '#ff8494', px - 2, py - 19 + bob, 2, 1);
-    // Écharpe tricolore en diagonale avec frange or
-    for (let dy = 0; dy < 19; dy++){
-      const sx = px - 12 + Math.round(dy * .42);
-      R(ctx, '#1d4ba6', sx, py - 19 + dy + bob, 3, 1);
-      R(ctx, '#f8f4ea', sx + 3, py - 19 + dy + bob, 3, 1);
-      R(ctx, '#d82838', sx + 6, py - 19 + dy + bob, 3, 1);
-    }
-    R(ctx, '#f4c848', px - 4, py - 2 + bob, 8, 2);
-    // Médaille de Président sur la poitrine droite
-    R(ctx, '#16080c', px + 7, py - 16 + bob, 6, 7);
-    R(ctx, '#c82034', px + 8, py - 15 + bob, 4, 2);
-    R(ctx, '#f4c848', px + 8, py - 13 + bob, 4, 3); R(ctx, '#fffbe0', px + 9, py - 13 + bob, 1, 1);
-
-    // Tête sculptée 4 tons + chevelure argentée
-    R(ctx, '#16080c', px - 10, py - 43 + bob, 20, 21);
-    R(ctx, '#c88c64', px - 9, py - 39 + bob, 18, 16);
-    R(ctx, '#f2c29a', px - 8, py - 39 + bob, 15, 15);
-    R(ctx, '#ffdcba', px - 7, py - 38 + bob, 6, 6);
-    R(ctx, 'rgba(220,90,96,.38)', px - 7, py - 30 + bob, 3, 2);
-    R(ctx, 'rgba(220,90,96,.38)', px + 4, py - 30 + bob, 3, 2);
-    R(ctx, '#a6a098', px - 10, py - 43 + bob, 20, 6);
-    R(ctx, '#e2dcd2', px - 9, py - 42 + bob, 18, 4);
-    R(ctx, '#fffcf4', px - 6, py - 42 + bob, 7, 2);
-    R(ctx, '#c8c2b8', px - 10, py - 38 + bob, 3, 8); R(ctx, '#c8c2b8', px + 7, py - 38 + bob, 3, 8);
-    // Sourcils expressifs
-    const browY = P6.presMood === 'happy' ? -36 : -35;
-    R(ctx, '#f4eee4', px - 7, py + browY + bob, 5, 1);
-    R(ctx, '#f4eee4', px + 2, py + browY + (P6.presMood === 'smug' ? -1 : 0) + bob, 5, 1);
-    // Lorgnon doré brillant + yeux (avec clignement) qui suivent les gobelets
-    R(ctx, '#c88820', px - 7, py - 34 + bob, 6, 5); R(ctx, '#c88820', px + 1, py - 34 + bob, 6, 5);
-    R(ctx, '#f4c848', px - 7, py - 34 + bob, 6, 1); R(ctx, '#f4c848', px + 1, py - 34 + bob, 6, 1);
-    R(ctx, '#fffef8', px - 6, py - 33 + bob, 4, 3); R(ctx, '#fffef8', px + 2, py - 33 + bob, 4, 3);
-    const look = P6.presMood === 'smug' ? -1 : 0;
-    if (blink){
-      R(ctx, '#8c6448', px - 6, py - 32 + bob, 4, 1); R(ctx, '#8c6448', px + 2, py - 32 + bob, 4, 1);
-    } else {
-      R(ctx, '#18101c', px - 5 + look, py - 32 + bob, 2, 2); R(ctx, '#18101c', px + 3 + look, py - 32 + bob, 2, 2);
-      R(ctx, '#ffffff', px - 5 + look, py - 32 + bob, 1, 1); R(ctx, '#ffffff', px + 3 + look, py - 32 + bob, 1, 1);
-    }
-    if (!RM && (P6.presMood === 'smug' || Math.sin(G.clk * 3.5) > .82)){
-      R(ctx, '#ffffff', px + 2, py - 33 + bob, 2, 1); R(ctx, '#fff8b0', px + 5, py - 34 + bob, 1, 1);
-    }
-    // Moustache impériale sculptée en croc
-    R(ctx, '#16080c', px - 9, py - 29 + bob, 2, 2); R(ctx, '#16080c', px + 7, py - 29 + bob, 2, 2);
-    R(ctx, '#16080c', px - 8, py - 28 + bob, 16, 4);
-    R(ctx, '#b8b2a8', px - 7, py - 26 + bob, 14, 2);
-    R(ctx, '#ded8ce', px - 7, py - 27 + bob, 14, 2);
-    R(ctx, '#fffcf4', px - 6, py - 28 + bob, 5, 2); R(ctx, '#fffcf4', px + 1, py - 28 + bob, 5, 2);
-    R(ctx, '#ded8ce', px - 9, py - 28 + bob, 2, 1); R(ctx, '#ded8ce', px + 7, py - 28 + bob, 2, 1);
-    R(ctx, '#9a948a', px, py - 26 + bob, 1, 2);
-    if (P6.presMood === 'happy') R(ctx, '#c83448', px - 2, py - 24 + bob, 4, 2);
-
-    // Mains gantées de blanc du Président (applaudit si bonne réponse)
-    let lx = px - 22, ly = py - 2, rx = px + 22, ry = py - 2;
-    if (P6.phase === 'reveal' && P6.lastResult === 'win'){
-      ly = py - 14 + Math.round(Math.sin(G.clk * 14) * 2);
-      ry = py - 14 - Math.round(Math.sin(G.clk * 14) * 2);
-    }
-    for (const [hx, hy] of [[lx, ly], [rx, ry]]){
-      R(ctx, '#16060c', hx - 4, hy - 3, 8, 6);
-      R(ctx, '#721a34', hx - 3, hy - 3, 6, 2); R(ctx, '#f4c848', hx - 2, hy - 2, 2, 1);
-      R(ctx, '#faf6ee', hx - 3, hy - 1, 6, 3); R(ctx, '#d8d0c4', hx - 3, hy + 1, 6, 1);
-    }
-  }
+  // 2. Le Président de la Commission (se transforme en Frankenstein en mode Dark Library)
+  drawPresident6(ctx);
 
   // 3. Rayons dorés de victoire lors d'une promotion accordée
   if (P6.phase === 'reveal' && P6.lastResult === 'win'){

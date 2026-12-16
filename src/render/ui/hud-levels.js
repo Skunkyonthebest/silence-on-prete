@@ -4,6 +4,7 @@ import { M4_ZONES, M_DAY, M_END, M_OPEN } from '../../data/level4-config.js';
 import { D5_BOOKS, D5_SUIT, D5_WAVES } from '../../data/level5-config.js';
 import { P6_LIVES, P6_ROUNDS } from '../../data/level6-config.js';
 import { updateAuraHud } from '../../engine/aura.js';
+import { isNightMode } from '../../engine/jukebox.js';
 import { $, fr, hhmm, mmss } from '../../engine/utils.js';
 import { mult } from '../../entities/level1-desk.js';
 import { kMult } from '../../entities/level2-kids.js';
@@ -188,6 +189,7 @@ export function p6Hud(){
   setT('p6Lbl', fr(`${P6.darkOral ? '🌙 ' : ''}Échelon ${P6.round + 1} / ${rounds.length} · ${spec.tag} — ${phaseTxt}`));
   const bar = $('p6Bar');
   if (bar) bar.style.width = Math.round((P6.promoted / rounds.length) * 100) + '%';
+  setT('p6Name', fr((P6.darkOral || isNightMode()) ? 'Jury Frankenstein' : 'Jury d’oral'));
   setT('p6State', fr((P6.darkOral ? '🌙 ' : '') + cat));
   setT('p6Speech', fr(P6.speech || ''));
   const ph = $('p6Hint');

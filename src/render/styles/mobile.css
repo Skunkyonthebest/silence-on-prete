@@ -92,15 +92,15 @@
   .page.lvl3 .stage canvas{width:100%; height:auto; max-height:100%; object-fit:contain}
   .q3panel{flex:0 0 auto; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:6px 8px max(8px, env(safe-area-inset-bottom))}
   .q3side{order:-1; width:100%; display:grid; grid-template-columns:1fr; align-items:stretch}
-  .page.lvl3 .fiche{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1px 10px; min-height:0; padding:6px 9px; margin:0; background-image:none}
+  .page.lvl3 .fiche{display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:2px 10px; min-height:0; padding:7px 10px; margin:0; background-image:none}
   .page.lvl3 .fiche::after{display:none}
-  .page.lvl3 .fiche .fk{border-bottom:0; padding-bottom:0; font-size:9.5px}
-  .page.lvl3 .fiche b{font-size:13px; flex:1 1 100%; line-height:1.18}
-  .page.lvl3 .fiche .fc{font-size:13px}
-  .page.lvl3 .fiche .fs{font-size:10.5px; margin-top:0}
-  .page.lvl3 .q3panel .dialog{flex:0 0 auto; padding:5px 9px; gap:2px; margin:0}
+  .page.lvl3 .fiche .fk{border-bottom:0; padding-bottom:0; font-size:12px}
+  .page.lvl3 .fiche b{font-size:17px; flex:1 1 100%; line-height:1.22}
+  .page.lvl3 .fiche .fc{font-size:17.5px}
+  .page.lvl3 .fiche .fs{font-size:13.5px; margin-top:0}
+  .page.lvl3 .q3panel .dialog{flex:0 0 auto; padding:7px 10px; gap:3px; margin:0}
   .page.lvl3 .q3panel .dlg-head{display:none}
-  .page.lvl3 .q3panel .speech{font-size:12px; line-height:1.22; min-height:0}
+  .page.lvl3 .q3panel .speech{font-size:16px; line-height:1.28; min-height:0}
   .page.lvl3 .q3panel .hint{display:none}
   /* Niveau 4 mobile plein écran : coloriage du chat qui s'étend + palette pleine largeur ancrée en bas */
   .m4panel{flex:1 1 auto; min-height:0; display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:6px 8px max(8px, env(safe-area-inset-bottom))}
@@ -195,7 +195,7 @@
   .page.side .game{column-gap:10px; row-gap:4px; align-items:stretch}
   .page.side.lvl1 .game{grid-template-columns:minmax(0,1fr) minmax(220px,280px)}
   .page.side.lvl2 .game{grid-template-columns:minmax(0,1fr) minmax(210px,260px)}
-  .page.side.lvl3 .game{grid-template-columns:minmax(0,1fr) minmax(165px,200px)}
+  .page.side.lvl3 .game{grid-template-columns:minmax(0,1fr) minmax(210px,260px)}
   .page.side.lvl4 .game{grid-template-columns:minmax(0,1fr) minmax(250px,320px)}
   .page.side.lvl5 .game{grid-template-columns:1fr}
   .page.side.lvl5 .game > .busyline.l5only, .page.side.lvl5 .game > .d5panel, .page.side.lvl5 .game > .d5shelf{display:none}

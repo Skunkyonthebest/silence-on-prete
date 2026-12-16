@@ -80,12 +80,14 @@ kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5p
 /* ---------- Niveau 3 ---------- */
 .q3panel{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:14px; padding-inline:4px; align-items:stretch}
 .q3side{display:grid; grid-template-columns:1fr; align-items:stretch}
-.fiche{background-color:var(--paper-2); color:var(--ink); padding:8px 12px 10px; box-shadow:var(--px4); margin:4px; display:flex; flex-direction:column; gap:3px; min-height:0;
+.page.lvl3 .q3panel .speech{font-size:21px; line-height:1.35}
+.page.lvl3 .q3panel .hint{font-size:16.5px; line-height:1.32}
+.fiche{background-color:var(--paper-2); color:var(--ink); padding:10px 14px 12px; box-shadow:var(--px4); margin:4px; display:flex; flex-direction:column; gap:4px; min-height:0;
   background-image:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0, rgba(0,0,0,0) 21px, rgba(61,111,182,.16) 21px, rgba(61,111,182,.16) 22px)}
-.fiche .fk{font-size:10.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--soft); border-bottom:2px solid #c0392b; padding-bottom:2px}
-.fiche b{font-size:15px; font-weight:500; font-style:italic; line-height:1.22; text-wrap:balance}
-.fiche .fc{font-family:"VT323", ui-monospace, monospace; font-size:16px; color:var(--wood)}
-.fiche .fs{font-size:12px; color:var(--green-d); margin-top:auto}
+.fiche .fk{font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:var(--soft); border-bottom:2px solid #c0392b; padding-bottom:2px}
+.fiche b{font-size:19.5px; font-weight:600; font-style:italic; line-height:1.25; text-wrap:balance}
+.fiche .fc{font-family:"VT323", ui-monospace, monospace; font-size:21px; color:var(--wood)}
+.fiche .fs{font-size:15px; color:var(--green-d); margin-top:auto}
 #cv.aim{cursor:crosshair; touch-action:manipulation}
 .hearts{display:flex; gap:3px; align-items:center; height:24px}
 .hearts svg{width:18px; height:16px; color:var(--red)}
@@ -137,19 +139,19 @@ kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5p
   .page.lvl1 .act small{font-size:10.5px}
   .page.side.lvl1 .console .sigb, .page:not(.side).lvl1 .console .sigb{min-height:0}
   .page:not(.side).lvl2 .k2hint{min-height:2.2em}
-  .page.lvl3 .q3panel{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:8px; padding-inline:2px}
-  .page.lvl3 .q3panel .dialog{min-height:0; padding:5px 9px; gap:2px; margin:2px}
+  .page.lvl3 .q3panel{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:10px; padding-inline:2px}
+  .page.lvl3 .q3panel .dialog{min-height:0; padding:10px 12px; gap:6px; margin:2px}
   .page:not(.side).lvl3 .q3panel .dialog{min-height:0}
-  .page.lvl3 .q3panel .nametag{font-size:10px; padding:1px 6px}
-  .page.lvl3 .q3panel .dlg-state{font-size:10px}
-  .page.lvl3 .q3panel .speech{font-size:13px; line-height:1.2; min-height:0}
-  .page.lvl3 .q3panel .hint{font-size:11px; line-height:1.15}
-  .page.lvl3 .q3side{gap:6px}
-  .page.lvl3 .fiche{min-height:0; gap:1px; padding:5px 9px; margin:2px; background-image:none}
-  .page.lvl3 .fiche .fk{font-size:9.5px; padding-bottom:1px}
-  .page.lvl3 .fiche b{font-size:13px; line-height:1.15}
-  .page.lvl3 .fiche .fc{font-size:13.5px}
-  .page.lvl3 .fiche .fs{font-size:11px}
+  .page.lvl3 .q3panel .nametag{font-size:14px; padding:2px 8px}
+  .page.lvl3 .q3panel .dlg-state{font-size:13px}
+  .page.lvl3 .q3panel .speech{font-size:18.5px; line-height:1.3; min-height:0}
+  .page.lvl3 .q3panel .hint{font-size:15.5px; line-height:1.28}
+  .page.lvl3 .q3side{gap:8px}
+  .page.lvl3 .fiche{min-height:0; gap:4px; padding:10px 12px; margin:2px; background-image:none}
+  .page.lvl3 .fiche .fk{font-size:13px; padding-bottom:2px}
+  .page.lvl3 .fiche b{font-size:18.5px; line-height:1.24}
+  .page.lvl3 .fiche .fc{font-size:19.5px}
+  .page.lvl3 .fiche .fs{font-size:15px}
 }
 @media (min-width:860px) and (max-width:1079px){
   .page.side.lvl1 #actions{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -179,8 +181,8 @@ kbd{font-family:inherit; background:var(--ink); color:var(--paper); padding:0 5p
 .page.side.lvl2 .k2books .act.sel{transform:translateX(4px)}
 .page.side.lvl2 .k2tools{gap:8px}
 .page.side.lvl2 .k2tools .act b{font-size:14px}
-/* niveau 3 : la scène en très grand, le conservateur, la fiche et le tampon ultra-compacts */
-.page.side.lvl3 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(200px,240px); column-gap:12px; align-items:start}
+/* niveau 3 : la scène en grand, avec panneau du conservateur et fiche bien lisibles */
+.page.side.lvl3 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,320px); column-gap:12px; align-items:start}
 .page.side.lvl3 .game > .stage{grid-column:1; grid-row:1}
 .page.side.lvl3 .game > .q3panel{grid-column:2; grid-row:1; grid-template-columns:1fr; gap:8px; margin-top:2px; padding-inline:0}
 .page.side.lvl3 .q3side{grid-template-columns:1fr; gap:6px}

@@ -10,7 +10,7 @@ import { float, sendToLost } from '../entities/level1-effects.js';
 import { agentState } from '../entities/level1-patrons.js';
 import { mEnd } from '../entities/level4-meeting.js';
 import { d5KillEnemy } from '../entities/level5-actors.js';
-import { D5, G, K, M, P3, P6, Q, SQ } from '../entities/state.js';
+import { D5, G, K, M, P3, Q, SQ } from '../entities/state.js';
 import { mSyncColoringUI } from '../render/level4/coloring-svg.js';
 import { dlgIdle, renderSigb, toggleSpaces, updateHighlight } from '../render/ui/hud-l1.js';
 import { mHud } from '../render/ui/hud-levels.js';
@@ -18,7 +18,7 @@ import { mHud } from '../render/ui/hud-levels.js';
 const laserNightCd = () => Math.round(SQ.laserMax * .75);
 
 export function fireLaserPower(){
-  if (G.state !== 'play' || LEVEL === 2 || LEVEL === 3 || !sqHas('laser')) return;
+  if (G.state !== 'play' || LEVEL === 2 || LEVEL === 3 || LEVEL === 6 || !sqHas('laser')) return;
   if (!isNightMode()){
     float('🌙 Lancez la musique pour éveiller le Laser !', 160, 48, '#ff7ee6', 5.2);
     setTimeout(() => toggleMusicMenu(), 0);
@@ -132,21 +132,5 @@ export function fireLaserPower(){
     float(`RAYONS LASER ×${victims.length} !`, clamp(D5.x, 60, W - 60), 92, '#ff5c72', 5.8);
     sqSyncUI();
     return;
-  }
-  if (LEVEL === 6){
-    SQ.beam = { t: .55, dur: .55, from: [[157, 46], [163, 46]], targets: [[160, 110]] };
-    SQ.xrayT = 3.2;
-    SQ.laserCd = laserNightCd();
-    sqSfxLaser();
-    if (P6.phase === 'pick' && P6.choices){
-      const wrongs = P6.choices.filter(c => !c.ok && !c.eliminated);
-      for (let i = 0; i < Math.min(2, wrongs.length); i++) wrongs[i].eliminated = true;
-      const box = document.getElementById('p6CupBtns');
-      if (box) box.querySelectorAll('.p6ans-btn').forEach((btn, i) => {
-        if (P6.choices[i] && P6.choices[i].eliminated){ btn.classList.add('elim'); btn.disabled = true; }
-      });
-    }
-    float('RAYONS X · 2 PIÈGES ÉLIMINÉS !', 160, 68, '#ff5c72', 5.4);
-    sqSyncUI();
   }
 }

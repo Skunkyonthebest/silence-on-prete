@@ -70,20 +70,6 @@ export function sqRenderOverlay(){
       ctx.restore();
     }
   }
-  // Vision Rayons X au Niveau 6 (révèle le Sceau d'Or à travers le gobelet)
-  if (LEVEL === 6 && SQ.xrayT > 0 && typeof P6 !== 'undefined' && P6.cups){
-    const winCup = P6.cups.find(c => c.hasSeal);
-    if (winCup){
-      const a = Math.min(1, SQ.xrayT * 1.4) * (.65 + .35 * Math.sin(G.clk * 14));
-      const cx = Math.round(winCup.x), cy = Math.round(winCup.y - 11);
-      ctx.save(); ctx.globalAlpha = a;
-      R(ctx, 'rgba(255,60,90,.35)', cx - 9, cy - 9, 18, 18);
-      R(ctx, '#ffe875', cx - 5, cy - 5, 10, 10);
-      R(ctx, '#fffdf0', cx - 3, cy - 3, 6, 6);
-      R(ctx, '#d92b44', cx - 1, cy - 1, 2, 2);
-      ctx.restore();
-    }
-  }
   // Rayons laser oculaires façon Superman !
   if (SQ.beam){
     const b = SQ.beam, a = clamp(b.t / b.dur, 0, 1);

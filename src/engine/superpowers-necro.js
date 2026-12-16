@@ -82,7 +82,7 @@ export function sqUpdateCurses(dt){
   SQ.zCurses = keep;
 }
 export function fireNecroPower(fromUnlock){
-  if (G.state !== 'play' || LEVEL === 2 || LEVEL === 3 || (!sqHas('necro') && !fromUnlock)) return;
+  if (G.state !== 'play' || LEVEL === 2 || LEVEL === 3 || LEVEL === 6 || (!sqHas('necro') && !fromUnlock)) return;
   if (!isNightMode()){
     if (!fromUnlock){
       float('🌙 Lancez la musique pour le Necronomicon !', 160, 48, '#b8ff9a', 5.2);
@@ -171,10 +171,5 @@ export function fireNecroPower(fromUnlock){
     float('MALÉDICTION ZOMBIE !', 160, 62, '#9cf07c', 5.6);
     sqSyncUI();
     return;
-  }
-  if (LEVEL === 6){
-    SQ.necroCd = necroNightCd(); SQ.necroFlash = .75; SQ.xrayT = 3.0; sqSfxNecro();
-    float('MALÉDICTION DU SCEAU !', 160, 68, '#9cf07c', 5.8);
-    sqSyncUI();
   }
 }

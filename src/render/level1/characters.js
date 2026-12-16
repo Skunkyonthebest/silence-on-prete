@@ -1,5 +1,6 @@
 import { AGENT, P } from '../../data/palette.js';
 import { sqHas } from '../../engine/quests.js';
+import { LEVEL } from '../../engine/runtime.js';
 import { RM, pick, rnd, shade } from '../../engine/utils.js';
 import { COOL, G, SQ } from '../../entities/state.js';
 import { R, ctx } from '../canvas.js';
@@ -111,7 +112,7 @@ export function drawHeroine(fx, fy, o = {}){
   { const rx = sd < 0 ? hx + 11 : hx; R(ctx, '#8a2038', rx, hy - 1, 3, 3); R(ctx, '#f0728a', rx, hy - 1, 1, 1); R(ctx, '#d44862', rx + 1, hy, 1, 1); R(ctx, '#4f8848', sd < 0 ? rx + 3 : rx - 1, hy + 1, 1, 1); }
   // yeux, lunettes œil de chat avec reflet vitré (+ lueur laser Superman quand le pouvoir est prêt !)
   const d = sd < 0 ? -1 : 1, e1 = hx + 3 + d, e2 = hx + 9 + d, ey = hy + 5;
-  const laserGlow = COOL.playingLv > 0 && typeof sqHas === 'function' && sqHas('laser') && (SQ.beam || SQ.laserCd <= 0);
+  const laserGlow = COOL.playingLv > 0 && LEVEL !== 2 && LEVEL !== 3 && LEVEL !== 6 && typeof sqHas === 'function' && sqHas('laser') && (SQ.beam || SQ.laserCd <= 0);
   for (const ex of [e1, e2]){
     // Teinte très douce des verres
     R(ctx, laserGlow ? 'rgba(255,40,68,.38)' : 'rgba(235,244,255,.16)', ex - 1, ey, 4, 3);

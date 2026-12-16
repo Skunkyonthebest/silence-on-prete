@@ -75,6 +75,7 @@
   .pulse, .act.cart.full, .act.ready, .banner.show, .sigb .bad, .mini.laser-btn.ready, .mini.necro-btn.ready, .mini.cthulhu-btn.ready, .mini.venom-btn.ready, .mini.cool-btn.playing{animation:none}
 }
 .page.lvl3 .aura-stat, .page.lvl3 #coolWrap, .page.lvl3 #btnQuests, .page.lvl3 .laser-btn, .page.lvl3 .necro-btn, .page.lvl3 .cthulhu-btn, .page.lvl3 .venom-btn{display:none}
+.page.lvl6 .laser-btn, .page.lvl6 .necro-btn, .page.lvl6 .cthulhu-btn, .page.lvl6 .venom-btn{display:none}
 .sound-wrap{position:relative; display:inline-flex}
 .sound-menu{position:absolute; right:0; top:calc(100% + 6px); z-index:30; width:210px; padding:8px 10px; background:linear-gradient(180deg, #1b2824 0%, #101916 100%); color:var(--paper); box-shadow:0 0 0 2px var(--ink), 0 0 0 4px var(--brass-d), 0 10px 24px rgba(0,0,0,.62); display:flex; flex-direction:column; gap:7px}
 .sound-menu[hidden]{display:none}

@@ -8,6 +8,7 @@ import { R, T, bg6C, ctx } from '../canvas.js';
 import { drawHeroine } from '../level1/characters.js';
 import { drawFloats } from '../level1/scene.js';
 import { p6Glow } from './bg-commission.js';
+import { drawAssessors6 } from './assessors.js';
 import { drawAtmosphere6, drawJuryTable6 } from './cups.js';
 import { drawPresident6 } from './president.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
@@ -46,7 +47,8 @@ export function p6Render(){
   }
   p6Glow(160, 118, 92, 'rgba(130,255,190,.09)', 'rgba(60,210,130,.03)');
 
-  // 2. Le Président de la Commission (se transforme en Frankenstein en mode Dark Library)
+  // 2. Les 3 membres du jury (se transforment en Dracula, Frankenstein et la Momie en Dark Library)
+  drawAssessors6(ctx);
   drawPresident6(ctx);
 
   // 3. Rayons dorés de victoire lors d'une promotion accordée

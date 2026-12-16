@@ -87,44 +87,47 @@
 
 /* ---------- Niveau 6 : La promotion (Oral de concours) ---------- */
 .p6panel{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:14px; padding-inline:4px; align-items:start}
-.p6panel .dialog{min-height:112px}
-.p6panel .speech{min-height:2.2em; font-size:15.5px; line-height:1.38; font-weight:700}
-.p6side{display:flex; flex-direction:column; gap:7px; margin:4px}
-.p6grade{background:linear-gradient(180deg,#fdf4d6 0%,#ecd8a4 60%,#dfc484 100%); color:var(--ink); border:2px solid var(--ink); box-shadow:var(--px3), inset 0 2px 0 #fffbe6, inset 0 -2px 0 #b89144; padding:7px 11px 8px; display:flex; flex-direction:column; gap:2px}
-.p6grade-top{display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:"Pixelify Sans", ui-monospace, monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#5a2818}
+.p6panel .dialog{min-height:118px}
+.p6panel .nametag{font-size:16px}
+.p6panel .dlg-state{font-size:14px}
+.p6panel .speech{min-height:2.2em; font-size:20px; line-height:1.38; font-weight:700}
+.p6panel .hint{font-size:16px; line-height:1.36}
+.p6side{display:flex; flex-direction:column; gap:8px; margin:4px}
+.p6grade{background:linear-gradient(180deg,#fdf4d6 0%,#ecd8a4 60%,#dfc484 100%); color:var(--ink); border:2px solid var(--ink); box-shadow:var(--px3), inset 0 2px 0 #fffbe6, inset 0 -2px 0 #b89144; padding:8px 12px 9px; display:flex; flex-direction:column; gap:3px}
+.p6grade-top{display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:"Pixelify Sans", ui-monospace, monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:#5a2818}
 .p6grade-top b{color:#9a1e34; font-weight:700}
-.p6grade-name{margin:0; font-family:"Lora", Georgia, serif; font-size:14.5px; font-weight:700; line-height:1.22; color:var(--ink)}
-.p6grade-perk{margin:0; font-size:12px; line-height:1.28; color:#5c4836; font-style:italic}
+.p6grade-name{margin:0; font-family:"Lora", Georgia, serif; font-size:18px; font-weight:700; line-height:1.25; color:var(--ink)}
+.p6grade-perk{margin:0; font-size:14.5px; line-height:1.3; color:#5c4836; font-style:italic}
 .p6ladder{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px}
-.p6step{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:4px 3px 5px; background:linear-gradient(180deg,#3d1a26 0%,#240d16 100%); color:var(--paper-d); border:2px solid var(--ink); box-shadow:0 2px 0 var(--ink), inset 0 1px 0 rgba(255,220,140,.2); text-align:center; line-height:1.1; font-family:"Pixelify Sans", ui-monospace, monospace}
-.p6step b{font-size:11.5px; color:#f0c044}
-.p6step small{font-size:9.5px; color:#d4bfa0; letter-spacing:.02em}
+.p6step{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:5px 3px 6px; background:linear-gradient(180deg,#3d1a26 0%,#240d16 100%); color:var(--paper-d); border:2px solid var(--ink); box-shadow:0 2px 0 var(--ink), inset 0 1px 0 rgba(255,220,140,.2); text-align:center; line-height:1.15; font-family:"Pixelify Sans", ui-monospace, monospace}
+.p6step b{font-size:13.5px; color:#f0c044}
+.p6step small{font-size:11.5px; color:#d4bfa0; letter-spacing:.02em}
 .p6step.cur{background:linear-gradient(180deg,#8c2038 0%,#541022 100%); border-color:var(--ink); box-shadow:0 0 0 2px #f4c848, 0 2px 0 var(--ink), inset 0 1px 0 rgba(255,240,180,.45)}
 .p6step.cur b{color:#fff098}
 .p6step.cur small{color:#fff6dc}
 .p6step.done{background:linear-gradient(180deg,#1e6e48 0%,#10422b 100%); box-shadow:0 2px 0 var(--ink), inset 0 1px 0 rgba(168,248,180,.35)}
 .p6step.done b{color:#a8f8a0}
 .p6step.done small{color:#dcfce0}
-.p6cups{display:grid; grid-template-columns:1fr; gap:7px}
-.p6cup-btn.p6ans-btn{position:relative; border:2px solid var(--ink); background:linear-gradient(180deg,#fff7df 0%,#eed8a4 100%); color:var(--ink); padding:8px 10px 8px 34px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; cursor:pointer; box-shadow:0 3px 0 var(--ink), inset 0 2px 0 #fffdf2, inset 0 -3px 0 #c9aa68; font:inherit; transition:transform .08s, background .12s}
+.p6cups{display:grid; grid-template-columns:1fr; gap:8px}
+.p6cup-btn.p6ans-btn{position:relative; border:2px solid var(--ink); background:linear-gradient(180deg,#fff7df 0%,#eed8a4 100%); color:var(--ink); padding:10px 12px 10px 42px; display:flex; align-items:center; justify-content:space-between; gap:8px; text-align:left; cursor:pointer; box-shadow:0 3px 0 var(--ink), inset 0 2px 0 #fffdf2, inset 0 -3px 0 #c9aa68; font:inherit; transition:transform .08s, background .12s}
 .p6cup-btn.p6ans-btn:hover:not(:disabled){background:linear-gradient(180deg,#fffbe8 0%,#ffe596 100%); transform:translateY(-1px); box-shadow:0 0 0 2px #f4c848, 0 4px 0 var(--ink), inset 0 2px 0 #ffffff}
 .p6cup-btn.p6ans-btn:active:not(:disabled){transform:translateY(1px); box-shadow:0 1px 0 var(--ink)}
 .p6cup-btn.p6ans-btn:disabled{cursor:default}
-.p6cup-btn.p6ans-btn .key{position:absolute; top:50%; left:8px; transform:translateY(-50%); font-family:"Pixelify Sans", ui-monospace, monospace; font-size:12px; font-weight:700; line-height:1; background:#23141a; color:#ffe68a; padding:4px 6px}
-.p6ans-txt{font-family:"Lora", Georgia, serif; font-size:13.5px; font-weight:600; line-height:1.28; color:var(--ink)}
+.p6cup-btn.p6ans-btn .key{position:absolute; top:50%; left:9px; transform:translateY(-50%); font-family:"Pixelify Sans", ui-monospace, monospace; font-size:15px; font-weight:700; line-height:1; background:#23141a; color:#ffe68a; padding:5px 7px}
+.p6ans-txt{font-family:"Lora", Georgia, serif; font-size:17px; font-weight:600; line-height:1.34; color:var(--ink)}
 .p6cup-btn.p6ans-btn.elim{opacity:.42; text-decoration:line-through; filter:saturate(.35)}
-.p6aura-tag{flex:none; font-family:"Pixelify Sans", ui-monospace, monospace; font-size:10px; font-weight:700; text-transform:uppercase; background:#4a2b6e; color:#f2e2ff; padding:2px 5px}
+.p6aura-tag{flex:none; font-family:"Pixelify Sans", ui-monospace, monospace; font-size:11px; font-weight:700; text-transform:uppercase; background:#4a2b6e; color:#f2e2ff; padding:2px 6px}
 .p6cup-btn.p6ans-btn.ok{background:linear-gradient(180deg,#dcfce4 0%,#9ee6b4 100%); box-shadow:0 0 0 2px #1c8248, 0 3px 0 var(--ink); opacity:1}
 .p6cup-btn.p6ans-btn.ko{background:linear-gradient(180deg,#fde2e2 0%,#f4a6a6 100%); box-shadow:0 0 0 2px #b62430, 0 3px 0 var(--ink); opacity:1}
-.p6next-btn{width:100%; margin-top:2px; padding:9px 12px; font-size:14.5px; text-align:center}
-.page.side.lvl6 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(360px,450px); column-gap:16px; row-gap:8px; align-items:start}
+.p6next-btn{width:100%; margin-top:2px; padding:11px 14px; font-size:17.5px; text-align:center}
+.page.side.lvl6 .game{display:grid; grid-template-columns:minmax(0,1fr) minmax(420px,520px); column-gap:16px; row-gap:8px; align-items:start}
 .page.side.lvl6 .game > .stage{grid-column:1; grid-row:1}
 .page.side.lvl6 .game > .busyline.l6only{grid-column:1; grid-row:2; margin-top:4px; padding-inline:4px}
-.page.side.lvl6 .game > .p6panel{grid-column:2; grid-row:1 / span 2; grid-template-columns:1fr; gap:8px; padding-inline:0; margin-top:4px}
-.page.side.lvl6 .p6panel .dialog{order:1; min-height:0; padding:9px 11px}
-.page.side.lvl6 .p6panel .speech{min-height:0; font-size:14.5px; line-height:1.32}
-.page.side.lvl6 .p6panel .hint{font-size:12.5px}
-.page.side.lvl6 .p6side{order:2; margin:0; gap:6px}
+.page.side.lvl6 .game > .p6panel{grid-column:2; grid-row:1 / span 2; grid-template-columns:1fr; gap:9px; padding-inline:0; margin-top:4px}
+.page.side.lvl6 .p6panel .dialog{order:1; min-height:0; padding:12px 14px; gap:7px}
+.page.side.lvl6 .p6panel .speech{min-height:0; font-size:19px; line-height:1.36}
+.page.side.lvl6 .p6panel .hint{font-size:15.5px; line-height:1.34}
+.page.side.lvl6 .p6side{order:2; margin:0; gap:7px}
 .page.side.lvl6 .p6grade{display:none}
-.page.side.lvl6 .p6cups{grid-template-columns:1fr; gap:6px}
+.page.side.lvl6 .p6cups{grid-template-columns:1fr; gap:7px}
 .k2throw-btn{display:none}

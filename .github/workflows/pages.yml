@@ -26,6 +26,7 @@ jobs:
           cp index.html manifest.webmanifest _site/
           cp -r src _site/
           cp assets/icon.svg _site/assets/
+          cp -r assets/art _site/assets/
           cp assets/audio/take-back-the-night.m4a assets/audio/take-back-night-l2.m4a _site/assets/audio/
           node scripts/stamp-site.mjs _site "${GITHUB_SHA::8}"
       - name: Setup Pages

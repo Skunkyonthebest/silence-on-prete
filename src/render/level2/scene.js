@@ -2,10 +2,12 @@ import { H, W } from '../../data/level1-config.js';
 import { K_LIB } from '../../data/level2-config.js';
 import { P } from '../../data/palette.js';
 import { kFront } from '../../engine/collisions-l2.js';
+import { isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { rnd } from '../../engine/utils.js';
 import { COOL, G, K } from '../../entities/state.js';
-import { R, T, bg2C, ctx, cv } from '../canvas.js';
+import { getArt } from '../art.js';
+import { R, R2, T, bg2C, ctx, cv } from '../canvas.js';
 import { drawFloats, drawGhostAt } from '../level1/scene.js';
 import { drawSaucer, kAmbient, kDrawTentacle, kRavenSay } from './ambient.js';
 import { drawCthulhuPosterFX, drawCthulhuTentacles } from './cthulhu-fx.js';
@@ -18,10 +20,30 @@ import { drawNightRaven, drawNightRavenSay } from '../overlays/night-raven.js';
 import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
+function drawL2Signs(night){
+  const ink = night ? '#12081a' : '#1b2c4e';
+  const hi = night ? '#eef2ff' : '#fffdf6';
+  T(ctx, 'ARKHAM', 16.5, 36.8, 5.2, hi, 'center', ink, '700');
+  T(ctx, 'USHER', 60, 101.6, 4.4, night ? '#f0dcff' : '#fff6d8', 'center', '#241236', '700');
+  T(ctx, 'LE HORLA', 121, 65.2, 4.3, night ? '#2e1a12' : '#24140e', 'center', null, '700');
+  T(ctx, 'LE PETIT CTHULHU', 191, 52.6, 3.5, '#24140e', 'center', null, '700');
+  T(ctx, 'ESPACE JEUNESSE', 195, 67.6, 4.9, hi, 'center', ink, '700');
+  T(ctx, 'HEURE', 303, 35.5, 3.8, night ? '#ffe0d4' : P.red, 'center', night ? '#26101c' : null, '700');
+  T(ctx, 'DU CONTE', 303, 40.5, 3.5, night ? '#ffe0d4' : P.red, 'center', night ? '#26101c' : null, '700');
+  T(ctx, '16 h 30', 303, 47.5, 4.0, night ? '#f6eef8' : '#241610', 'center', night ? '#1c0e18' : null, '700');
+}
+
 export function kRender(){
   ctx.save();
   if (K.shake > 0) ctx.translate(Math.round((rnd() * 2 - 1) * 2) * S, 0);
-  ctx.drawImage(bg2C, 0, 0);
+  const night = isNightMode();
+  const art = getArt(night ? 'l2Night' : 'l2Day');
+  if (art){
+    ctx.drawImage(art, 0, 0, W * S, H * S);
+    drawL2Signs(night);
+  } else {
+    ctx.drawImage(bg2C, 0, 0);
+  }
   drawWindow2Exterior();
   drawFloorLight2HD2D();
   kAmbient();

@@ -4,7 +4,7 @@ import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM } from '../../engine/utils.js';
 import { G, M } from '../../entities/state.js';
-import { R, T, ctx } from '../canvas.js';
+import { R, R2, T, ctx } from '../canvas.js';
 
 export function mRenderScreen() {
   // 1. Ambiance lumineuse douce (halos chauds des suspensions + faisceau crépusculaire de la fenêtre)
@@ -151,42 +151,43 @@ export function mRenderScreen() {
       R(ctx, `rgba(255,246,210,${(Math.sin(t * Math.PI) * .48).toFixed(2)})`, mx, my, 1, 1);
     }
   }
-  // Boîtier du vidéoprojecteur suspendu au plafond
-  R(ctx, P.ink, 157, 3, 6, 7); R(ctx, '#333640', 152, 10, 16, 5); R(ctx, '#6c7284', 152, 10, 16, 1);
-  R(ctx, '#a8dcf0', 157, 14, 6, 1); R(ctx, b.chart === 'hdmi' ? '#ff5a4f' : '#7dff8a', 165, 12, 2, 1);
+  // Boîtier du vidéoprojecteur suspendu au plafond (2× HD)
+  R2(ctx, P.ink, 157, 3, 6, 7); R2(ctx, '#333640', 152, 10, 16, 5); R2(ctx, '#767e92', 152, 10, 16, 1);
+  R2(ctx, '#a8dcf0', 157, 14, 6, 1.2); R2(ctx, b.chart === 'hdmi' ? '#ff5a4f' : '#7dff8a', 165, 12, 2, 1);
 
-  // 6. Pluton en pixel art 16-bit détaillé sur son coussin capitonné (danse en Mode Nuit)
+  // 6. Pluton 2× HD sur son coussin capitonné (danse en Mode Nuit)
   { const dance = isNightMode();
     const bt = G.clk * coolBeatHz();
-    const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 3) : 0;
-    const sway = dance && !RM ? Math.round(Math.sin(bt * .5)) : 0;
+    const hop = dance && !RM ? Math.round(Math.abs(Math.sin(bt)) * 6) / 2 : 0;
+    const sway = dance && !RM ? Math.round(Math.sin(bt * .5) * 2) / 2 : 0;
     const pawUp = dance && !RM && Math.sin(bt) > 0;
     const px = 38 + sway, py = 156 - hop;
     const awake = dance || M.catMeow > 0 || M.catPurr > 0 || M.speaker === 'Pluton';
-    const tailWag = RM ? 0 : Math.round(Math.sin(dance ? bt * 1.6 : G.clk * 3.2) * (dance ? 2 : 1));
-    const breath = !awake && !RM && Math.sin(G.clk * 2.1) > .4 ? -1 : 0;
-    R(ctx, '#141016', px + 4, py - 7, 3, 2); R(ctx, '#141016', px + 6, py - 9 + tailWag, 2, 3); R(ctx, '#33293a', px + 6, py - 9 + tailWag, 1, 2);
-    R(ctx, '#141016', px - 8, py - 6 + breath, 15, 8 - breath);
-    R(ctx, '#26202b', px - 6, py - 5 + breath, 11, 5 - breath);
-    R(ctx, '#41374a', px - 4, py - 5 + breath, 6, 2);
-    R(ctx, '#f4e8c8', px - 7, py - 3, 4, 3);
-    R(ctx, '#f4e8c8', px - 3, py - (dance && !pawUp ? 2 : 0), 3, 2);
-    R(ctx, '#f4e8c8', px - 8, py - (dance && pawUp ? 2 : 0), 3, 2);
-    R(ctx, '#141016', px - 10, py - 10, 7, 7); R(ctx, '#2d2634', px - 9, py - 9, 5, 3);
-    R(ctx, '#141016', px - 10, py - 12, 2, 2); R(ctx, '#141016', px - 5, py - 12, 2, 2);
-    R(ctx, '#dc7c94', px - 9, py - 11, 1, 1); R(ctx, '#dc7c94', px - 5, py - 11, 1, 1);
+    const tailWag = RM ? 0 : Math.round(Math.sin(dance ? bt * 1.6 : G.clk * 3.2) * (dance ? 4 : 2)) / 2;
+    const breath = !awake && !RM && Math.sin(G.clk * 2.1) > .4 ? -0.5 : 0;
+    R2(ctx, '#0e0a12', px + 4, py - 7, 3.5, 2.5); R2(ctx, '#0e0a12', px + 6, py - 9.5 + tailWag, 2.5, 3.5);
+    R2(ctx, '#3a2e46', px + 6.5, py - 9 + tailWag, 1, 2);
+    R2(ctx, '#0e0a12', px - 8.5, py - 6.5 + breath, 16, 8.8 - breath);
+    R2(ctx, '#241d2c', px - 7, py - 5.5 + breath, 13, 6.2 - breath);
+    R2(ctx, '#463a56', px - 5, py - 5 + breath, 7, 2.2);
+    R2(ctx, '#f4e8c8', px - 7, py - 3, 4, 3);
+    R2(ctx, '#f4e8c8', px - 3, py - (dance && !pawUp ? 2 : 0), 3, 2);
+    R2(ctx, '#f4e8c8', px - 8, py - (dance && pawUp ? 2 : 0), 3, 2);
+    R2(ctx, '#0e0a12', px - 10.5, py - 10.5, 8, 7.5); R2(ctx, '#2a2234', px - 9.5, py - 9.5, 6, 5.5);
+    R2(ctx, '#423652', px - 8.5, py - 9.2, 3.5, 2);
+    R2(ctx, '#0e0a12', px - 10, py - 12.5, 2.5, 2.5); R2(ctx, '#0e0a12', px - 5, py - 12.5, 2.5, 2.5);
+    R2(ctx, '#e2829c', px - 9.2, py - 11.5, 1.2, 1.2); R2(ctx, '#e2829c', px - 4.4, py - 11.5, 1.2, 1.2);
     const blink = !awake && Math.floor(G.clk * .7) % 5 === 0;
     if (awake){
-      R(ctx, '#ffd24a', px - 9, py - 8, 2, 2); R(ctx, '#ffd24a', px - 5, py - 8, 2, 2);
-      R(ctx, '#141016', px - 8, py - 8, 1, 2); R(ctx, '#141016', px - 5, py - 8, 1, 2);
-      R(ctx, '#ffffff', px - 9, py - 8, 1, 1); R(ctx, '#ffffff', px - 4, py - 8, 1, 1);
-      if (M.catMeow > 0 || M.speaker === 'Pluton') R(ctx, '#ec8e9c', px - 7, py - 5, 2, 2);
-      else R(ctx, '#ec8e9c', px - 7, py - 5, 1, 1);
+      R2(ctx, '#ffd652', px - 9.2, py - 8.2, 2.2, 2.2); R2(ctx, '#ffd652', px - 5.2, py - 8.2, 2.2, 2.2);
+      R2(ctx, '#120c16', px - 8.2, py - 8.2, 1, 2.2); R2(ctx, '#120c16', px - 4.8, py - 8.2, 1, 2.2);
+      R2(ctx, '#ffffff', px - 9, py - 8.2, 0.8, 0.8); R2(ctx, '#ffffff', px - 5, py - 8.2, 0.8, 0.8);
+      R2(ctx, '#f298ac', px - 7, py - 5.2, 1.8, (M.catMeow > 0 || M.speaker === 'Pluton') ? 1.8 : 1);
       const ph = (G.clk * 1.4) % 1;
       const sym = (dance || M.catMeow > 0) ? (Math.floor(G.clk * 2) % 2 ? '♫' : '♪') : M.speaker === 'Pluton' ? '!' : '♥';
       T(ctx, sym, px - 3, py - 14 - ph * 8, 5, sym === '♥' ? '#e66480' : dance ? '#e8d8ff' : '#ffd24a', 'center', P.ink, '700');
     } else {
-      if (!blink){ R(ctx, '#c9a038', px - 9, py - 7, 1, 1); R(ctx, '#c9a038', px - 5, py - 7, 1, 1); }
+      if (!blink){ R2(ctx, '#d2a83c', px - 9, py - 7, 1.4, 0.8); R2(ctx, '#d2a83c', px - 5, py - 7, 1.4, 0.8); }
       const k = (G.clk * .5) % 1; ctx.globalAlpha = 1 - k;
       T(ctx, 'z', px + 4 + k * 4, py - 8 - k * 6, 4, '#fffdf5', 'center', P.ink, '700');
       ctx.globalAlpha = 1;

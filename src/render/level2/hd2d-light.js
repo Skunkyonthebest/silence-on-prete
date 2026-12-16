@@ -5,7 +5,7 @@ import { isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp, lerp } from '../../engine/utils.js';
 import { COOL, G, K } from '../../entities/state.js';
-import { R, ctx } from '../canvas.js';
+import { R, R2, ctx } from '../canvas.js';
 import { afternoonProgress } from './hd2d-window.js';
 
 function boltPower2(){
@@ -19,93 +19,80 @@ export function drawFloorLight2HD2D(){
   const shift = night ? -18 : lerp(-28, -10, u);
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-
-  // A. Projection des 4 carreaux de la fenêtre sur le tapis circuit & la zone lecture
   const col = night
     ? `rgba(142,164,238,${(.13 + lp * .22).toFixed(3)})`
     : u > .55
       ? `rgba(255,228,166,${(.09 + (u - .55) * .12).toFixed(3)})`
       : `rgba(182,218,248,${(.09 + lp * .14).toFixed(3)})`;
   ctx.fillStyle = col;
-  const panes = [
-    [0, 15, 114, 130], [18, 33, 114, 130],
-    [-8, 7, 133, 152], [10, 25, 133, 152]
-  ];
+  const panes = [[0, 15, 114, 130], [18, 33, 114, 130], [-8, 7, 133, 152], [10, 25, 133, 152]];
   for (const [dx1, dx2, y1, y2] of panes){
     const s1 = (y1 - 114) / 40, s2 = (y2 - 114) / 40;
     const bx1 = 236 + shift * s1, bx2 = 236 + shift * s2;
     ctx.beginPath();
-    ctx.moveTo((bx1 + dx1) * S, y1 * S);
-    ctx.lineTo((bx1 + dx2) * S, y1 * S);
-    ctx.lineTo((bx2 + dx2 - 6) * S, y2 * S);
-    ctx.lineTo((bx2 + dx1 - 6) * S, y2 * S);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo((bx1 + dx1) * S, y1 * S); ctx.lineTo((bx1 + dx2) * S, y1 * S);
+    ctx.lineTo((bx2 + dx2 - 6) * S, y2 * S); ctx.lineTo((bx2 + dx1 - 6) * S, y2 * S);
+    ctx.closePath(); ctx.fill();
   }
-
-  // B. Reflets spéculaires animés sur la mini-mare du tapis circuit (x=130..143, y=124..127)
   if (!RM){
     const sh = Math.round(Math.sin(G.clk * 2.2) * 2);
-    R(ctx, night ? 'rgba(188,204,255,.32)' : 'rgba(235,250,255,.38)', 133 + sh, 124, 3, 1);
-    R(ctx, night ? 'rgba(160,180,248,.22)' : 'rgba(210,240,255,.26)', 137 - sh, 126, 2, 1);
+    R2(ctx, night ? 'rgba(188,204,255,.32)' : 'rgba(235,250,255,.38)', 133 + sh, 124, 3, 0.5);
+    R2(ctx, night ? 'rgba(160,180,248,.22)' : 'rgba(210,240,255,.26)', 137 - sh, 126, 2, 0.5);
   }
-
-  // C. Lueur humide de couloir sous le seuil de la porte « ARKHAM » (s'accentue à l'entrée d'un enfant)
   const entering = K.kids.some(k => k.x < 32 && k.state === 'run') ? 1 : 0;
   const doorA = (.06 + entering * .08 + lp * .10).toFixed(3);
   const dg = ctx.createLinearGradient(12 * S, 110 * S, 12 * S, 126 * S);
   dg.addColorStop(0, night ? `rgba(154,136,220,${doorA})` : `rgba(255,222,158,${doorA})`);
   dg.addColorStop(1, 'rgba(255,222,158,0)');
-  ctx.fillStyle = dg;
-  ctx.fillRect(0, 110 * S, 28 * S, 16 * S);
+  ctx.fillStyle = dg; ctx.fillRect(0, 110 * S, 28 * S, 16 * S);
   ctx.restore();
 }
 
-// 2. Props vivants : plante verte animée près de la porte + bougies gothiques en Dark Library
+// 2. Props vivants 2× HD : plante verte animée + bougies gothiques en Dark Library
 export function drawLivingProps2(){
   const night = isNightMode(), t = G.clk;
-  // Plante verte d'espace jeunesse entre la porte (x=22) et la maison Usher (x=37)
   const px = 29, py = 105;
   const nearDoor = K.kids.some(k => k.x < 46 && k.state === 'run') ? 1 : 0;
-  const sw = RM ? 0 : Math.round(Math.sin(t * 2.2) * .45 + nearDoor * Math.sin(t * 10) * 1.2);
-  R(ctx, 'rgba(18,10,8,.34)', px - 4, py + 5, 9, 2);
-  R(ctx, '#2c140a', px - 3, py, 7, 5);
-  R(ctx, '#a6502c', px - 2, py + 1, 5, 3);
-  R(ctx, '#d47448', px - 2, py + 1, 2, 2);
-  R(ctx, '#c06038', px - 3, py, 7, 1);
-  const fD = night ? '#18382a' : '#205c34';
-  const fM = night ? '#2a6246' : '#368c4a';
-  const fL = night ? '#52966c' : '#6cc670';
-  const fH = night ? '#82c89c' : '#aaec8e';
-  R(ctx, fD, px, py - 7, 1, 7);
-  R(ctx, fD, px - 5 + sw, py - 4, 5, 2); R(ctx, fM, px - 4 + sw, py - 4, 3, 1);
-  R(ctx, fD, px + 1 + sw, py - 5, 5, 2); R(ctx, fM, px + 1 + sw, py - 5, 4, 1);
-  R(ctx, fD, px - 3 + sw, py - 9, 4, 3); R(ctx, fM, px - 2 + sw, py - 9, 3, 2); R(ctx, fL, px - 1 + sw, py - 9, 1, 1);
-  R(ctx, fD, px + sw, py - 10, 3, 3); R(ctx, fM, px + sw, py - 10, 2, 2); R(ctx, fH, px + 1 + sw, py - 10, 1, 1);
+  const sw = RM ? 0 : Math.round((Math.sin(t * 2.2) * .45 + nearDoor * Math.sin(t * 10) * 1.2) * 2) / 2;
+  R2(ctx, 'rgba(18,10,8,.34)', px - 4, py + 4.5, 9, 1.5);
+  R2(ctx, '#241008', px - 3.5, py - 0.5, 8, 5.5);
+  R2(ctx, '#a6502c', px - 2.5, py + 1, 6, 3.5);
+  R2(ctx, '#d47448', px - 2.5, py + 1, 2.5, 3);
+  R2(ctx, '#6e2e16', px + 2, py + 1, 1.5, 3.5);
+  R2(ctx, '#c06038', px - 3, py, 7, 1); R2(ctx, '#ee9666', px - 2.5, py, 3.5, 0.5);
+  const fD = night ? '#142e24' : '#184a28', fM = night ? '#24583e' : '#2e7e42';
+  const fL = night ? '#4c9068' : '#5ebe66', fH = night ? '#82c89c' : '#a8ec8c';
+  R2(ctx, fD, px, py - 7, 1, 7);
+  for (const [lx, ly, lw, lh] of [[-5, -4, 5, 2], [1, -5, 5, 2], [-3.5, -9, 4.5, 3], [0, -10.5, 3.5, 3]]){
+    R2(ctx, fD, px + lx + sw, py + ly, lw, lh);
+    R2(ctx, fM, px + lx + 0.5 + sw, py + ly + 0.5, lw - 1, lh - 1);
+    R2(ctx, fL, px + lx + 0.5 + sw, py + ly + 0.5, Math.max(1, lw - 2.5), 0.5);
+  }
+  R2(ctx, fH, px + 1 + sw, py - 10, 1.5, 0.5);
 
-  // Bougies gothiques vacillantes allumées en Dark Library (tablette Usher x=39, rebord fenêtre x=245)
   if (!night) return;
   const candles = [[39, 94], [245, 76]];
   for (const [cx, cy] of candles){
-    R(ctx, '#f0c864', cx - 1, cy + 4, 4, 1);
-    R(ctx, '#fff6dc', cx, cy, 2, 4); R(ctx, '#d4c094', cx + 1, cy + 1, 1, 3);
+    R2(ctx, '#24100a', cx - 1.5, cy + 3.5, 5, 1.5);
+    R2(ctx, '#f0c864', cx - 1, cy + 4, 4, 1);
+    R2(ctx, '#fff6dc', cx, cy, 2, 4); R2(ctx, '#d4c094', cx + 1, cy + 0.5, 1, 3.5);
+    R2(ctx, '#ffffff', cx, cy + 0.5, 0.5, 2.5);
   }
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   for (let i = 0; i < candles.length; i++){
     const [cx, cy] = candles[i];
     const fl = RM ? 0 : Math.sin(t * 14 + i * 2.5) * .5 + Math.sin(t * 22 + i) * .3;
-    const fx = cx + (fl > .35 ? 1 : 0);
-    R(ctx, '#ff7828', fx, cy - 2, 2, 2);
-    R(ctx, '#ffe268', fx, cy - 1, 2, 1);
-    R(ctx, '#ffffff', fx, cy - 1, 1, 1);
+    const fx = cx + (fl > .35 ? 0.5 : 0);
+    R2(ctx, '#ff7828', fx, cy - 2.5, 2, 2.5);
+    R2(ctx, '#ffe268', fx + 0.5, cy - 1.5, 1, 1.5);
+    R2(ctx, '#ffffff', fx + 0.5, cy - 1, 0.5, 0.5);
     const rad = (16 + fl * 3) * S;
     const cg = ctx.createRadialGradient((cx + 1) * S, (cy - 1) * S, 1 * S, (cx + 1) * S, (cy - 1) * S, rad);
     cg.addColorStop(0, `rgba(255,214,118,${(.36 + fl * .06).toFixed(3)})`);
     cg.addColorStop(.45, `rgba(232,102,52,${(.16 + fl * .03).toFixed(3)})`);
     cg.addColorStop(1, 'rgba(180,40,48,0)');
-    ctx.fillStyle = cg;
-    ctx.fillRect((cx - 17) * S, (cy - 18) * S, 36 * S, 36 * S);
+    ctx.fillStyle = cg; ctx.fillRect((cx - 17) * S, (cy - 18) * S, 36 * S, 36 * S);
   }
   ctx.restore();
 }

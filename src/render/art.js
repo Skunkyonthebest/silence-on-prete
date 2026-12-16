@@ -2,7 +2,15 @@
 export const ART_SRCS = {
   titleBanner: 'assets/art/title-banner.jpg',
   l1Day: 'assets/art/l1-day.jpg',
-  l1Night: 'assets/art/l1-night.jpg'
+  l1Night: 'assets/art/l1-night.jpg',
+  l2Day: 'assets/art/l2-day.jpg',
+  l2Night: 'assets/art/l2-night.jpg',
+  l4Day: 'assets/art/l4-day.jpg',
+  l4Night: 'assets/art/l4-night.jpg',
+  l5Crypt: 'assets/art/l5-crypt.jpg',
+  l5Psyche: 'assets/art/l5-psyche.jpg',
+  l6Day: 'assets/art/l6-day.jpg',
+  l6Night: 'assets/art/l6-night.jpg'
 };
 
 const artCache = {};

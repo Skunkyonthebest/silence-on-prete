@@ -34,11 +34,6 @@ export function drawFloorLight2HD2D(){
     ctx.lineTo((bx2 + dx2 - 6) * S, y2 * S); ctx.lineTo((bx2 + dx1 - 6) * S, y2 * S);
     ctx.closePath(); ctx.fill();
   }
-  if (!RM){
-    const sh = Math.round(Math.sin(G.clk * 2.2) * 2);
-    R2(ctx, night ? 'rgba(188,204,255,.32)' : 'rgba(235,250,255,.38)', 133 + sh, 124, 3, 0.5);
-    R2(ctx, night ? 'rgba(160,180,248,.22)' : 'rgba(210,240,255,.26)', 137 - sh, 126, 2, 0.5);
-  }
   const entering = K.kids.some(k => k.x < 32 && k.state === 'run') ? 1 : 0;
   const doorA = (.06 + entering * .08 + lp * .10).toFixed(3);
   const dg = ctx.createLinearGradient(12 * S, 110 * S, 12 * S, 126 * S);

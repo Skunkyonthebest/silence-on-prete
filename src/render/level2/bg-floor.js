@@ -44,61 +44,22 @@ export function drawBG2Floor(g) {
   R(g, '#e6b648', 2, 113, W - 4, 46);
   R(g, '#fff09c', 2, 113, W - 4, 1);
   R(g, '#b07c20', 2, 158, W - 4, 1);
-  // Pelouse émeraude 3 tons tramée
+  // Tapis simple tissé sauge & bordure dorée avec 3 bandes claires de circulation
   R(g, '#7cb266', 3, 114, W - 6, 44);
   mdDither(g, '#6ea45a', 3, 114, W - 6, 44, 4);
   R(g, '#94cc7c', 3, 114, W - 6, 2);
-  // Trois routes asphaltées 4 tons avec bordures, pointillés et passages piétons
   for (const ly of K_LANES){
-    R(g, '#ccc8b8', 3, ly - 7, W - 6, 1);
-    R(g, '#666c78', 3, ly - 6, W - 6, 8);
-    R(g, '#7c8290', 3, ly - 6, W - 6, 2);
-    mdDither(g, '#565c68', 3, ly - 4, W - 6, 5, 3);
-    R(g, '#464b56', 3, ly + 1, W - 6, 1);
-    R(g, '#a4a296', 3, ly + 2, W - 6, 1);
-    for (let x = 8; x < 244; x += 10){
-      R(g, 'rgba(30,34,42,.35)', x, ly - 2, 5, 1);
-      R(g, '#fff9de', x, ly - 3, 5, 1);
-    }
-    for (let y = ly - 6; y < ly + 2; y += 2){
-      R(g, 'rgba(30,34,42,.25)', 248, y + 1, 9, 1);
-      R(g, '#fffaf0', 248, y, 9, 1);
-    }
-  }
-  // Mini-mare bleue & petites maisons illustrées sur les bandes d'herbe du tapis circuit
-  R(g, '#528246', 129, 123, 15, 5); R(g, '#4a98cc', 130, 124, 13, 3); R(g, '#7ec6f2', 131, 124, 9, 2); R(g, '#ffffff', 133, 124, 2, 1);
-  for (const [mx, my, roof] of [[14, 124, '#d9523f'], [216, 124, '#3d6fb6'], [104, 140, '#e09a3a']]){
-    R(g, 'rgba(26,48,22,.3)', mx, my + 4, 8, 1);
-    R(g, '#f4ebd4', mx + 1, my + 1, 6, 3); R(g, '#d6c8a8', mx + 5, my + 1, 2, 3);
-    R(g, roof, mx, my, 8, 2); R(g, shade(roof, .26), mx + 1, my, 4, 1);
-    R(g, '#5a361a', mx + 3, my + 2, 2, 2);
-  }
-  // Arbres & buissons miniatures sur le tapis
-  for (const [x, y] of [[36, 124], [112, 125], [196, 124], [70, 140], [156, 141], [226, 140]]){
-    R(g, 'rgba(26,48,22,.32)', x, y + 3, 6, 2);
-    R(g, '#6e4624', x + 2, y + 2, 2, 2);
-    R(g, '#2e6a3a', x, y, 6, 3);
-    R(g, '#4ea058', x, y - 1, 5, 3);
-    R(g, '#88da7c', x + 1, y - 1, 3, 1);
-  }
-  for (const [fx, fy, fc] of [[28, 125, '#ffe27a'], [92, 126, '#ff90b0'], [150, 125, '#fff8dc'], [50, 141, '#ffe27a'], [188, 140, '#ff90b0'], [208, 142, '#fff8dc']]){
-    R(g, fc, fx, fy, 1, 1); R(g, '#ffffff', fx + 1, fy, 1, 1);
+    R(g, 'rgba(246,238,210,.55)', 4, ly - 5, W - 8, 6);
+    R(g, 'rgba(255,250,232,.40)', 4, ly - 5, W - 8, 1);
   }
 
-  // Coin lecture de la bibliothécaire (tapis doux surpiqué + 2 coussins/poufs colorés)
-  R(g, '#4c7a40', 263, 114, 54, 44);
-  R(g, '#6ca05a', 264, 115, 52, 42);
-  mdDither(g, '#5e904e', 264, 115, 52, 42, 4);
-  R(g, 'rgba(250,238,196,.42)', 265, 116, 50, 1);
-  R(g, 'rgba(250,238,196,.42)', 265, 155, 50, 1);
-  R(g, 'rgba(250,238,196,.42)', 265, 116, 1, 40);
-  // Poufs de lecture capitonnés (moutarde en haut, framboise en bas)
+  // Coin lecture de la bibliothécaire (2 poufs capitonnés)
   for (const [px, py, c1, c2, c3] of [[268, 118, '#e8b444', '#ffe082', '#a8781e'], [269, 147, '#c85878', '#f08ca8', '#86304a']]){
     R(g, 'rgba(26,48,22,.34)', px, py + 5, 12, 2);
     R(g, c3, px, py + 1, 12, 5);
     R(g, c1, px + 1, py, 10, 5);
     R(g, c2, px + 2, py, 7, 2);
-    R(g, '#fff6dc', px + 5, py + 2, 2, 1); // bouton central
+    R(g, '#fff6dc', px + 5, py + 2, 2, 1);
   }
   web(g, 0, 5, 1, 12); web(g, W - 1, 5, -1, 14);
 }

@@ -96,9 +96,9 @@ function drawFrankensteinPresident6(px, py, bob, blink, ctx){
   R(ctx, '#20182b', px - 19, py - 24 + bob, 38, 25);
   R(ctx, '#342846', px - 17, py - 23 + bob, 26, 24);
   R(ctx, '#4b3b64', px - 16, py - 23 + bob, 9, 22);
-  // Coutures sur les épaules + revers déchirés
+  // Coutures discrètes sur les épaules
   R(ctx, '#140f1c', px - 18, py - 23 + bob, 36, 3);
-  for (const sx of [-16, -13, 12, 15]) R(ctx, '#8ea498', px + sx, py - 23 + bob, 1, 3);
+  for (const sx of [-16, -13, 12, 15]) R(ctx, '#584a6c', px + sx, py - 23 + bob, 1, 2);
   // Plastron gris cendre & nœud papillon pourpre sombre
   R(ctx, '#cfc9d8', px - 5, py - 22 + bob, 10, 9);
   R(ctx, '#9c94aa', px - 4, py - 15 + bob, 8, 2);
@@ -116,20 +116,9 @@ function drawFrankensteinPresident6(px, py, bob, blink, ctx){
   R(ctx, '#7e142c', px + 9, py - 15 + bob, 4, 2);
   R(ctx, '#bfa042', px + 9, py - 13 + bob, 4, 3); R(ctx, '#92ff9e', px + 10, py - 13 + bob, 1, 1);
 
-  // Cou vert + 2 boulons métalliques iconiques sur les côtés du cou
+  // Cou vert
   R(ctx, '#0b140a', px - 7, py - 26 + bob, 14, 5);
   R(ctx, '#47723e', px - 6, py - 25 + bob, 12, 4);
-  for (const dir of [-1, 1]){
-    const bx = dir < 0 ? px - 15 : px + 10;
-    R(ctx, '#0a0c12', bx, py - 28 + bob, 5, 5);
-    R(ctx, '#68788c', bx + (dir < 0 ? 1 : 0), py - 27 + bob, 4, 3);
-    R(ctx, '#d4e4f6', bx + (dir < 0 ? 1 : 1), py - 27 + bob, 3, 1);
-    // Tête de boulon plus large au bout
-    const tipX = dir < 0 ? px - 15 : px + 13;
-    R(ctx, '#0a0c12', tipX, py - 29 + bob, 2, 7);
-    R(ctx, '#9ab0c8', tipX, py - 28 + bob, 2, 5);
-    R(ctx, '#ffffff', tipX, py - 28 + bob, 1, 2);
-  }
 
   // Grande tête carrée à crâne plat de Frankenstein (peau verte 4 tons)
   R(ctx, '#0b140a', px - 11, py - 46 + bob, 22, 23);
@@ -142,6 +131,18 @@ function drawFrankensteinPresident6(px, py, bob, blink, ctx){
   R(ctx, '#3a3052', px - 7, py - 45 + bob, 6, 1);
   for (let fx = -9; fx <= 8; fx += 4) R(ctx, '#0b0812', px + fx, py - 40 + bob, 2, 2);
   R(ctx, '#0b0812', px - 11, py - 40 + bob, 2, 6); R(ctx, '#0b0812', px + 9, py - 40 + bob, 2, 6);
+
+  // 2 boulons métalliques iconiques au niveau des tempes
+  for (const dir of [-1, 1]){
+    const sx = dir < 0 ? px - 15 : px + 11;
+    R(ctx, '#0a0c12', sx, py - 39 + bob, 4, 5);
+    R(ctx, '#68788c', sx + (dir < 0 ? 1 : 0), py - 38 + bob, 3, 3);
+    R(ctx, '#d8e8fa', sx + (dir < 0 ? 1 : 0), py - 38 + bob, 3, 1);
+    const capX = dir < 0 ? px - 17 : px + 13;
+    R(ctx, '#0a0c12', capX, py - 40 + bob, 4, 7);
+    R(ctx, '#9ab0c8', capX + 1, py - 39 + bob, 2, 5);
+    R(ctx, '#ffffff', capX + 1, py - 39 + bob, 1, 2);
+  }
 
   // Cicatrice cousue en travers du front
   R(ctx, '#2b121a', px - 7, py - 38 + bob, 12, 1);
@@ -171,10 +172,10 @@ function drawFrankensteinPresident6(px, py, bob, blink, ctx){
     for (const mx of [-5, -2, 1, 4]) R(ctx, '#141e12', px + mx, py - 27 + bob, 1, 3);
   }
 
-  // Étincelles électriques bleu-cyan sur les boulons
+  // Étincelles électriques bleu-cyan sur les boulons des tempes
   if (spark){
-    R(ctx, '#7ef4ff', px - 18, py - 30 + bob, 3, 1); R(ctx, '#ffffff', px - 16, py - 29 + bob, 2, 1);
-    R(ctx, '#7ef4ff', px + 15, py - 26 + bob, 3, 1); R(ctx, '#ffffff', px + 15, py - 28 + bob, 2, 1);
+    R(ctx, '#7ef4ff', px - 20, py - 40 + bob, 3, 1); R(ctx, '#ffffff', px - 18, py - 38 + bob, 2, 1);
+    R(ctx, '#7ef4ff', px + 17, py - 37 + bob, 3, 1); R(ctx, '#ffffff', px + 16, py - 39 + bob, 2, 1);
   }
 
   // Grandes mains vertes cousues de Frankenstein (applaudit si bonne réponse)

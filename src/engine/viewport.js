@@ -36,7 +36,7 @@ export function fitOnce(landscapePhone){
 export const refit = () => requestAnimationFrame(() => { fitStage(); resize(); });
 export function resize(force){
   const w = cv.getBoundingClientRect().width || 960;
-  const ns = clamp(Math.round(w * (window.devicePixelRatio || 1) / W), 3, 8);
+  const ns = clamp(Math.round(w * (window.devicePixelRatio || 1) / W / 2) * 2, 4, 8);
   const curH = LEVEL === 5 ? H5 : LEVEL === 4 ? H4 : LEVEL === 1 ? H1 : H;
   cv.style.aspectRatio = `${W} / ${curH}`;
   if (!force && ns === S && cv.width === W * ns && cv.height === curH * ns) return;

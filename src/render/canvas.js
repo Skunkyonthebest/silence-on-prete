@@ -20,6 +20,7 @@ export const bg4C = document.createElement('canvas');
 export const bg5C = document.createElement('canvas');
 export const bg6C = document.createElement('canvas');
 export function R(g, c, x, y, w, h){ g.fillStyle = c; g.fillRect(Math.round(x) * S, Math.round(y) * S, Math.round(w) * S, Math.round(h) * S); }
+export function R2(g, c, x, y, w, h){ const hS = S * .5; g.fillStyle = c; g.fillRect(Math.round(x * 2) * hS, Math.round(y * 2) * hS, Math.round(w * 2) * hS, Math.round(h * 2) * hS); }
 export function T(g, txt, x, y, size, color, align = 'center', outline = null, weight = '500'){
   g.font = `${weight} ${size * S}px "Pixelify Sans", ui-monospace, monospace`;
   g.textAlign = align; g.textBaseline = 'middle';
@@ -41,6 +42,7 @@ export function web(g, cx, cy, dir, size){
   for (const rr of [5, 9, 13]) if (rr < size) for (let t = 0; t <= 12; t++){ const ang = t / 12 * Math.PI / 2, k = rr * (1 - .1 * Math.sin(ang * 2)); R(g, c, cx + dir * Math.round(Math.cos(ang) * k), cy + Math.round(Math.sin(ang) * k), 1, 1); }
 }
 export function drawPattern(g, rows, x, y, map){ rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const c = map[r[i]]; if (c) R(g, c, x + i, y + j, 1, 1); } }); }
+export function drawPattern2(g, rows, x, y, map){ rows.forEach((r, j) => { for (let i = 0; i < r.length; i++){ const c = map[r[i]]; if (c) R2(g, c, x + i * .5, y + j * .5, .5, .5); } }); }
 export const IDOL = ['..ggg..', '.ggggg.', '.gegeg.', '.ggggg.', 'wdgdgdw', 'w.dgd.w', '..ggg..', '..g.g..', '.bbbbb.', '.bbbbb.'];
 
 export function mdDither(g, c, x, y, w, h, step = 2){

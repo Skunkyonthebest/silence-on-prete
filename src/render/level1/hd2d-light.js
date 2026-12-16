@@ -5,7 +5,7 @@ import { S } from '../../engine/runtime.js';
 import { RM, lerp } from '../../engine/utils.js';
 import { borisPhase } from '../../entities/level1-desk.js';
 import { COOL, G } from '../../entities/state.js';
-import { R, ctx } from '../canvas.js';
+import { R, R2, ctx } from '../canvas.js';
 import { morningProgress } from './hd2d-window.js';
 
 function lightningPower(){
@@ -14,32 +14,22 @@ function lightningPower(){
   return 0;
 }
 
-// 1. Plante verte animée en pot près de la porte (frémit au passage des usagers)
+// 1. Plante verte animée 2× en pot près de la porte (frémit au passage des usagers)
 export function drawLivingProps1(){
   const px = 52, py = 126;
-  const gust = RM ? 0 : Math.sin(G.clk * 2.1) * .5 + G.door * Math.sin(G.clk * 9) * 1.4;
-  const sw = Math.round(gust);
-  // Ombre douce au sol + pot en terre cuite 4 tons
-  R(ctx, 'rgba(14,8,6,.36)', px - 5, py + 5, 11, 2);
-  R(ctx, '#2c140a', px - 4, py, 9, 6);
-  R(ctx, '#9e4c2a', px - 3, py + 1, 7, 4);
-  R(ctx, '#c86c42', px - 3, py + 1, 3, 3);
-  R(ctx, '#6e2e18', px + 2, py + 1, 2, 4);
-  R(ctx, '#b65b34', px - 4, py, 9, 2);
-  R(ctx, '#e08a58', px - 3, py, 5, 1);
-  // Tiges & feuilles 4 tons animées par le courant d'air
-  const fD = isNightMode() ? '#18382a' : '#1f5a32';
-  const fM = isNightMode() ? '#285e42' : '#328846';
-  const fL = isNightMode() ? '#4a8e64' : '#64be68';
-  const fH = isNightMode() ? '#7ac094' : '#a4e888';
-  R(ctx, fD, px, py - 8, 1, 8);
-  // Feuille gauche
-  R(ctx, fD, px - 6 + sw, py - 5, 6, 3); R(ctx, fM, px - 5 + sw, py - 5, 4, 2); R(ctx, fL, px - 4 + sw, py - 5, 2, 1);
-  // Feuille droite
-  R(ctx, fD, px + 1 + sw, py - 6, 6, 3); R(ctx, fM, px + 1 + sw, py - 6, 5, 2); R(ctx, fL, px + 2 + sw, py - 6, 3, 1);
-  // Feuille haute gauche & sommet
-  R(ctx, fD, px - 4 + sw, py - 11, 5, 4); R(ctx, fM, px - 3 + sw, py - 11, 4, 2); R(ctx, fH, px - 2 + sw, py - 11, 2, 1);
-  R(ctx, fD, px + sw, py - 12, 4, 4); R(ctx, fM, px + sw, py - 12, 3, 2); R(ctx, fH, px + 1 + sw, py - 12, 1, 1);
+  const gust = RM ? 0 : Math.sin(G.clk * 2.1) * .4 + G.door * Math.sin(G.clk * 9) * 1.2;
+  const sw = Math.round(gust * 2) * .5;
+  R2(ctx, 'rgba(14,8,6,.38)', px - 4.5, py + 5, 10, 1.5);
+  R2(ctx, '#261208', px - 4, py, 8.5, 5.5); R2(ctx, '#9e4c2a', px - 3.5, py + .5, 7.5, 4.5);
+  R2(ctx, '#c86c42', px - 3.5, py + .5, 3, 3.5); R2(ctx, '#6e2e18', px + 2, py + .5, 2, 4.5);
+  R2(ctx, '#b65b34', px - 4.5, py, 9.5, 1.5); R2(ctx, '#e08a58', px - 3.5, py, 5, .5);
+  const fD = isNightMode() ? '#143024' : '#1b502c', fM = isNightMode() ? '#24583c' : '#308444';
+  const fL = isNightMode() ? '#488c62' : '#62be68', fH = isNightMode() ? '#7ac094' : '#a4e888';
+  R2(ctx, fD, px, py - 8, 1, 8);
+  R2(ctx, fD, px - 5.5 + sw, py - 5, 5.5, 2.5); R2(ctx, fM, px - 5 + sw, py - 5, 4, 1.5); R2(ctx, fL, px - 4 + sw, py - 5, 2, .5);
+  R2(ctx, fD, px + 1 + sw, py - 6, 5.5, 2.5); R2(ctx, fM, px + 1 + sw, py - 6, 4.5, 1.5); R2(ctx, fL, px + 2 + sw, py - 6, 2.5, .5);
+  R2(ctx, fD, px - 3.5 + sw, py - 10.5, 4.5, 3.5); R2(ctx, fM, px - 3 + sw, py - 10.5, 3.5, 2); R2(ctx, fH, px - 2 + sw, py - 10.5, 1.5, 1);
+  R2(ctx, fD, px + sw, py - 11.5, 4, 3.5); R2(ctx, fM, px + .5 + sw, py - 11.5, 3, 2); R2(ctx, fH, px + 1 + sw, py - 11.5, 1, 1);
 }
 
 // 2. Passe SOL HD-2D (sous les personnages) : projection verrière au soleil/lune + reflets parquet ciré

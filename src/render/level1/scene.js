@@ -1,14 +1,15 @@
 import { B_CALL, B_GONE, B_X, B_Y, H1, LANE, PORTRAIT_X, PORTRAIT_Y, W, Y1_OFF } from '../../data/level1-config.js';
 import { P } from '../../data/palette.js';
 import { drawAuraPixels, getAuraInfo } from '../../engine/aura.js';
-import { coolBeatHz } from '../../engine/jukebox.js';
+import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp, rnd } from '../../engine/utils.js';
 import { cartGhostOff } from '../../entities/level1-cart-ghost.js';
 import { borisPhase } from '../../entities/level1-desk.js';
 import { agentState } from '../../entities/level1-patrons.js';
 import { COOL, G } from '../../entities/state.js';
-import { R, T, bgC, ctx, cv, dkC, lg } from '../canvas.js';
+import { getArt } from '../art.js';
+import { KX, KY, R, R2, T, bgC, ctx, cv, dkC } from '../canvas.js';
 import { drawHeroine } from './characters.js';
 import { drawCart, drawCounter, drawNetScreen } from './desk.js';
 import { drawClockHands, drawDoor, drawFlies, drawHeart, drawIdolGlow, drawLost, drawLostNecro, drawRain, drawRaven, drawRavenSay, drawSpider, drawTentacle } from './haunted.js';
@@ -35,50 +36,43 @@ export function drawGust(){
 }
 export function drawGhost(){ if (G.ghost) drawGhostAt(G.ghost.x, G.ghost.x < 210 && G.ghost.x > 90); }
 export function drawGhostAt(gx, talk){
-  const x = Math.round(gx), y = Math.round(56 + Math.sin(G.clk * 2) * 3);
-  const c = '#eaf2ff', c2 = '#b6c6de', w = Math.floor(G.clk * 6) % 2;
-  // Douce aura spectrale autour du fantôme
+  const x = Math.round(gx * 2) * .5, y = Math.round((56 + Math.sin(G.clk * 2) * 3) * 2) * .5;
+  const c = '#eaf2ff', c2 = '#a4bce0', w = Math.floor(G.clk * 6) % 2 ? .5 : 0;
   ctx.save();
   const gg = ctx.createRadialGradient((x + 6) * S, (y + 8) * S, 2 * S, (x + 6) * S, (y + 8) * S, 13 * S);
-  gg.addColorStop(0, 'rgba(190,224,255,.26)'); gg.addColorStop(1, 'rgba(190,224,255,0)');
+  gg.addColorStop(0, 'rgba(190,224,255,.28)'); gg.addColorStop(1, 'rgba(190,224,255,0)');
   ctx.fillStyle = gg; ctx.fillRect((x - 7) * S, (y - 5) * S, 26 * S, 26 * S);
   ctx.restore();
-  ctx.globalAlpha = .84;
-  R(ctx, c2, x + 4, y, 4, 2);
-  R(ctx, c, x + 2, y + 2, 8, 2); R(ctx, c, x + 1, y + 4, 10, 10);
-  R(ctx, '#ffffff', x + 2, y + 3, 3, 2);
-  for (let i = 0; i < 3; i++) R(ctx, c, x + 1 + i * 4 + w, y + 14, 2, 1);
-  R(ctx, c, x - 1, y + 7, 2, 2); R(ctx, c, x + 11, y + 7, 2, 2);
-  R(ctx, '#5a5070', x + 1, y + 5, 3, 3); R(ctx, '#5a5070', x + 5, y + 5, 3, 3); R(ctx, '#5a5070', x + 4, y + 6, 1, 1);
-  R(ctx, P.ink, x + 2, y + 6, 1, 1); R(ctx, P.ink, x + 6, y + 6, 1, 1);
-  R(ctx, P.ink, x + 4, y + 10, 2, 2); R(ctx, c2, x + 5, y + 8, 1, 4);
+  ctx.globalAlpha = .86;
+  R2(ctx, c2, x + 3.5, y, 5, 1.5); R2(ctx, c, x + 2, y + 1.5, 8, 2); R2(ctx, c, x + 1, y + 3.5, 10, 10);
+  R2(ctx, '#ffffff', x + 2, y + 2.5, 3, 2); R2(ctx, c2, x + 9.5, y + 4, 1.5, 9);
+  for (let i = 0; i < 4; i++) R2(ctx, i % 2 ? c2 : c, x + 1 + i * 2.5 + w, y + 13.5, 2, 1.5);
+  R2(ctx, c, x - 1, y + 7, 2, 2); R2(ctx, c, x + 11, y + 7, 2, 2);
+  R2(ctx, '#4c4266', x + 1.5, y + 5, 3, 2.5); R2(ctx, '#4c4266', x + 5.5, y + 5, 3, 2.5); R2(ctx, '#4c4266', x + 4.5, y + 6, 1, .5);
+  R2(ctx, P.ink, x + 2.5, y + 5.5, 1, 1.5); R2(ctx, P.ink, x + 6.5, y + 5.5, 1, 1.5);
+  R2(ctx, '#ffffff', x + 2.5, y + 5.5, .5, .5); R2(ctx, '#ffffff', x + 6.5, y + 5.5, .5, .5);
+  R2(ctx, P.ink, x + 4.5, y + 9.5, 2, 2); R2(ctx, c2, x + 5, y + 8, 1, 3.5);
   ctx.globalAlpha = 1;
   if (talk) T(ctx, 'Chuuut !', x + 6, y - 5, 5, '#eef4ff', 'center', P.ink, '700');
 }
 function drawCartGhost(){
   const cg = G.cartGhost;
   if (!cg || cg.phase === 'shelve' || cg.alpha <= .02) return;
-  const x = Math.round(cg.x), y = Math.round(cg.y + (RM ? 0 : Math.sin(G.clk * 5) * 1.6));
-  const c = '#e8f4ff', c2 = '#a8c2e4', w = Math.floor(G.clk * 7) % 2;
+  const x = Math.round(cg.x * 2) * .5, y = Math.round((cg.y + (RM ? 0 : Math.sin(G.clk * 5) * 1.6)) * 2) * .5;
+  const c = '#e8f4ff', c2 = '#a4bce0', w = Math.floor(G.clk * 7) % 2 ? .5 : 0;
   const pushing = cg.phase === 'push' || cg.phase === 'return';
   ctx.save();
   ctx.globalAlpha = cg.alpha * .88;
   const gg = ctx.createRadialGradient((x + 5) * S, (y + 7) * S, 1 * S, (x + 5) * S, (y + 7) * S, 11 * S);
-  gg.addColorStop(0, 'rgba(184,224,255,.32)'); gg.addColorStop(1, 'rgba(184,224,255,0)');
+  gg.addColorStop(0, 'rgba(184,224,255,.34)'); gg.addColorStop(1, 'rgba(184,224,255,0)');
   ctx.fillStyle = gg; ctx.fillRect((x - 6) * S, (y - 4) * S, 22 * S, 22 * S);
-  R(ctx, c2, x + 3, y, 4, 2);
-  R(ctx, c, x + 2, y + 2, 7, 2); R(ctx, c, x + 1, y + 4, 9, 9);
-  R(ctx, '#ffffff', x + 2, y + 3, 3, 2);
-  for (let i = 0; i < 3; i++) R(ctx, c, x + 1 + i * 3 + w, y + 13, 2, 1);
-  // Petites lunettes de bibliothécaire + yeux
-  R(ctx, '#5a5070', x + 3, y + 5, 3, 2); R(ctx, '#5a5070', x + 7, y + 5, 3, 2);
-  R(ctx, P.ink, x + 4, y + 5, 1, 1); R(ctx, P.ink, x + 8, y + 5, 1, 1);
-  // Bras tendus vers la poignée du chariot quand il le pousse
-  if (pushing){
-    R(ctx, c, x + 9, y + 6, 4, 2); R(ctx, '#ffffff', x + 12, y + 6, 2, 2);
-  } else {
-    R(ctx, c, x - 1, y + 7, 2, 2); R(ctx, c, x + 10, y + 7, 2, 2);
-  }
+  R2(ctx, c2, x + 3, y, 4.5, 1.5); R2(ctx, c, x + 2, y + 1.5, 7, 2); R2(ctx, c, x + 1, y + 3.5, 9, 9);
+  R2(ctx, '#ffffff', x + 2, y + 2.5, 2.5, 2);
+  for (let i = 0; i < 4; i++) R2(ctx, c, x + 1 + i * 2.2 + w, y + 12.5, 1.8, 1.5);
+  R2(ctx, '#4c4266', x + 3, y + 5, 2.5, 2); R2(ctx, '#4c4266', x + 6.5, y + 5, 2.5, 2);
+  R2(ctx, P.ink, x + 3.5, y + 5.5, 1, 1); R2(ctx, P.ink, x + 7, y + 5.5, 1, 1);
+  if (pushing){ R2(ctx, c, x + 9, y + 6, 4, 1.5); R2(ctx, '#ffffff', x + 12, y + 6, 2, 1.5); }
+  else { R2(ctx, c, x - 1, y + 7, 2, 2); R2(ctx, c, x + 10, y + 7, 2, 2); }
   ctx.restore();
 }
 export function drawPoltergeist(){
@@ -91,17 +85,41 @@ export function drawPoltergeist(){
 }
 export function drawPortraitEyes(){
   const tx = G.ghost ? G.ghost.x + 6 : G.book ? G.book.sx : G.cur ? G.cur.x : 236;
-  const d = tx < PORTRAIT_X + 12 ? 0 : 1, ey = PORTRAIT_Y + 13, e1 = PORTRAIT_X + 9, e2 = PORTRAIT_X + 13;
-  R(ctx, '#e8e2d0', e1, ey, 2, 1); R(ctx, '#e8e2d0', e2, ey, 2, 1);
-  R(ctx, '#1a1010', e1 + d, ey, 1, 1); R(ctx, '#1a1010', e2 + d, ey, 1, 1);
+  const d = tx < PORTRAIT_X + 12 ? 0 : .5, ey = PORTRAIT_Y + 13, e1 = PORTRAIT_X + 9, e2 = PORTRAIT_X + 13;
+  R2(ctx, '#e8e2d0', e1, ey, 1.5, 1); R2(ctx, '#e8e2d0', e2, ey, 1.5, 1);
+  R2(ctx, '#1a1010', e1 + d, ey, 1, 1); R2(ctx, '#1a1010', e2 + d, ey, 1, 1);
 }
 export function drawFloats(){ for (const f of G.floats){ ctx.globalAlpha = clamp(f.life / .4, 0, 1); T(ctx, f.text, f.x, f.y, f.size, f.color, 'center', P.ink, '700'); } ctx.globalAlpha = 1; }
+
+function drawL1Signs(){
+  const night = isNightMode();
+  T(ctx, 'SORTIE', 22, 54.2, 4.2, '#f4fff2', 'center', '#0d361a', '700');
+  T(ctx, 'NOUVEAUTÉS', 110, 16.5, 4.8, night ? '#efe2c2' : '#2b160c', 'center', night ? '#180c08' : null, '700');
+  T(ctx, 'ACCUEIL', 243, 13.0, 7.2, '#fae078', 'center', '#0d2219', '700');
+  T(ctx, 'CLUB DU', 51.5, 70.5, 3.0, '#f4e4bc', 'center', '#160a22', '700');
+  T(ctx, 'NECRO', 51.5, 74.6, 3.2, '#9cf07c', 'center', '#102210', '700');
+  for (let c = 0; c < 5; c++){
+    const lx = KX + 8.5 + c * 14.4;
+    R2(ctx, '#1e0d06', lx - 2.5, KY - 2.5, 5, 4.5);
+    R2(ctx, '#9c6820', lx - 2, KY - 2, 4, 3.5);
+    T(ctx, 'ABCDE'[c], lx, KY - .2, 3.2, '#fff6d0', 'center', '#1c0c04', '700');
+  }
+}
 
 export function render(){
   ctx.save();
   if (G.shake > 0) ctx.translate(Math.round((rnd() * 2 - 1) * 2) * S, 0);
-  ctx.drawImage(bgC, 0, 0);
+  const bgArt = getArt(isNightMode() ? 'l1Night' : 'l1Day');
+  if (bgArt){
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bgArt, 0, 0, W * S, H1 * S);
+    ctx.imageSmoothingEnabled = false;
+  } else {
+    ctx.drawImage(bgC, 0, 0);
+  }
   ctx.translate(0, Y1_OFF * S);
+  if (bgArt) drawL1Signs();
   drawRain(); drawClockHands(); drawDoor();
   drawRaven(); drawSpider(); drawIdolGlow(); drawTentacle(); drawHeart();
   drawLost(); drawLostNecro(); drawResaCubbyGlow(); drawPortraitEyes(); drawPoltergeist(); drawLivingProps1();

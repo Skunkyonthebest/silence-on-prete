@@ -3,120 +3,118 @@ import { CART_COLORS } from '../../data/palette.js';
 import { clamp, shade } from '../../engine/utils.js';
 import { borisPhase } from '../../entities/level1-desk.js';
 import { G } from '../../entities/state.js';
-import { R, T, ctx, mdDither } from '../canvas.js';
+import { R, R2, T, ctx, mdDither } from '../canvas.js';
 import { drawCat, drawItem } from './haunted.js';
 
 export function drawDesk(g){
-  // Ombre portée de la banque d'accueil sur le parquet
-  R(g, 'rgba(18,6,4,.42)', 199, 141, 88, 3);
-  mdDither(g, 'rgba(18,6,4,.26)', 198, 143, 90, 3);
-  // Plateau marbre-chêne 5 tons avec arête spéculaire & liseré laiton
-  R(g, '#200e07', 200, 116, 86, 7);
-  R(g, '#fff6df', 201, 117, 84, 1);
-  R(g, '#e8ce9e', 201, 118, 84, 2);
-  R(g, '#cca268', 201, 120, 84, 1);
-  R(g, '#966834', 201, 121, 84, 1);
-  // Légère texture bois sur le rebord
-  for (let x = 205; x < 282; x += 14) R(g, 'rgba(120,72,30,.14)', x, 119, 8, 1);
+  // Ombre portée douce de la banque d'accueil sur le parquet
+  R2(g, 'rgba(14,6,4,.46)', 199, 141.5, 88, 2.5);
+  R2(g, 'rgba(14,6,4,.22)', 197.5, 143.5, 91, 2);
+  // Plateau chêne-acajou verni 2× avec moulure fine et filet laiton
+  R2(g, '#180904', 199.5, 115.5, 87, 7);
+  R2(g, '#fff5db', 200, 116, 86, .5);
+  R2(g, '#e4c28a', 200, 116.5, 86, 1.5);
+  R2(g, '#be8c52', 200, 118, 86, 1.5);
+  R2(g, '#88582a', 200, 119.5, 86, 1.5);
+  R2(g, '#4a2610', 200, 121, 86, 1);
+  for (let x = 204; x < 282; x += 11) R2(g, 'rgba(92,46,16,.20)', x, 118, 6.5, .5);
+  R2(g, '#e8bc54', 201, 121, 84, .5);
 
-  // Façade en acajou 5 tons + pilastres verticaux + panneaux moulurés + repose-pieds laiton
-  R(g, '#1e0c06', 202, 122, 82, 20);
-  R(g, '#744022', 203, 122, 80, 17);
-  R(g, '#462210', 203, 122, 80, 2); // ombre sous le plateau débordant
-  mdDither(g, '#582d16', 203, 133, 80, 6);
-  // Pilastres verticaux entre les panneaux
-  for (const px of [203, 229, 255, 281]){
-    R(g, '#8c522c', px, 124, 2, 15);
-    R(g, '#b87c42', px, 124, 1, 14);
-    R(g, '#36180a', px + 1, 124, 1, 15);
+  // Façade sculptée 2× façon Monkey Island : boiseries acajou + pilastres cannelés + moulures
+  R2(g, '#180904', 201.5, 122, 83, 20);
+  R2(g, '#66341a', 202, 122, 82, 17.5);
+  R2(g, '#3d1c0c', 202, 122, 82, 1.5);
+  mdDither(g, '#522813', 202, 134, 82, 5);
+  for (const px of [202.5, 228.5, 254.5, 280.5]){
+    R2(g, '#220e06', px - .5, 123.5, 3.5, 15.5);
+    R2(g, '#7c4422', px, 124, 2.5, 14.5);
+    R2(g, '#c2864a', px, 124, .5, 14);
+    R2(g, '#46200e', px + 1, 124.5, .5, 13.5);
+    R2(g, '#f0c862', px + .5, 124.5, 1.5, .5);
+    R2(g, '#f0c862', px + .5, 137.5, 1.5, .5);
   }
-  for (const [x, y, w, h] of [[206, 125, 22, 12], [232, 125, 22, 12], [258, 125, 22, 12]]){
-    R(g, '#241008', x, y, w, 1); R(g, '#241008', x, y, 1, h);
-    R(g, '#62331a', x + 1, y + 1, w - 2, h - 2);
-    R(g, '#7a4424', x + 2, y + 2, w - 4, h - 4);
-    R(g, '#945630', x + 2, y + 2, w - 4, 1);
-    R(g, '#4c2612', x + 2, y + h - 3, w - 4, 1);
-    R(g, '#c4884c', x, y + h - 1, w, 1); R(g, '#c4884c', x + w - 1, y, 1, h);
-    // Rivets d'angle en laiton
-    for (const [rx, ry] of [[2, 2], [w - 3, 2], [2, h - 3], [w - 3, h - 3]]) R(g, '#f4d270', x + rx, y + ry, 1, 1);
+  for (const [x, y, w, h] of [[206, 125, 21.5, 12.5], [232, 125, 21.5, 12.5], [258, 125, 21.5, 12.5]]){
+    R2(g, '#200c06', x, y, w, h);
+    R2(g, '#884e2a', x + .5, y + .5, w - 1, h - 1);
+    R2(g, '#c4864c', x + .5, y + .5, w - 1, .5); R2(g, '#c4864c', x + .5, y + .5, .5, h - 1);
+    R2(g, '#3a1a0c', x + 1.5, y + 1.5, w - 3, h - 3);
+    R2(g, '#5c2e16', x + 2, y + 2, w - 4, h - 4);
+    R2(g, '#784122', x + 2.5, y + 2.5, w - 5, h - 5);
+    R2(g, '#a46438', x + 2.5, y + 2.5, w - 5, .5);
+    R2(g, '#421e0e', x + 2.5, y + h - 3, w - 5, .5);
+    for (const [rx, ry] of [[1.5, 1.5], [w - 2.5, 1.5], [1.5, h - 2.5], [w - 2.5, h - 2.5]]){
+      R2(g, '#f4d270', x + rx, y + ry, 1, 1); R2(g, '#fff8c8', x + rx, y + ry, .5, .5);
+    }
   }
-  // Écusson central doré avec motif de livre ouvert gravé
-  R(g, '#341d06', 235, 127, 16, 8);
-  R(g, '#b47e1e', 236, 128, 14, 6);
-  R(g, '#f4cf6a', 237, 129, 12, 4);
-  R(g, '#fff6c4', 237, 129, 11, 1);
-  // Petit livre ouvert gravé au centre de l'écusson
-  R(g, '#5e380c', 239, 130, 3, 2); R(g, '#5e380c', 244, 130, 3, 2);
-  R(g, '#341d06', 242, 130, 2, 3);
-  R(g, '#fff6c4', 240, 130, 2, 1); R(g, '#fff6c4', 244, 130, 2, 1);
+  // Écusson central laiton sculpté avec livre ouvert gravé 2×
+  R2(g, '#281404', 235, 127, 15.5, 8.5);
+  R2(g, '#a67218', 235.5, 127.5, 14.5, 7.5);
+  R2(g, '#ecc258', 236, 128, 13.5, 6.5);
+  R2(g, '#fff6c0', 236.5, 128.5, 12.5, .5);
+  R2(g, '#482808', 238, 129.5, 4, 3.5); R2(g, '#482808', 243.5, 129.5, 4, 3.5);
+  R2(g, '#fff6c4', 238.5, 130, 3, 2); R2(g, '#fff6c4', 244, 130, 3, 2);
+  R2(g, '#281404', 242, 129.5, 1.5, 4);
 
-  // Plinthe sombre + barre repose-pieds tubulaire en laiton
-  R(g, '#261008', 203, 139, 80, 3); R(g, '#4a2412', 203, 139, 80, 1);
-  R(g, '#8c5e18', 208, 140, 70, 2); R(g, '#f4d270', 208, 140, 70, 1);
-  for (const bx of [212, 242, 273]){ R(g, '#5a3810', bx, 139, 2, 3); R(g, '#fff2b0', bx, 140, 1, 1); }
+  // Plinthe + barre repose-pieds tubulaire en laiton 2×
+  R2(g, '#220e06', 202, 139, 82, 3); R2(g, '#482210', 202, 139, 82, 1);
+  R2(g, '#7a5014', 207, 139.5, 72, 2); R2(g, '#e4b84c', 207, 139.5, 72, 1); R2(g, '#fff4b4', 208, 139.5, 70, .5);
+  for (const bx of [211.5, 242, 273]){ R2(g, '#4a2c0c', bx, 138.5, 2, 3); R2(g, '#fff2b0', bx + .5, 139.5, .5, 1); }
 
-  // Lampe verte de banquier en laiton & verre émeraude (dégagée à gauche de la bibliothécaire)
-  R(g, '#4a2e0a', 217, 115, 5, 2); R(g, '#d8a63c', 218, 115, 3, 1); R(g, '#fff2b0', 218, 115, 1, 1);
-  R(g, '#8c5e18', 219, 108, 1, 7); R(g, '#f4d270', 219, 109, 1, 4);
-  R(g, '#0d261a', 216, 105, 7, 3); R(g, '#1c6644', 217, 105, 5, 2);
-  R(g, '#48b878', 217, 106, 4, 1); R(g, '#c8f8dc', 218, 106, 2, 1);
-  R(g, '#fff2a4', 218, 108, 3, 1); // lueur chaude sous l'abat-jour
+  // Lampe verte de banquier 2× (socle laiton, tige courbée, abat-jour verre émeraude)
+  R2(g, '#2c1804', 216.5, 114.5, 6, 2); R2(g, '#c8922c', 217, 115, 5, 1); R2(g, '#fff2b0', 217.5, 115, 2, .5);
+  R2(g, '#7a5014', 219, 107.5, 1, 7.5); R2(g, '#f4d270', 219, 108, .5, 6);
+  R2(g, '#091e14', 215.5, 104.5, 8, 3.5); R2(g, '#185e3e', 216, 105, 7, 2.5);
+  R2(g, '#48b878', 216.5, 105.5, 5, 1.5); R2(g, '#ccf8e0', 217, 105.5, 2.5, .5);
+  R2(g, '#fff2a4', 217, 107.5, 5, .5);
 
-  // Pile de grimoires reliés avec pages crème et signet rouge
-  R(g, '#1f4278', 224, 115, 10, 2); R(g, '#568ad2', 224, 115, 8, 1);
-  R(g, '#a4721e', 225, 113, 9, 2); R(g, '#f4cc62', 225, 113, 7, 1);
-  R(g, '#962622', 224, 111, 10, 2); R(g, '#e65a4a', 224, 111, 8, 1);
-  R(g, '#fff8e2', 233, 111, 1, 6); R(g, '#d8c498', 232, 111, 1, 6);
-  R(g, '#d93c2e', 229, 112, 1, 3); // signet rouge qui pend
+  // Pile de livres reliés 2× avec dorures & signet rouge
+  R2(g, '#162e58', 223.5, 114.5, 10.5, 2); R2(g, '#487ec8', 224, 114.5, 8.5, 1);
+  R2(g, '#8a5c14', 224.5, 112.5, 9.5, 2); R2(g, '#f0c658', 225, 112.5, 7.5, 1);
+  R2(g, '#7a1c1a', 223.5, 110.5, 10.5, 2); R2(g, '#df5244', 224, 110.5, 8.5, 1);
+  R2(g, '#fff8e2', 232.5, 110.5, 1.5, 6); R2(g, '#cbb68a', 232, 110.5, .5, 6);
+  R2(g, '#d92b3a', 229, 111.5, 1, 3.5);
 
-  // Petit pot à crayons près du clavier
-  R(g, '#3a2214', 236, 113, 3, 4); R(g, '#8a5430', 236, 113, 2, 4); R(g, '#f0c864', 236, 114, 3, 1);
-  R(g, '#e45848', 236, 111, 1, 2); R(g, '#5286cc', 238, 110, 1, 3);
+  // Pot à crayons + clavier mécanique rétro 2×
+  R2(g, '#26140a', 235.5, 112.5, 3.5, 4); R2(g, '#8a5430', 236, 113, 2.5, 3.5); R2(g, '#f0c864', 236, 114, 2.5, .5);
+  R2(g, '#e45848', 236, 110.5, .5, 2.5); R2(g, '#5286cc', 237.5, 110, .5, 3);
+  R2(g, '#282420', 239.5, 115, 11, 2); R2(g, '#dfd6be', 240, 115.5, 10, 1);
+  for (let kx = 240.5; kx < 249.5; kx += 1.5) R2(g, '#8a8274', kx, 115.5, 1, .5);
 
-  // Clavier rétro beige devant le poste SIGB
-  R(g, '#383430', 240, 116, 10, 2); R(g, '#d8cfb8', 241, 116, 8, 1);
-  for (let kx = 241; kx < 249; kx += 2) R(g, '#8a8274', kx, 116, 1, 1);
-
-  // Poste SIGB CRT 16-bit (boîtier gris-beige biseauté, aérations, pied pivotant, reflet)
-  R(g, '#282a34', 255, 114, 4, 3); R(g, '#4e5262', 256, 114, 2, 3);
-  R(g, '#20222a', 249, 116, 16, 2); R(g, '#747a8e', 250, 116, 14, 1);
-  R(g, '#14161e', 246, 101, 22, 15);
-  R(g, '#4c5262', 247, 102, 20, 13);
-  R(g, '#8690a6', 247, 102, 20, 1); R(g, '#8690a6', 247, 102, 1, 12);
-  R(g, '#2a2e3a', 247, 114, 20, 1); R(g, '#2a2e3a', 266, 102, 1, 13);
-  // Micro-aérations sur le côté droit du moniteur
-  R(g, '#20222c', 265, 104, 1, 1); R(g, '#20222c', 265, 106, 1, 1); R(g, '#20222c', 265, 108, 1, 1);
-  // Écran CRT ambre encastré
-  R(g, '#140a04', 248, 103, 18, 10);
-  R(g, '#2a1608', 249, 104, 16, 8);
-  R(g, '#ffce62', 250, 105, 9, 1); R(g, '#d89038', 250, 107, 12, 1);
-  R(g, '#d89038', 250, 109, 7, 1); R(g, '#ffce62', 250, 111, 4, 1);
-  R(g, 'rgba(255,248,212,.26)', 249, 104, 3, 2);
-  R(g, '#52e870', 264, 113, 1, 1);
+  // Moniteur CRT rétro SIGB 2× (façon LucasArts : coque beige-gris biseautée + écran ambre net)
+  R2(g, '#24262e', 254.5, 113.5, 5, 3); R2(g, '#585c6c', 255.5, 113.5, 3, 2.5);
+  R2(g, '#1e2028', 248.5, 115.5, 17, 1.5); R2(g, '#9a9484', 249, 115.5, 16, 1);
+  R2(g, '#16141a', 245.5, 100.5, 23, 15);
+  R2(g, '#c8bfa8', 246, 101, 22, 14);
+  R2(g, '#ece4ce', 246, 101, 21.5, 1); R2(g, '#ece4ce', 246, 101, 1, 13);
+  R2(g, '#8e8674', 246.5, 114, 21.5, 1); R2(g, '#8e8674', 267, 101.5, 1, 13.5);
+  for (let vy = 103; vy <= 109; vy += 1.5) R2(g, '#6a6456', 266, vy, 1, .5);
+  R2(g, '#140c06', 247.5, 102.5, 18, 10.5);
+  R2(g, '#261408', 248.5, 103.5, 16, 8.5);
+  R2(g, '#ffce62', 249.5, 104.5, 9, .5); R2(g, '#d89038', 249.5, 106.5, 12, .5);
+  R2(g, '#d89038', 249.5, 108.5, 7, .5); R2(g, '#ffce62', 249.5, 110.5, 4.5, .5);
+  R2(g, 'rgba(255,248,212,.22)', 248.5, 103.5, 3, 2);
+  R2(g, '#52e870', 264, 113, 1, 1);
 }
 
 export function drawCounter(){
-  const b = G.bell > 0 ? 1 : 0;
-  // Sonnette en laiton 4 tons + éclat doré si on sonne
-  R(ctx, '#382208', 206, 117, 7, 1);
-  R(ctx, '#b88222', 207, 114 - b, 5, 3);
-  R(ctx, '#f4cf6a', 207, 114 - b, 3, 2);
-  R(ctx, '#fff8d0', 208, 114 - b, 1, 1);
-  R(ctx, '#885814', 209, 113 - b, 1, 1);
-  if (b){ R(ctx, '#fff6b0', 205, 112, 1, 1); R(ctx, '#fff6b0', 213, 112, 1, 1); }
-  // Curseur ambre clignotant sur le moniteur SIGB quand le réseau fonctionne
-  if (!G.netDown && Math.floor(G.clk * 2.4) % 2){
-    R(ctx, '#ffe280', 255, 111, 2, 1);
-  }
-  // Douchette code-barres 16-bit & laser rouge vibrant
-  R(ctx, '#242630', 214, 114, 4, 3); R(ctx, '#7a8498', 215, 114, 2, 1); R(ctx, '#242630', 216, 116, 3, 1);
+  const b = G.bell > 0 ? .5 : 0;
+  // Sonnette en laiton 2×
+  R2(ctx, '#281604', 205.5, 116.5, 8, 1.5);
+  R2(ctx, '#9c6c18', 206.5, 114 - b, 6, 2.5);
+  R2(ctx, '#f4cf6a', 207, 113.5 - b, 4.5, 2);
+  R2(ctx, '#fff8d4', 207.5, 113.5 - b, 2, 1);
+  R2(ctx, '#7a4c10', 209, 112.5 - b, 1, 1);
+  if (b){ R2(ctx, '#fff6b0', 204.5, 112, 1, 1); R2(ctx, '#fff6b0', 213.5, 112, 1, 1); }
+  if (!G.netDown && Math.floor(G.clk * 2.4) % 2) R2(ctx, '#ffe280', 255, 110.5, 2, .5);
+  // Douchette code-barres 2× & laser rouge
+  R2(ctx, '#1e2028', 213.5, 113.5, 4.5, 3); R2(ctx, '#7a8498', 214.5, 114, 2.5, 1); R2(ctx, '#1e2028', 216, 116, 2.5, 1);
   const scanning = G.busy > 0 && (G.busyKind === 'PRET' || G.busyKind === 'RETOUR');
   const laser = scanning && ((G.busyMax - G.busy) % .28) < .12;
-  R(ctx, laser ? '#ff5242' : '#7a2a22', 214, 115, 1, 1);
+  R2(ctx, laser ? '#ff5242' : '#7a2a22', 213.5, 114.5, 1, 1);
   if (laser){
-    for (let i = 0; i < 5; i++){
-      R(ctx, 'rgba(255,60,40,.35)', 210 - i * 3, 115 + i * 2, 4, 3);
-      R(ctx, '#ff9c8a', 211 - i * 3, 116 + i * 2, 2, 1);
+    for (let i = 0; i < 6; i++){
+      R2(ctx, 'rgba(255,60,40,.35)', 210 - i * 2.5, 115 + i * 1.5, 3.5, 2);
+      R2(ctx, '#ff9c8a', 210.5 - i * 2.5, 115.5 + i * 1.5, 2, .5);
     }
   }
   drawCat();
@@ -125,32 +123,29 @@ export function drawCounter(){
 export function drawCart(off){
   const X = CART_X + Math.round(off);
   if (X > W + 2) return;
-  // Ombre de contact douce au sol
-  R(ctx, 'rgba(18,6,4,.38)', X, 145, 27, 2);
-  R(ctx, 'rgba(18,6,4,.2)', X + 2, 147, 23, 1);
-  // Armature acier chromé 4 tons
-  R(ctx, '#2c3540', X, 110, 2, 33); R(ctx, '#bccad8', X, 110, 1, 32);
-  R(ctx, '#3a4654', X - 2, 109, 5, 2); R(ctx, '#eef4fa', X - 2, 109, 5, 1);
-  R(ctx, '#2c3540', X + 25, 115, 2, 28); R(ctx, '#bccad8', X + 25, 115, 1, 27);
+  R2(ctx, 'rgba(14,6,4,.42)', X - .5, 145, 28, 2);
+  R2(ctx, 'rgba(14,6,4,.20)', X + 1.5, 146.5, 24, 1.5);
+  // Armature acier chromé 2×
+  R2(ctx, '#1e2630', X - .5, 109.5, 2.5, 34); R2(ctx, '#c6d4e2', X, 110, 1, 32.5); R2(ctx, '#ffffff', X, 110, .5, 31);
+  R2(ctx, '#26303c', X - 2.5, 108.5, 6, 2); R2(ctx, '#eef4fa', X - 2, 109, 5, 1);
+  R2(ctx, '#1e2630', X + 24.5, 114.5, 2.5, 29); R2(ctx, '#c6d4e2', X + 25, 115, 1, 27.5);
   const n = clamp(G.chariot - G.inFlight, 0, CAP);
   for (let i = 0; i < n; i++){
-    const j = i % 5, base = i < 5 ? 124 : 136, h = 7 + ((i * 7) % 3);
-    const col = CART_COLORS[i];
-    R(ctx, col, X + 2 + j * 5, base - h, 4, h);
-    R(ctx, shade(col, .26), X + 2 + j * 5, base - h, 1, h);
-    R(ctx, shade(col, -.30), X + 5 + j * 5, base - h, 1, h);
-    R(ctx, '#fff6dc', X + 3 + j * 5, base - h, 2, 1);
-    R(ctx, '#f0c864', X + 2 + j * 5, base - h + 2, 4, 1);
+    const j = i % 5, base = i < 5 ? 124 : 136, h = 7 + ((i * 7) % 3), col = CART_COLORS[i], bx = X + 2 + j * 4.5;
+    R2(ctx, '#180c08', bx - .5, base - h - .5, 4.5, h + .5);
+    R2(ctx, col, bx, base - h, 3.5, h);
+    R2(ctx, shade(col, .28), bx, base - h, 1, h);
+    R2(ctx, shade(col, -.30), bx + 2.5, base - h, 1, h);
+    R2(ctx, '#fff6dc', bx + .5, base - h, 2.5, .5);
+    R2(ctx, '#f0c864', bx, base - h + 2, 3.5, .5);
   }
-  R(ctx, '#5c3016', X, 124, 27, 2); R(ctx, '#d09454', X, 124, 27, 1);
-  R(ctx, '#5c3016', X, 136, 27, 2); R(ctx, '#d09454', X, 136, 27, 1);
-  R(ctx, '#30160a', X, 140, 27, 2); R(ctx, '#6c3b1e', X, 140, 27, 1);
-  // Roulettes pivotantes + moyeux brillants
-  R(ctx, '#141018', X + 2, 142, 4, 4); R(ctx, '#141018', X + 21, 142, 4, 4);
-  R(ctx, '#c6d4e2', X + 3, 143, 2, 2); R(ctx, '#c6d4e2', X + 22, 143, 2, 2);
-  R(ctx, '#ffffff', X + 3, 143, 1, 1); R(ctx, '#ffffff', X + 22, 143, 1, 1);
+  for (const sy of [124, 136]){ R2(ctx, '#261208', X, sy, 27, 2); R2(ctx, '#884e26', X + .5, sy + .5, 26, 1); R2(ctx, '#d49a5a', X + .5, sy, 26, .5); }
+  R2(ctx, '#261208', X, 140, 27, 2); R2(ctx, '#6c3b1e', X + .5, 140, 26, 1);
+  for (const wx of [X + 2, X + 21]){
+    R2(ctx, '#141018', wx, 142, 4, 4); R2(ctx, '#b8c8d8', wx + 1, 143, 2, 2); R2(ctx, '#ffffff', wx + 1, 143, .5, .5);
+  }
   if (G.chariot >= CAP && off === 0 && Math.floor(G.clk * 3) % 2){
-    R(ctx, '#20080a', X, 98, 27, 11); R(ctx, '#d93c2e', X + 1, 99, 25, 9); R(ctx, '#ff8e7a', X + 1, 99, 25, 1);
+    R2(ctx, '#20080a', X, 98, 27, 11); R2(ctx, '#d93c2e', X + .5, 98.5, 26, 10); R2(ctx, '#ff8e7a', X + .5, 98.5, 26, 1);
     T(ctx, 'PLEIN', X + 13.5, 103.8, 5, '#fffdf5', 'center', '#380a08', '700');
   }
 }
@@ -158,11 +153,11 @@ export function drawCart(off){
 export function drawNetScreen(){
   if (!G.netDown) return;
   if (borisPhase() === 'fix'){
-    R(ctx, Math.floor(G.clk * 14) % 3 ? '#1a4a24' : '#0e2a14', 248, 103, 18, 10);
-    for (let i = 0; i < 4; i++){ const w = 3 + ((Math.floor(G.clk * 9) + i * 4) % 12); R(ctx, '#7dff8a', 250, 104 + i * 2, w, 1); }
+    R2(ctx, Math.floor(G.clk * 14) % 3 ? '#1a4a24' : '#0e2a14', 248.5, 103.5, 16, 8.5);
+    for (let i = 0; i < 4; i++){ const w = 3 + ((Math.floor(G.clk * 9) + i * 4) % 11); R2(ctx, '#7dff8a', 249.5, 104.5 + i * 2, w, .5); }
   } else {
     const on = Math.floor(G.clk * 3) % 2;
-    R(ctx, on ? '#5a0e0e' : '#2a0808', 248, 103, 18, 10);
-    T(ctx, 'ERR', 257, 108.4, 4.4, on ? '#ff7a55' : '#b04a3a', 'center', null, '700');
+    R2(ctx, on ? '#5a0e0e' : '#2a0808', 248.5, 103.5, 16, 8.5);
+    T(ctx, 'ERR', 256.5, 108.0, 4.4, on ? '#ff7a55' : '#b04a3a', 'center', null, '700');
   }
 }

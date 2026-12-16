@@ -33,7 +33,7 @@ function visit(absPath) {
   if (visited.has(real)) return;
   visited.add(real);
   const code = fs.readFileSync(real, 'utf8');
-  for (const m of code.matchAll(/^import\s+[^;]+?from\s+['"]([^'"]+)['"];/gm)) {
+  for (const m of code.matchAll(/^(?:import|export)\s+[^;]+?from\s+['"]([^'"]+)['"];/gm)) {
     const dep = path.resolve(path.dirname(real), m[1]);
     visit(dep);
   }
@@ -65,6 +65,7 @@ for (const rel of seedFirst) visit(path.join(ROOT, rel));
 function stripModuleSyntax(code) {
   return code
     .replace(/^import\s+[^;]+?from\s+['"][^'"]+['"];\n?/gm, '')
+    .replace(/^export\s*\{[^}]*\}(?:\s*from\s*['"][^'"]+['"])?;\n?/gm, '')
     .replace(/^export\s+(?=(?:const|let|var|function)\b)/gm, '')
     .trim();
 }
@@ -90,12 +91,31 @@ function collectAudioTags(code) {
   return tags.join('\n');
 }
 
+const ART_MIMES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+function collectArtTags(code) {
+  const seen = new Set();
+  const tags = [];
+  for (const m of code.matchAll(/['"](assets\/art\/[^'"]+)['"]/g)) {
+    const rel = m[1];
+    if (seen.has(rel)) continue;
+    seen.add(rel);
+    const abs = path.join(ROOT, rel);
+    if (!fs.existsSync(abs)) continue;
+    const mime = ART_MIMES[path.extname(rel).toLowerCase()] || 'image/jpeg';
+    const b64 = fs.readFileSync(abs).toString('base64').replace(/.{1,120}/g, '$&\n').trim();
+    tags.push(`<script type="text/plain" data-art="${rel}" data-mime="${mime}">\n${b64}\n</script>`);
+  }
+  return tags.join('\n');
+}
+
 const rawJs = order.map(abs => stripModuleSyntax(fs.readFileSync(abs, 'utf8'))).join('\n');
 const combinedJs = minifyJs(rawJs);
 // Validation syntaxique immédiate du bundle assemblé
 new Function(combinedJs);
 
 const audioTags = collectAudioTags(combinedJs);
+const artTags = collectArtTags(combinedJs);
+const assetTags = [audioTags, artTags].filter(Boolean).join('\n');
 
 // 3. Produire le fichier HTML autonome
 let outHtml = indexHtml;
@@ -109,10 +129,10 @@ outHtml = outHtml.replace(/<link\s+rel="stylesheet"\s+href="src\/[^"]+">\n?/g, (
   styleInjected = true;
   return `<style>${combinedCss}</style>\n`;
 });
-// Remplacer <script type="module" src="src/main.js"></script> par les blocs audio paresseux + l'IIFE assemblée
+// Remplacer <script type="module" src="src/main.js"></script> par les blocs audio/art paresseux + l'IIFE assemblée
 outHtml = outHtml.replace(
   /<script\s+type="module"\s+src="src\/main\.js(?:\?[^"]*)?"><\/script>/,
-  () => `${audioTags ? audioTags + '\n' : ''}<script>\n(() => {\n'use strict';\n${combinedJs}\n})();\n</script>`
+  () => `${assetTags ? assetTags + '\n' : ''}<script>\n(() => {\n'use strict';\n${combinedJs}\n})();\n</script>`
 );
 
 const bytes = Buffer.byteLength(outHtml, 'utf8');
@@ -120,7 +140,4 @@ for (const dest of OUT_FILES) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.writeFileSync(dest, outHtml, 'utf8');
   console.log(`Construit : ${dest} (${order.length} modules JS, ${cssLinks.length} CSS, ${bytes} octets)`);
-}
-if (bytes > 960000) {
-  console.warn(`ATTENTION : bundle proche de 1 Mo (${bytes} octets) !`);
 }

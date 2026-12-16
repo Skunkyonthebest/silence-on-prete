@@ -1,5 +1,6 @@
 // Point d'entrée modulaire de « Silence, on prête ! »
 import { mountOverlays } from './render/ui/overlays.js';
+import { initArt } from './render/art.js';
 import { initLevel3Map } from './engine/collisions-l3.js';
 import { sqLoad } from './engine/quests.js';
 import { buildButtons, kBuildButtons } from './render/ui/icons.js';
@@ -11,6 +12,7 @@ import { toTitle } from './engine/screens.js';
 import { frame } from './engine/loop.js';
 
 mountOverlays();
+initArt();
 initLevel3Map();
 sqLoad();
 buildButtons();

@@ -143,7 +143,7 @@
   .p6step b{font-size:12px}
   .p6step small{font-size:10px}
   /* Modales & menu titre plein écran bord-à-bord sur téléphone */
-  .overlay{position:fixed; inset:0; align-items:stretch; padding:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch}
+  .overlay{position:fixed; inset:0; align-items:flex-start; padding:0; overflow-x:hidden; overflow-y:auto; -webkit-overflow-scrolling:touch}
   .card{width:100%; max-width:none; min-height:100%; margin:0; box-shadow:none; overflow-x:hidden; padding:max(10px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); display:flex; flex-direction:column}
   .card::after{display:none}
   .card-head{padding-right:58px; padding-top:0; margin-bottom:6px}
@@ -151,6 +151,7 @@
   .card-head h2{font-size:20px; line-height:1.15}
   .eyebrow{font-size:10px; margin-bottom:1px}
   .cote{top:max(10px, env(safe-area-inset-top)); right:12px; font-size:12px; padding:1px 5px}
+  .title-hero{flex:0 0 auto; aspect-ratio:16 / 9; min-height:150px; max-height:210px; margin:0 0 8px}
   .defi{padding:6px 8px; margin:0 0 8px; font-size:12.5px}
   .levels{flex:1 1 auto; gap:6px; justify-content:space-evenly}
   .lvl{grid-template-columns:28px minmax(0,1fr) auto; gap:4px 8px; padding:7px 8px; margin:0}

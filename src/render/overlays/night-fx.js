@@ -1,5 +1,5 @@
 // Métamorphose visuelle 16-bit « Monde de la Nuit · Gothique »
-import { H, H1, H4, W, Y1_OFF } from '../../data/level1-config.js';
+import { H, H1, H4, H5, W, W5, Y1_OFF } from '../../data/level1-config.js';
 import { K_LIB } from '../../data/level2-config.js';
 import { thunder } from '../../engine/audio.js';
 import { coolBeatHz, isNightMode } from '../../engine/jukebox.js';
@@ -160,7 +160,7 @@ function drawGothicHeroAura(pulse){
   if (LEVEL === 1){ const ag = agentState(); hx = ag.x; hy = ag.y - 14; }
   else if (LEVEL === 2){ hx = K_LIB.x; hy = K_LIB.y - 14; }
   else if (LEVEL === 3){ hx = P3.x * 8 + 4; hy = P3.y * 8 + 4; }
-  else if (LEVEL === 5){ hx = D5.x; hy = 128; }
+  else if (LEVEL === 5){ hx = D5.x; hy = 292; }
   if (hx === null) return;
   ctx.save();
   const rg = ctx.createRadialGradient(hx * S, hy * S, 2 * S, hx * S, hy * S, (16 + pulse * 4) * S);
@@ -187,39 +187,35 @@ export function drawNightOverlay(){
   if (!isNightMode()) return;
   const pulse = RM ? .3 : Math.pow(Math.abs(Math.sin(G.clk * coolBeatHz())), 2);
   const y0 = LEVEL === 1 ? -Y1_OFF : 0;
-  const ch = LEVEL === 1 ? H1 : LEVEL === 4 ? H4 : H;
+  const cw = LEVEL === 5 ? W5 : W;
+  const ch = LEVEL === 5 ? H5 : LEVEL === 1 ? H1 : LEVEL === 4 ? H4 : H;
   const yBot = y0 + ch;
 
   // 1. Nuit gothique velours sombre + léger vignettage d'encre
-  R(ctx, 'rgba(12,8,24,.34)', 0, y0, W, ch);
+  R(ctx, 'rgba(12,8,24,.34)', 0, y0, cw, ch);
   ctx.save();
-  const vg = ctx.createRadialGradient((W * .5) * S, (y0 + ch * .48) * S, 86 * S, (W * .5) * S, (y0 + ch * .5) * S, 198 * S);
+  const vg = ctx.createRadialGradient((cw * .5) * S, (y0 + ch * .48) * S, 86 * S, (cw * .5) * S, (y0 + ch * .5) * S, (cw * .65) * S);
   vg.addColorStop(0, 'rgba(0,0,0,0)');
   vg.addColorStop(1, 'rgba(8,4,16,.42)');
   ctx.fillStyle = vg;
-  ctx.fillRect(0, y0 * S, W * S, ch * S);
+  ctx.fillRect(0, y0 * S, cw * S, ch * S);
   ctx.restore();
-  // 2. Faisceaux lune argentée & velours cramoisi pulsés sur le tempo darkwave (fenêtres N1 & N2 gérées par hd2d-window.js)
+  // 2. Faisceaux lune argentée & velours cramoisi pulsés sur le tempo darkwave
   if (!RM){
-    const s1 = Math.round((Math.sin(G.clk * .95) * .5 + .5) * (W - 72));
-    const s2 = Math.round((Math.cos(G.clk * .75) * .5 + .5) * (W - 72));
+    const s1 = Math.round((Math.sin(G.clk * .95) * .5 + .5) * (cw - 72));
+    const s2 = Math.round((Math.cos(G.clk * .75) * .5 + .5) * (cw - 72));
     R(ctx, `rgba(148,26,72,${(.04 + pulse * .06).toFixed(3)})`, s1, y0, 72, ch);
     R(ctx, `rgba(186,198,238,${(.03 + pulse * .05).toFixed(3)})`, s2, y0, 72, ch);
   }
-  // 4. Reflet d'éclair dans la salle lorsque la foudre tombe par la fenêtre (N1 & N2)
   const bi = boltIntensity();
   if (bi > .1 && (LEVEL === 1 || LEVEL === 2)){
-    R(ctx, `rgba(220,226,255,${(bi * (RM ? .06 : .15)).toFixed(3)})`, 0, y0, W, ch);
+    R(ctx, `rgba(220,226,255,${(bi * (RM ? .06 : .15)).toFixed(3)})`, 0, y0, cw, ch);
   }
-  // 5. Brume nocturne rampante au ras du sol + main gothique sortant du plancher
   drawGothicMist(yBot, pulse);
   drawNightFloorHand();
-  // 6. Aura lunaire & améthyste autour de la bibliothécaire
   drawGothicHeroAura(pulse);
-  // 7. Chauves-souris gothiques sous le plafond
   drawBats(y0);
-  // 8. Flash doux velours pourpre à l'entrée dans la Nuit
   if (COOL.nightFlash > 0 && !RM){
-    R(ctx, `rgba(138,32,82,${(COOL.nightFlash * .28).toFixed(3)})`, 0, y0, W, ch);
+    R(ctx, `rgba(138,32,82,${(COOL.nightFlash * .28).toFixed(3)})`, 0, y0, cw, ch);
   }
 }

@@ -1,5 +1,5 @@
 // Effets psychédéliques et Boss 2× HD « Le Grand Mycelium » (Niveau 5)
-import { H5, W } from '../../data/level1-config.js';
+import { H5, W5 } from '../../data/level1-config.js';
 import { P } from '../../data/palette.js';
 import { S } from '../../engine/runtime.js';
 import { RM, clamp } from '../../engine/utils.js';
@@ -15,16 +15,16 @@ export function drawPsycheBg5(overlayOnly){
     const y = (i * 35 + t * 18) % 280;
     const hue = Math.round((i * 46 + t * 55) % 360);
     ctx.fillStyle = `hsla(${hue}, 82%, 55%, ${overlayOnly ? '0.07' : '0.10'})`;
-    ctx.fillRect(0, y * S, W * S, 18 * S);
+    ctx.fillRect(0, y * S, W5 * S, 18 * S);
   }
-  const gx = (160 + Math.sin(t * 1.1) * 58) * S;
+  const gx = (W5 * .5 + Math.sin(t * 1.1) * 92) * S;
   const gy = (130 + Math.cos(t * 0.9) * 42) * S;
-  const rg = ctx.createRadialGradient(gx, gy, 4 * S, gx, gy, 150 * S);
+  const rg = ctx.createRadialGradient(gx, gy, 4 * S, gx, gy, 190 * S);
   rg.addColorStop(0, `hsla(${Math.round((t * 70) % 360)}, 90%, 62%, ${overlayOnly ? '0.12' : '0.16'})`);
   rg.addColorStop(0.55, `hsla(${Math.round((t * 70 + 140) % 360)}, 85%, 52%, 0.06)`);
   rg.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = rg;
-  ctx.fillRect(0, 0, W * S, 280 * S);
+  ctx.fillRect(0, 0, W5 * S, 280 * S);
   ctx.restore();
 }
 
@@ -32,14 +32,14 @@ export function drawPsycheTint5(){
   const t = RM ? 0 : G.clk;
   const h1 = Math.round((t * 80) % 360), h2 = Math.round((t * 80 + 180) % 360);
   ctx.save();
-  const vg = ctx.createRadialGradient(W * S * .5, H5 * S * .5, H5 * S * .32, W * S * .5, H5 * S * .5, W * S * .78);
+  const vg = ctx.createRadialGradient(W5 * S * .5, H5 * S * .5, H5 * S * .36, W5 * S * .5, H5 * S * .5, W5 * S * .72);
   vg.addColorStop(0, 'rgba(0,0,0,0)');
   vg.addColorStop(0.7, `hsla(${h1}, 85%, 52%, 0.08)`);
   vg.addColorStop(1, `hsla(${h2}, 85%, 45%, 0.22)`);
-  ctx.fillStyle = vg; ctx.fillRect(0, 0, W * S, H5 * S);
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W5 * S, H5 * S);
   if (!RM){
-    for (let i = 0; i < 12; i++){
-      const px = (i * 41 + Math.sin(t * 1.7 + i) * 18 + W) % W, py = (i * 25 + t * 22) % 270;
+    for (let i = 0; i < 16; i++){
+      const px = (i * 47 + Math.sin(t * 1.7 + i) * 22 + W5) % W5, py = (i * 25 + t * 22) % 270;
       R2(ctx, `hsla(${(h1 + i * 45) % 360}, 95%, 72%, 0.55)`, px, py, 2, 1);
     }
   }
@@ -48,7 +48,7 @@ export function drawPsycheTint5(){
 
 export function drawBossBar5(boss){
   const ratio = clamp(boss.hp / boss.maxHp, 0, 1);
-  const bw = 136, bx = Math.round(160 - bw / 2), by = 5;
+  const bw = 180, bx = Math.round(W5 / 2 - bw / 2), by = 5;
   R2(ctx, P.ink, bx - 2, by - 2, bw + 4, 11);
   R2(ctx, '#1b1422', bx - 1, by - 1, bw + 2, 9);
   R2(ctx, '#332238', bx, by + 4, bw, 3);
@@ -57,7 +57,7 @@ export function drawBossBar5(boss){
     R2(ctx, '#58c964', bx, by + 4, fw, 3);
     R2(ctx, '#b2ff98', bx, by + 4, fw, 1);
   }
-  T(ctx, 'LE GRAND MYCELIUM', 160, by + 2.3, 3.6, '#fff4d8', 'center', P.ink, '700');
+  T(ctx, 'LE GRAND MYCELIUM', W5 / 2, by + 2.3, 3.8, '#fff4d8', 'center', P.ink, '700');
 }
 
 export function drawBossMycelium5(e){

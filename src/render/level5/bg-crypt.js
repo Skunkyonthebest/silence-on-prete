@@ -1,4 +1,4 @@
-import { W } from '../../data/level1-config.js';
+import { W5 } from '../../data/level1-config.js';
 import { D5_TORCHES } from '../../data/level5-config.js';
 import { S } from '../../engine/runtime.js';
 import { mulberry32, shade } from '../../engine/utils.js';
@@ -17,40 +17,34 @@ export function drawBG5(g){
   const pickR = a => a[Math.floor(rng() * a.length)];
 
   // 1. Fond de grotte profonde & gradient vertical
-  R(g, '#090b12', 0, 0, W, 278);
-  R(g, '#0f131d', 0, 48, W, 230);
-  R(g, '#141926', 0, 126, W, 152);
-  R(g, '#1a2030', 0, 206, W, 72);
+  R(g, '#090b12', 0, 0, W5, 278);
+  R(g, '#0f131d', 0, 48, W5, 230);
+  R(g, '#141926', 0, 126, W5, 152);
+  R(g, '#1a2030', 0, 206, W5, 72);
 
   // 2. Maçonnerie de pierre taillée en appareil alterné sur tout le mur de la crypte
   const stones = ['#1c202e', '#212636', '#252b3d', '#191d29', '#232838'];
   for (let row = 0; row < 33; row++){
     const sy = 14 + row * 8;
     const off = (row % 2) * 9;
-    for (let sx = -9 + off; sx < W; sx += 18){
+    for (let sx = -9 + off; sx < W5; sx += 18){
       const col = pickR(stones);
       R(g, col, sx + 1, sy + 1, 16, 6);
-      R(g, shade(col, .20), sx + 1, sy + 1, 15, 1);     // arête supérieure éclairée
-      R(g, shade(col, -.22), sx + 1, sy + 6, 16, 1);    // biseau inférieur
-      R(g, '#0f121a', sx, sy, 18, 1);                   // joint horizontal
-      R(g, '#0f121a', sx, sy, 1, 8);                    // joint vertical
-      if (rng() < .18){                                 // micro fissure sur la pierre
-        const fx = sx + 4 + Math.floor(rng() * 8);
-        R(g, '#0c0e15', fx, sy + 2, 1, 3);
-        R(g, '#0c0e15', fx + 1, sy + 4, 2, 1);
-      }
-      if (rng() < .16 && (row < 4 || row > 26)){        // mousse humide souterraine
-        R(g, '#1e3c2c', sx + 2, sy + 5, 4 + Math.floor(rng() * 5), 2);
-        R(g, '#305e42', sx + 3, sy + 5, 2, 1);
-      }
+      R(g, shade(col, .20), sx + 1, sy + 1, 15, 1);
+      R(g, shade(col, -.22), sx + 1, sy + 6, 16, 1);
+      R(g, '#0f121a', sx, sy, 18, 1); R(g, '#0f121a', sx, sy, 1, 8);
+      if (rng() < .18){ const fx = sx + 4 + Math.floor(rng() * 8); R(g, '#0c0e15', fx, sy + 2, 1, 3); R(g, '#0c0e15', fx + 1, sy + 4, 2, 1); }
+      if (rng() < .16 && (row < 4 || row > 26)){ R(g, '#1e3c2c', sx + 2, sy + 5, 4 + Math.floor(rng() * 5), 2); R(g, '#305e42', sx + 3, sy + 5, 2, 1); }
     }
   }
 
-  // 3. Trois grandes alcôves gothiques en ogive avec grilles en fer forgé & rayonnages anciens
+  // 3. Cinq grandes alcôves gothiques en ogive panoramiques (W55 = 512)
   const arches = [
-    { cx: 60, w: 66, top: 24, bot: 276, main: false },
-    { cx: 160, w: 88, top: 18, bot: 276, main: true },
-    { cx: 260, w: 66, top: 24, bot: 276, main: false }
+    { cx: 57, w: 68, top: 24, bot: 276, main: false },
+    { cx: 156, w: 68, top: 24, bot: 276, main: false },
+    { cx: 256, w: 92, top: 18, bot: 276, main: true },
+    { cx: 356, w: 68, top: 24, bot: 276, main: false },
+    { cx: 455, w: 68, top: 24, bot: 276, main: false }
   ];
   for (const a of arches){
     const hw = a.w >> 1;
@@ -197,7 +191,7 @@ export function drawBG5(g){
   for (let y = 14; y < 278; y += 12){
     const wl = 3 + ((y * 7) % 4), wr = 3 + ((y * 11) % 4);
     R(g, '#11141d', 0, y, wl, 12); R(g, '#282e3f', 0, y, wl - 1, 9);
-    R(g, '#11141d', W - wr, y, wr, 12); R(g, '#282e3f', W - wr + 1, y, wr - 1, 9);
+    R(g, '#11141d', W5 - wr, y, wr, 12); R(g, '#282e3f', W5 - wr + 1, y, wr - 1, 9);
   }
   for (const cx of [30, 290]){
     for (let cy = 12; cy < 36; cy += 4){
@@ -212,15 +206,15 @@ export function drawBG5(g){
   T(g, '12°C 78%', 26, 31, 3.2, '#96f6c8', 'center');
 
   // 7. Sol dallé en pierre de crypte jusqu'en bas (zone de déplacement derrière les 5 ouvrages-abris)
-  R(g, '#10131d', 0, 276, W, 36);
+  R(g, '#10131d', 0, 276, W5, 36);
   for (let row = 0; row < 5; row++){
     const fy = 277 + row * 7, off = (row % 2) * 8;
-    for (let fx = -8 + off; fx < W; fx += 16){
+    for (let fx = -8 + off; fx < W5; fx += 16){
       R(g, row < 2 ? '#232938' : '#2a3042', fx + 1, fy, 14, 5);
       R(g, row < 2 ? '#363f54' : '#414a63', fx + 1, fy, 13, 1);
       R(g, '#161a26', fx + 1, fy + 5, 14, 1);
     }
   }
-  R(g, '#dca844', 0, 276, W, 1);
-  R(g, 'rgba(220,168,68,.28)', 0, 277, W, 1);
+  R(g, '#dca844', 0, 276, W5, 1);
+  R(g, 'rgba(220,168,68,.28)', 0, 277, W5, 1);
 }

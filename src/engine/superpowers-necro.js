@@ -76,7 +76,7 @@ export function sqUpdateCurses(dt){
         else { e.dead = true; d5KillEnemy(e, true); }
       }
       D5.enemies = D5.enemies.filter(e => !e.dead);
-      if (count > 0){ D5.shake = RM ? 0 : .22; float(`POUSSIÈRE ×${count} !`, 160, 76, '#9cf07c', 5.6); }
+      if (count > 0){ D5.shake = RM ? 0 : .22; float(`POUSSIÈRE ×${count} !`, 256, 112, '#9cf07c', 5.6); }
     }
   }
   SQ.zCurses = keep;

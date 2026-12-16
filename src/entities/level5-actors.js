@@ -1,4 +1,4 @@
-import { W } from '../data/level1-config.js';
+import { W5 } from '../data/level1-config.js';
 import { D5_BOOK_Y, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
 import { P } from '../data/palette.js';
 import { SFX } from '../engine/audio.js';
@@ -45,7 +45,7 @@ export function d5Hepa(){
   D5.hepa--;
   D5.hepaCd = 1.6;
   D5.hepaUsed++;
-  D5.waves.push({ x: D5.x, y: D5_PLAYER_Y - 28, vy: -185, hw: 56 + getAuraInfo().level * 10 });
+  D5.waves.push({ x: D5.x, y: D5_PLAYER_Y - 28, vy: -185, hw: 74 + getAuraInfo().level * 12 });
   D5.shake = RM ? 0 : .18;
   SFX.hepa();
   float('Souffleur HEPA !', D5.x, D5_PLAYER_Y - 32, '#9fd3e6', 5);
@@ -53,7 +53,6 @@ export function d5Hepa(){
 export function d5FireLaser(alive){
   D5.laserUsed++;
   D5.hits++;
-  // Vise la ligne du champignon devant le spray, sinon la ligne la plus basse
   const aimed = alive.filter(e => Math.abs(e.x - D5.x) <= 22).sort((a, b) => b.y - a.y)[0];
   const target = aimed || alive.reduce((best, e) => (!best || e.y > best.y ? e : best), null);
   const rowY = clamp(target.y, 16, D5_BOOK_Y - 10);
@@ -91,13 +90,12 @@ export function d5FireBomb(alive){
   D5.shake = RM ? 0 : .34;
   D5.flash = .25;
   SFX.bomb();
-  // Priorise les champignons en piqué puis les plus proches du bas, jusqu'à 5 cibles
   const targets = [...alive]
     .sort((a, b) => (b.mode === 'dive' ? 1 : 0) - (a.mode === 'dive' ? 1 : 0) || b.y - a.y)
     .slice(0, 5);
   const cx = targets.reduce((s, e) => s + e.x, 0) / targets.length;
   const cy = targets.reduce((s, e) => s + e.y, 0) / targets.length;
-  D5.bombFx.push({ x: cx, y: cy, t: 0, dur: .5, maxR: 86 });
+  D5.bombFx.push({ x: cx, y: cy, t: 0, dur: .5, maxR: 100 });
   let hits = 0;
   for (const e of targets){
     hits++;
@@ -112,10 +110,10 @@ export function d5FireBomb(alive){
   }
   D5.enemies = D5.enemies.filter(e => !e.dead);
   for (const sp of D5.spores){
-    if (Math.hypot(sp.x - cx, sp.y - cy) <= 90){ sp.dead = true; d5Burst(sp.x, sp.y, '#ffd36a', 3); }
+    if (Math.hypot(sp.x - cx, sp.y - cy) <= 104){ sp.dead = true; d5Burst(sp.x, sp.y, '#ffd36a', 3); }
   }
   D5.spores = D5.spores.filter(sp => !sp.dead);
-  float(`BOMBE ×${hits} !`, clamp(cx, 54, W - 54), Math.max(24, cy - 10), '#ffb84d', 5.4);
+  float(`BOMBE ×${hits} !`, clamp(cx, 54, W5 - 54), Math.max(24, cy - 10), '#ffb84d', 5.4);
   D5.hint = `Bombe antifongique : ${hits} adversaire${hits > 1 ? 's' : ''} éliminé${hits > 1 ? 's' : ''} d’un coup !`;
   D5.hintCls = 'tip';
 }
@@ -140,14 +138,14 @@ export function d5HurtBook(book){
   if (book.hp > 0){
     SFX.tap();
     d5Burst(book.x, D5_BOOK_Y + 2, '#d6c896', 7);
-    float(`${book.code} · ${book.hp}/${book.maxHp}`, clamp(book.x, 36, W - 36), D5_BOOK_Y - 6, '#ffe078', 4.6);
+    float(`${book.code} · ${book.hp}/${book.maxHp}`, clamp(book.x, 36, W5 - 36), D5_BOOK_Y - 6, '#ffe078', 4.6);
     return;
   }
   book.alive = false;
   D5.shake = RM ? 0 : .22;
   SFX.err();
   d5Burst(book.x, D5_BOOK_Y + 2, '#90e060', 14);
-  float(book.name + ' détruit !', clamp(book.x, 48, W - 48), D5_BOOK_Y - 8, P.red, 4.8);
+  float(book.name + ' détruit !', clamp(book.x, 48, W5 - 48), D5_BOOK_Y - 8, P.red, 4.8);
   D5.hint = book.name + ' a cédé sous les spores ! Vous pouvez continuer, protégez votre combinaison !';
   D5.hintCls = 'err';
 }
@@ -167,7 +165,6 @@ export function d5KillEnemy(e, viaHepa){
   SFX.sporePop();
   d5Burst(e.x, e.y, colMap[e.kind] || '#8cff6a', e.kind === 'boss' ? 18 : 9);
   float('+' + pts, e.x, e.y - 4, viaHepa ? '#9fd3e6' : '#ffd36a', 4.8);
-  // Capsules bonus généreuses (jusqu'à 4 par vague : Tir Laser, Bombe, Double-Jet, HEPA)
   D5.waveKills++;
   const spec = D5_WAVES[D5.wave];
   const bonusKinds = ['laser', 'bomb', 'laser', 'bomb', 'double', 'hepa'];
@@ -176,11 +173,11 @@ export function d5KillEnemy(e, viaHepa){
     D5.waveCaps++;
     D5.capDropped = true;
     const kind = D5.waveKills === 2 ? (D5.wave % 2 === 0 ? 'laser' : 'bomb') : (spec.dropDouble && D5.waveCaps === 1) ? 'double' : pick(bonusKinds);
-    D5.caps.push({ x: clamp(e.x, 26, W - 26), y: e.y, vy: 46, kind });
+    D5.caps.push({ x: clamp(e.x, 26, W5 - 26), y: e.y, vy: 46, kind });
   }
 }
 export function d5UpdatePtr(e){
   const r = cv.getBoundingClientRect();
   if (!r.width) return;
-  D5_IN.ptrX = clamp(((e.clientX - r.left) / r.width) * W, 20, W - 20);
+  D5_IN.ptrX = clamp(((e.clientX - r.left) / r.width) * W5, 22, W5 - 22);
 }

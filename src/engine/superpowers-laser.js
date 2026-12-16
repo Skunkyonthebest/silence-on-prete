@@ -1,4 +1,4 @@
-import { LANE, W } from '../data/level1-config.js';
+import { LANE, W, W5 } from '../data/level1-config.js';
 import { K_LIB } from '../data/level2-config.js';
 import { M4_ZONES } from '../data/level4-config.js';
 import { audio, sqSfxLaser } from './audio.js';
@@ -119,7 +119,7 @@ export function fireLaserPower(){
   if (LEVEL === 5){
     const victims = D5.enemies.filter(e => !e.dead && e.y >= 4).sort((a, b) => b.y - a.y).slice(0, 6);
     if (!victims.length){ float('Aucun champignon en vue !', D5.x, 108, '#ffe4a0', 5); return; }
-    SQ.beam = { t: .58, dur: .58, from: [[D5.x - 3, 122], [D5.x + 3, 122]], targets: victims.map(e => [e.x, e.y]) };
+    SQ.beam = { t: .58, dur: .58, from: [[D5.x - 3, 282], [D5.x + 3, 282]], targets: victims.map(e => [e.x, e.y]) };
     SQ.laserCd = laserNightCd();
     D5.shake = RM ? 0 : .28;
     sqSfxLaser();
@@ -129,7 +129,7 @@ export function fireLaserPower(){
       else { e.dead = true; d5KillEnemy(e, true); }
     }
     D5.enemies = D5.enemies.filter(e => !e.dead);
-    float(`RAYONS LASER ×${victims.length} !`, clamp(D5.x, 60, W - 60), 92, '#ff5c72', 5.8);
+    float(`RAYONS LASER ×${victims.length} !`, clamp(D5.x, 60, W5 - 60), 112, '#ff5c72', 5.8);
     sqSyncUI();
     return;
   }

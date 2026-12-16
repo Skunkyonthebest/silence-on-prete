@@ -1,4 +1,4 @@
-import { H5, W } from '../data/level1-config.js';
+import { H5, W5 } from '../data/level1-config.js';
 import { D5_BOOK_Y, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
 import { SFX } from './audio.js';
 import { getAuraInfo } from './aura.js';
@@ -27,14 +27,14 @@ export function d5Update(dt){
   const aura = getAuraInfo().level;
   const py = D5_PLAYER_Y - 12;
 
-  // Déplacement horizontal de la bibliothécaire cosmonaute
+  // Déplacement horizontal de la bibliothécaire cosmonaute (arène large W5 = 512)
   const dir = (D5_IN.right ? 1 : 0) - (D5_IN.left ? 1 : 0);
   if (dir !== 0){
     D5_IN.ptrX = null;
-    D5.x = clamp(D5.x + dir * 138 * dt, 20, W - 20);
+    D5.x = clamp(D5.x + dir * 205 * dt, 22, W5 - 22);
   } else if (D5_IN.ptrX !== null){
     const dx = D5_IN.ptrX - D5.x;
-    D5.x = clamp(D5.x + Math.sign(dx) * Math.min(Math.abs(dx), 175 * dt), 20, W - 20);
+    D5.x = clamp(D5.x + Math.sign(dx) * Math.min(Math.abs(dx), 260 * dt), 22, W5 - 22);
   }
   if (D5_IN.fire || D5_IN.ptrDown) d5Shoot();
 
@@ -80,7 +80,7 @@ export function d5Update(dt){
   D5.caps = D5.caps.filter(c => !c.dead && c.y < H5 + 8);
 
   // Formation Galaga & piqués des champignons
-  const formOffX = Math.sin(D5.waveT * (1.15 + D5.wave * .18)) * 26;
+  const formOffX = Math.sin(D5.waveT * (1.15 + D5.wave * .18)) * 44;
   const formOffY = Math.sin(D5.waveT * .7) * 3;
   const divers = D5.enemies.filter(e => e.mode === 'dive').length;
   D5.diveCd -= dt;
@@ -100,7 +100,7 @@ export function d5Update(dt){
   for (const e of D5.enemies){
     if (e.dead) continue;
     if (e.hitT > 0) e.hitT = Math.max(0, e.hitT - dt);
-    const goalX = clamp(e.fx + formOffX, 22, W - 22), goalY = e.fy + formOffY + (COOL.playingLv > 0 ? -Math.abs(Math.sin(G.clk * coolBeatHz() + e.fx)) * 3.5 : 0);
+    const goalX = clamp(e.fx + formOffX, 24, W5 - 24), goalY = e.fy + formOffY + (COOL.playingLv > 0 ? -Math.abs(Math.sin(G.clk * coolBeatHz() + e.fx)) * 3.5 : 0);
 
     if (e.mode === 'enter'){
       e.enterT += dt;
@@ -112,7 +112,6 @@ export function d5Update(dt){
     } else if (e.mode === 'form'){
       e.x = goalX;
       e.y = goalY;
-      // Le boss ou les champignons violets peuvent lâcher une spore depuis la formation
       e.sporeCd -= dt;
       if (e.sporeCd <= 0){
         const isSporeKind = e.kind === 'psilocybe' || e.kind === 'mexican' || e.kind === 'lsd';
@@ -130,9 +129,9 @@ export function d5Update(dt){
       const spdY = baseSpd * spec.speed * (aura >= 3 ? .9 : 1);
       e.y += spdY * dt;
       const freq = e.kind === 'mexican' ? 5.8 : e.kind === 'psilocybe' ? 5.2 : e.kind === 'lsd' ? 4.8 : 3.6;
-      const amp = e.kind === 'mexican' ? 40 : e.kind === 'lsd' ? 36 : e.kind === 'psilocybe' ? 34 : 22;
+      const amp = e.kind === 'mexican' ? 48 : e.kind === 'lsd' ? 42 : e.kind === 'psilocybe' ? 38 : 26;
       const sway = Math.sin(e.diveT * freq + e.phase) * amp;
-      e.x = clamp(lerp(e.x, e.tx + sway, Math.min(1, dt * 2.6)), 18, W - 18);
+      e.x = clamp(lerp(e.x, e.tx + sway, Math.min(1, dt * 2.6)), 20, W5 - 20);
       if (e.kind !== 'merule'){
         e.sporeCd -= dt;
         if (e.sporeCd <= 0 && e.y < D5_BOOK_Y - 12){
@@ -152,7 +151,6 @@ export function d5Update(dt){
     }
 
     const er = e.kind === 'boss' ? 11 : 6;
-    // Collision avec les ondes HEPA
     for (const w of D5.waves){
       if (Math.abs(e.x - w.x) <= w.hw + er && Math.abs(e.y - w.y) <= 10 + er){
         e.hp -= 2; e.hitT = .15;
@@ -161,7 +159,6 @@ export function d5Update(dt){
     }
     if (e.dead) continue;
 
-    // Collision avec nos jets de spray
     for (const s of D5.sprays){
       if (s.dead) continue;
       if (Math.abs(e.x - s.x) <= er + 3 && Math.abs(e.y - s.y) <= er + 5){
@@ -178,7 +175,7 @@ export function d5Update(dt){
           SFX.tap();
           if (e.kind === 'boss' && e.hp <= 6 && !D5.capDropped){
             D5.capDropped = true;
-            D5.caps.push({ x: clamp(e.x, 26, W - 26), y: e.y, vy: 46, kind: 'double' });
+            D5.caps.push({ x: clamp(e.x, 26, W5 - 26), y: e.y, vy: 46, kind: 'double' });
           }
         }
       }

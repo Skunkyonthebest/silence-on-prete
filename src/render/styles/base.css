@@ -101,7 +101,7 @@ button:focus-visible{outline:3px solid var(--brass); outline-offset:5px}
 .page.lvl4 .m4pal-dot{box-shadow:inset 2px 2px 0 rgba(255,255,255,.35), inset -2px -2px 0 rgba(0,0,0,.22); border-radius:3px}
 .page.lvl4 .m4bubble{width:min(50%, 405px); padding:7px 12px 9px; font-size:clamp(12px, 1.38vw, 15.5px); line-height:1.32; background:linear-gradient(180deg, #fffef8 0%, #faf2dc 100%); box-shadow:4px 4px 0 rgba(18,16,14,.84), inset 0 0 0 1.5px rgba(224,176,74,.42)}
 .page.lvl4 .m4bubble .bspk{font-size:clamp(10.5px, 1.15vw, 13px); margin-bottom:3px}
-.page.lvl5 #cv{aspect-ratio:40/39}
+.page.lvl5 #cv{aspect-ratio:64/39}
 .page.lvl5 .stage{box-shadow:0 0 0 3px #0e1018, 0 0 0 6px #3a3e52, 0 0 0 8px #d8ac48, 0 0 0 10px #5e4418, 0 0 0 13px #0c0e14, 0 16px 38px rgba(0,0,0,.74)}
 .page.lvl5 .d5card{background:linear-gradient(180deg, #2b2636 0%, #16131e 100%); box-shadow:0 3px 0 var(--ink), inset 0 1px 0 rgba(235,190,94,.42), 0 4px 10px rgba(0,0,0,.35)}
 .page.lvl5 .d5card.gold{background:linear-gradient(180deg, #634314 0%, #2f1e08 100%); box-shadow:0 3px 0 var(--ink), inset 0 0 0 1.5px #ffe078, 0 0 14px rgba(255,212,96,.22)}

@@ -1,4 +1,4 @@
-import { H5, W } from '../../data/level1-config.js';
+import { H5, W5 } from '../../data/level1-config.js';
 import { D5_DRIPS, D5_PLAYER_Y, D5_TORCHES, D5_WAVES } from '../../data/level5-config.js';
 import { P } from '../../data/palette.js';
 import { isNightMode } from '../../engine/jukebox.js';
@@ -16,17 +16,18 @@ import { applyHD2DPost } from '../overlays/hd2d-post.js';
 import { sqRenderOverlay } from '../overlays/quests-fx.js';
 
 const HD_TORCHES = [
-  { x: 8, y: 174, ph: 0.2 }, { x: 107, y: 174, ph: 1.9 },
-  { x: 213, y: 174, ph: 3.4 }, { x: 312, y: 174, ph: 5.1 }
+  { x: 8, y: 174, ph: 0.2 }, { x: 106, y: 174, ph: 1.1 },
+  { x: 203, y: 174, ph: 1.9 }, { x: 309, y: 174, ph: 3.4 },
+  { x: 406, y: 174, ph: 4.3 }, { x: 504, y: 174, ph: 5.1 }
 ];
 
 export function drawAtmosphere5(){
-  const vg = ctx.createRadialGradient(W * S * .5, H5 * S * .46, H5 * S * .36, W * S * .5, H5 * S * .5, W * S * .74);
+  const vg = ctx.createRadialGradient(W5 * S * .5, H5 * S * .46, H5 * S * .38, W5 * S * .5, H5 * S * .5, W5 * S * .68);
   vg.addColorStop(0, 'rgba(0,0,0,0)');
   vg.addColorStop(1, 'rgba(4,6,12,.34)');
-  ctx.fillStyle = vg; ctx.fillRect(0, 0, W * S, H5 * S);
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W5 * S, H5 * S);
   ctx.fillStyle = 'rgba(0,0,0,.036)';
-  for (let y = 0; y < H5 * S; y += 2) ctx.fillRect(0, y, W * S, 1);
+  for (let y = 0; y < H5 * S; y += 2) ctx.fillRect(0, y, W5 * S, 1);
 }
 
 export function d5Render(){
@@ -35,7 +36,7 @@ export function d5Render(){
   const psyche = !!D5_WAVES[D5.wave].psyche;
   const art = getArt(psyche ? 'l5Psyche' : 'l5Crypt');
   if (art){
-    ctx.drawImage(art, 0, 0, W * S, H5 * S);
+    ctx.drawImage(art, 0, 0, W5 * S, H5 * S);
     if (psyche) drawPsycheBg5(true);
   } else if (psyche){
     drawPsycheBg5(false);
@@ -43,20 +44,20 @@ export function d5Render(){
     ctx.drawImage(bg5C, 0, 0);
   }
 
-  // Faisceau de clair de lune filtrant par le vitrail central
+  // Faisceau de clair de lune filtrant par le vitrail central (cx = 256)
   ctx.save();
-  const mg = ctx.createLinearGradient(160 * S, 80 * S, 160 * S, 276 * S);
+  const mg = ctx.createLinearGradient(256 * S, 80 * S, 256 * S, 276 * S);
   mg.addColorStop(0, psyche ? 'rgba(210,130,255,.16)' : 'rgba(130,176,245,.15)');
   mg.addColorStop(.55, psyche ? 'rgba(120,220,255,.06)' : 'rgba(110,158,230,.05)');
   mg.addColorStop(1, 'rgba(100,145,220,0)');
   ctx.fillStyle = mg;
   ctx.beginPath();
-  ctx.moveTo(146 * S, 86 * S); ctx.lineTo(174 * S, 86 * S);
-  ctx.lineTo(222 * S, 276 * S); ctx.lineTo(98 * S, 276 * S);
+  ctx.moveTo(242 * S, 86 * S); ctx.lineTo(270 * S, 86 * S);
+  ctx.lineTo(318 * S, 276 * S); ctx.lineTo(194 * S, 276 * S);
   ctx.closePath(); ctx.fill();
   ctx.restore();
 
-  // Torches murales gothiques 2× HD animées + halos chauds vacillants
+  // 6 torches murales gothiques 2× HD animées sur les piliers
   const torches = art ? HD_TORCHES : D5_TORCHES;
   for (const tc of torches){
     const fl = RM ? .5 : (Math.sin(G.clk * 9.5 + tc.ph) * .5 + Math.sin(G.clk * 16.3 + tc.ph * 2) * .5);
@@ -90,9 +91,9 @@ export function d5Render(){
     }
   }
 
-  // Poussières flottantes & brume rampante
-  for (let i = 0; i < 28; i++){
-    const px = ((i * 47 + G.clk * 7) % W), py = 18 + ((i * 31 + Math.sin(G.clk + i) * 4) % 248);
+  // Poussières flottantes & brume rampante sur toute la largeur W5
+  for (let i = 0; i < 40; i++){
+    const px = ((i * 53 + G.clk * 8) % W5), py = 18 + ((i * 31 + Math.sin(G.clk + i) * 4) % 248);
     const warm = torches.some(tc => Math.abs(tc.x - px) < 30 && Math.abs(tc.y - py) < 30);
     R2(ctx, warm ? 'rgba(255,226,146,.42)' : 'rgba(176,214,242,.20)', px, py, 0.8, 0.8);
   }
@@ -101,25 +102,22 @@ export function d5Render(){
     mg2.addColorStop(0, 'rgba(140,185,205,0)');
     mg2.addColorStop(.55, 'rgba(135,180,198,.09)');
     mg2.addColorStop(1, 'rgba(120,165,185,.02)');
-    ctx.fillStyle = mg2; ctx.fillRect(0, 266 * S, W * S, 14 * S);
-    for (let mx = -80; mx < W + 80; mx += 80){
+    ctx.fillStyle = mg2; ctx.fillRect(0, 266 * S, W5 * S, 14 * S);
+    for (let mx = -80; mx < W5 + 80; mx += 80){
       R(ctx, 'rgba(165,205,225,.05)', mx + mOff, 272, 48, 4);
       R(ctx, 'rgba(135,185,185,.045)', mx - mOff * .7 + 26, 275, 54, 3);
     }
   }
 
-  // Les 5 livres patrimoniaux sur l'autel gothique
   for (const b of D5.books) drawBook5(b);
 
-  // Ondes HEPA ultrasoniques
   for (const w of D5.waves){
-    d5Glow(w.x, w.y, Math.min(44, w.hw), 'rgba(140,224,255,.28)', 'rgba(100,190,235,.08)');
+    d5Glow(w.x, w.y, Math.min(54, w.hw), 'rgba(140,224,255,.28)', 'rgba(100,190,235,.08)');
     R2(ctx, 'rgba(130,218,248,.34)', w.x - w.hw, w.y - 4, w.hw * 2, 8);
     R2(ctx, '#a6dcf0', w.x - w.hw, w.y - 2, w.hw * 2, 3);
     R2(ctx, '#ffffff', w.x - w.hw + 4, w.y - 2, w.hw * 2 - 8, 1);
   }
 
-  // Jets de spray antifongique 2× HD
   for (const s of D5.sprays){
     d5Glow(s.x, s.y, 7, 'rgba(92,250,204,.40)', 'rgba(56,195,155,.10)');
     R2(ctx, '#1b6e58', s.x - 1.5, s.y - 3.5, 3, 7.5);
@@ -128,7 +126,6 @@ export function d5Render(){
     R2(ctx, '#ffffff', s.x - 0.5, s.y - 4, 1, 2);
   }
 
-  // Capsules bonus 2× HD
   for (const c of D5.caps){
     const bg = c.kind === 'laser' ? '#d82b78' : c.kind === 'bomb' ? '#d97316' : c.kind === 'hepa' ? '#3d6fb6' : '#2ea67a';
     const g1 = c.kind === 'laser' ? 'rgba(255,95,185,.42)' : c.kind === 'bomb' ? 'rgba(255,175,65,.42)' : c.kind === 'hepa' ? 'rgba(110,185,255,.40)' : 'rgba(90,245,190,.40)';
@@ -140,13 +137,12 @@ export function d5Render(){
     T(ctx, ch, c.x, c.y + .4, 4.5, '#fffdf5', 'center', null, '700');
   }
 
-  // Faisceaux Laser & Ondes de choc Bombe
   for (const l of D5.laserFx){
     const a = 1 - l.t / l.dur, ly0 = D5_PLAYER_Y - 32;
     R(ctx, `rgba(255,95,185,${(a * .58).toFixed(2)})`, l.x - 4, l.y, 8, ly0 - l.y);
     R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, l.x - 1, l.y, 2, ly0 - l.y);
-    R(ctx, `rgba(255,80,175,${(a * .68).toFixed(2)})`, 0, l.y - 6, W, 12);
-    R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, 0, l.y - 2, W, 4);
+    R(ctx, `rgba(255,80,175,${(a * .68).toFixed(2)})`, 0, l.y - 6, W5, 12);
+    R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, 0, l.y - 2, W5, 4);
   }
   for (const b of D5.bombFx){
     const p = b.t / b.dur, r = p * b.maxR, a = 1 - p;
@@ -161,7 +157,6 @@ export function d5Render(){
     ctx.restore();
   }
 
-  // Spores toxiques bioluminescentes 2× HD
   for (const sp of D5.spores){
     d5Glow(sp.x, sp.y, 7, 'rgba(182,255,94,.42)', 'rgba(120,210,60,.08)');
     R2(ctx, '#121a14', sp.x - 2, sp.y - 2, 4.5, 4.5);
@@ -179,7 +174,7 @@ export function d5Render(){
   if (boss) drawBossBar5(boss);
   if (D5.bannerT > 0){
     const a = clamp(D5.bannerT, 0, 1);
-    T(ctx, D5_WAVES[D5.wave].title, 160, 148, 6, `rgba(255,244,210,${a.toFixed(2)})`, 'center', P.ink, '700');
+    T(ctx, D5_WAVES[D5.wave].title, W5 / 2, 148, 6.4, `rgba(255,244,210,${a.toFixed(2)})`, 'center', P.ink, '700');
   }
   sqRenderOverlay();
   drawFloats();

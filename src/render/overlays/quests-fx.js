@@ -1,4 +1,4 @@
-import { H, H1, H4, W, Y1_OFF } from '../../data/level1-config.js';
+import { H, H1, H4, H5, W, W5, Y1_OFF } from '../../data/level1-config.js';
 import { P } from '../../data/palette.js';
 import { coolBeatHz } from '../../engine/jukebox.js';
 import { LEVEL, S } from '../../engine/runtime.js';
@@ -113,7 +113,7 @@ export function sqRenderOverlay(){
   }
   // Flash vert occulte du Necronomicon
   if (SQ.necroFlash > 0){
-    R(ctx, `rgba(92,230,112,${(SQ.necroFlash * .45).toFixed(2)})`, 0, LEVEL === 1 ? -Y1_OFF : 0, W, LEVEL === 1 ? H1 : LEVEL === 4 ? H4 : H);
+    R(ctx, `rgba(92,230,112,${(SQ.necroFlash * .45).toFixed(2)})`, 0, LEVEL === 1 ? -Y1_OFF : 0, LEVEL === 5 ? W5 : W, LEVEL === 5 ? H5 : LEVEL === 1 ? H1 : LEVEL === 4 ? H4 : H);
   }
   // Notes de musique (Juke-box Aura de Cool Attitude)
   for (const n of SQ.notes){

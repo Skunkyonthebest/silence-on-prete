@@ -1,4 +1,4 @@
-import { H, H1, H4, W, Y1_OFF } from '../data/level1-config.js';
+import { H, H1, H4, H5, W, W5, Y1_OFF } from '../data/level1-config.js';
 import { SFX, sqSfxPower, sqSfxUfo } from './audio.js';
 import { isNightMode } from './jukebox.js';
 import { sqHas, sqProgress, sqSpawnAsh, sqSpawnNote, sqSyncUI } from './quests.js';
@@ -94,8 +94,9 @@ export function sqTryClickCanvas(e){
   if (G.state !== 'play' || LEVEL === 3) return false;
   const r = cv.getBoundingClientRect();
   if (!r.width || !r.height) return false;
-  const curH = LEVEL === 4 ? H4 : LEVEL === 1 ? H1 : H;
-  const x = (e.clientX - r.left) / r.width * W;
+  const curW = LEVEL === 5 ? W5 : W;
+  const curH = LEVEL === 5 ? H5 : LEVEL === 4 ? H4 : LEVEL === 1 ? H1 : H;
+  const x = (e.clientX - r.left) / r.width * curW;
   const y = (e.clientY - r.top) / r.height * curH - (LEVEL === 1 ? Y1_OFF : 0);
   const pad = (e.pointerType === 'touch' || window.innerWidth <= 700) ? 22 : 14;
   // 0. Le Corbeau d'Edgar Poe cliquable aux Niveaux 1 & 2 (sur son perchoir ou sur l'épaule en Dark Library)

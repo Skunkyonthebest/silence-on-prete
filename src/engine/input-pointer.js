@@ -41,6 +41,13 @@ export function initPointerInput() {
   $('btnPlay4').addEventListener('click', toBrief4);
   $('btnPlay5').addEventListener('click', toBrief5);
   $('btnPlay6').addEventListener('click', toBrief6);
+  document.querySelectorAll('#ovTitle .levels .lvl').forEach(li => {
+    li.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
+      const btn = li.querySelector('.btn.primary');
+      if (btn) btn.click();
+    });
+  });
   $('btnNext').addEventListener('click', () => { if (LEVEL === 1) toBrief2(); else if (LEVEL === 2) toBrief3(); else if (LEVEL === 3) toBrief4(); else if (LEVEL === 4) toBrief5(); else toBrief6(); });
   $('btnBack3').addEventListener('click', () => toTitle());
   $('btnGo3').addEventListener('click', start3);

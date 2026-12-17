@@ -191,4 +191,5 @@ body.night-mode{
 .page.night-mode .welcome-msg{color:#e6dbf0}
 .page.night-mode .welcome-msg b{color:#f4d694}
 .page.night-mode .welcome-sub{color:#c5b8dc}
+.page.night-mode .lvl:not(.locked):hover{background:#2d1d3a}
 

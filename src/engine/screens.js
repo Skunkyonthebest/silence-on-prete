@@ -38,10 +38,23 @@ export function show(id){
   OVERLAYS.forEach(o => { $(o).hidden = o !== id; });
   if (id){ const btn = $(id).querySelector('.btn.primary'); if (btn) setTimeout(() => { try { btn.focus({ preventScroll: true }); } catch (e) {} }, 30); }
 }
+const LEVEL_NAMES = ['', 'Niveau 1 · L’accueil', 'Niveau 2 · L’espace jeunesse', 'Niveau 3 · Le 8e sous-sol', 'Niveau 4 · La réunion', 'Niveau 5 · Le dépoussiérage', 'Niveau 6 · La promotion'];
+export function getResumeLevel(){
+  for (let i = 1; i <= 6; i++){
+    const best = store.get('sop.n' + i);
+    if (!best || !best.stars) return i;
+  }
+  return 1;
+}
 export function refreshBest(){
   for (const [key, id] of [['sop.n1', 'bestStars'], ['sop.n2', 'bestStars2'], ['sop.n3', 'bestStars3'], ['sop.n4', 'bestStars4'], ['sop.n5', 'bestStars5'], ['sop.n6', 'bestStars6']]){
     const best = store.get(key) || { stars: 0, score: 0 };
     $(id).innerHTML = starsHTML(best.stars || 0) + (best.score ? `<span class="best">record ${best.score.toLocaleString('fr-FR')}</span>` : '');
+  }
+  const targetLv = getResumeLevel(), wSub = $('welcomeSub');
+  if (wSub){
+    const hasProgress = [1, 2, 3, 4, 5, 6].some(i => (store.get('sop.n' + i) || {}).stars > 0);
+    wSub.textContent = fr(hasProgress && targetLv > 1 ? `Reprendre au ${LEVEL_NAMES[targetLv]}` : LEVEL_NAMES[targetLv]);
   }
   syncMedalsFromProgress();
   const info = getAuraInfo(), maxLv = getMaxAuraUnlocked(), box = $('titleAura');

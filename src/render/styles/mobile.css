@@ -152,6 +152,12 @@
   .eyebrow{font-size:10px; margin-bottom:1px}
   .cote{top:max(10px, env(safe-area-inset-top)); right:12px; font-size:12px; padding:1px 5px}
   .title-hero{flex:0 0 auto; aspect-ratio:16 / 9; min-height:150px; max-height:210px; margin:0 0 8px}
+  .welcome-box{margin:0 0 8px; padding:8px 10px 9px}
+  .welcome-msg{font-size:12.5px; line-height:1.32; gap:7px}
+  .welcome-ico{font-size:18px}
+  .welcome-cta{margin-top:8px; gap:3px}
+  .welcome-btn{width:100%; font-size:15px; padding:7px 12px}
+  .welcome-sub{font-size:11px}
   .defi{padding:6px 8px; margin:0 0 8px; font-size:12.5px}
   .levels{flex:1 1 auto; gap:6px; justify-content:space-evenly}
   .lvl{grid-template-columns:28px minmax(0,1fr) auto; gap:4px 8px; padding:7px 8px; margin:0}

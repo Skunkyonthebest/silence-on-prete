@@ -6,7 +6,7 @@ import { kPick, kThrow } from './collisions-l2.js';
 import { sqTryClickCanvas } from './quests-world.js';
 import { sqProgress, sqSpawnAsh } from './quests.js';
 import { LEVEL } from './runtime.js';
-import { setLevel, show, toTitle } from './screens.js';
+import { getResumeLevel, setLevel, show, toTitle } from './screens.js';
 import { fireNecroPower } from './superpowers-necro.js';
 import { $, pick } from './utils.js';
 import { float, necroWake } from '../entities/level1-effects.js';
@@ -25,11 +25,17 @@ import { D5_IN, G, K, M, P3, P6, Q, SQ } from '../entities/state.js';
 import { cv } from '../render/canvas.js';
 
 export function initPointerInput() {
+  const toBrief1 = () => { audio(); setLevel(1); G.state = 'brief'; show('ovBrief'); };
   const toBrief2 = () => { audio(); setLevel(2); kReset(); G.state = 'brief'; show('ovBrief2'); };
   const toBrief3 = () => { audio(); setLevel(3); qReset(); G.state = 'brief'; show('ovBrief3'); };
   const toBrief4 = () => { audio(); setLevel(4); mReset(); G.state = 'brief'; show('ovBrief4'); };
   const toBrief5 = () => { audio(); setLevel(5); d5Reset(); G.state = 'brief'; show('ovBrief5'); };
   const toBrief6 = () => { audio(); setLevel(6); p6Reset(); G.state = 'brief'; show('ovBrief6'); };
+  const enterBtn = $('btnEnterLib');
+  if (enterBtn) enterBtn.addEventListener('click', () => {
+    const go = [null, toBrief1, toBrief2, toBrief3, toBrief4, toBrief5, toBrief6][getResumeLevel()] || toBrief1;
+    go();
+  });
   $('btnPlay2').addEventListener('click', toBrief2);
   $('btnPlay3').addEventListener('click', toBrief3);
   $('btnPlay4').addEventListener('click', toBrief4);

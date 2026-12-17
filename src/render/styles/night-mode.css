@@ -187,5 +187,8 @@ body.night-mode{
 .page.night-mode .k2tools .act.ready b,
 .page.night-mode .k2tools .act.ready small{color:#23140e}
 .page.night-mode .k2hint{color:#d8c8ec}
-
+.page.night-mode .welcome-box{background:linear-gradient(180deg, #271734 0%, #170d20 100%); border-color:#7d1b3e; box-shadow:0 0 0 2px #09060c, inset 0 0 0 2px rgba(207,168,106,.28)}
+.page.night-mode .welcome-msg{color:#e6dbf0}
+.page.night-mode .welcome-msg b{color:#f4d694}
+.page.night-mode .welcome-sub{color:#c5b8dc}
 

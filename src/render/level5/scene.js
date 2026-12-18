@@ -111,25 +111,26 @@ export function d5Render(){
 
   for (const b of D5.books) drawBook5(b);
 
-  for (const w of D5.waves){
-    d5Glow(w.x, w.y, Math.min(54, w.hw), 'rgba(140,224,255,.28)', 'rgba(100,190,235,.08)');
-    R2(ctx, 'rgba(130,218,248,.34)', w.x - w.hw, w.y - 4, w.hw * 2, 8);
-    R2(ctx, '#a6dcf0', w.x - w.hw, w.y - 2, w.hw * 2, 3);
-    R2(ctx, '#ffffff', w.x - w.hw + 4, w.y - 2, w.hw * 2 - 8, 1);
-  }
-
   for (const s of D5.sprays){
-    d5Glow(s.x, s.y, 7, 'rgba(92,250,204,.40)', 'rgba(56,195,155,.10)');
-    R2(ctx, '#1b6e58', s.x - 1.5, s.y - 3.5, 3, 7.5);
-    R2(ctx, '#36c8a0', s.x - 1, s.y - 3, 2, 6.5);
-    R2(ctx, '#dcfff4', s.x - 0.5, s.y - 4, 1, 5.5);
-    R2(ctx, '#ffffff', s.x - 0.5, s.y - 4, 1, 2);
+    if (s.kind === 'bomb'){
+      d5Glow(s.x, s.y, 10, 'rgba(255,168,54,.50)', 'rgba(255,96,24,.12)');
+      R2(ctx, '#26120c', s.x - 3, s.y - 3.5, 6, 7);
+      R2(ctx, '#e06b14', s.x - 2.2, s.y - 2.6, 4.4, 5.2);
+      R2(ctx, '#ffd86b', s.x - 1.2, s.y - 2, 2.4, 2.4);
+      R2(ctx, '#ffffff', s.x - 0.6, s.y - 1.6, 1.2, 1.2);
+    } else {
+      d5Glow(s.x, s.y, 7, 'rgba(92,250,204,.40)', 'rgba(56,195,155,.10)');
+      R2(ctx, '#1b6e58', s.x - 1.5, s.y - 3.5, 3, 7.5);
+      R2(ctx, '#36c8a0', s.x - 1, s.y - 3, 2, 6.5);
+      R2(ctx, '#dcfff4', s.x - 0.5, s.y - 4, 1, 5.5);
+      R2(ctx, '#ffffff', s.x - 0.5, s.y - 4, 1, 2);
+    }
   }
 
   for (const c of D5.caps){
-    const bg = c.kind === 'laser' ? '#d82b78' : c.kind === 'bomb' ? '#d97316' : c.kind === 'hepa' ? '#3d6fb6' : '#2ea67a';
-    const g1 = c.kind === 'laser' ? 'rgba(255,95,185,.42)' : c.kind === 'bomb' ? 'rgba(255,175,65,.42)' : c.kind === 'hepa' ? 'rgba(110,185,255,.40)' : 'rgba(90,245,190,.40)';
-    const ch = c.kind === 'laser' ? 'L' : c.kind === 'bomb' ? 'B' : c.kind === 'hepa' ? 'H' : '2';
+    const bg = c.kind === 'laser' ? '#d82b78' : c.kind === 'bomb' ? '#d97316' : '#2ea67a';
+    const g1 = c.kind === 'laser' ? 'rgba(255,95,185,.42)' : c.kind === 'bomb' ? 'rgba(255,175,65,.42)' : 'rgba(90,245,190,.40)';
+    const ch = c.kind === 'laser' ? 'L' : c.kind === 'bomb' ? 'B' : '2';
     d5Glow(c.x, c.y, 11, g1, 'rgba(0,0,0,0)');
     R2(ctx, P.ink, c.x - 5, c.y - 5, 10, 10);
     R2(ctx, bg, c.x - 4.2, c.y - 4.2, 8.4, 8.4);
@@ -138,11 +139,10 @@ export function d5Render(){
   }
 
   for (const l of D5.laserFx){
-    const a = 1 - l.t / l.dur, ly0 = D5_PLAYER_Y - 32;
-    R(ctx, `rgba(255,95,185,${(a * .58).toFixed(2)})`, l.x - 4, l.y, 8, ly0 - l.y);
-    R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, l.x - 1, l.y, 2, ly0 - l.y);
-    R(ctx, `rgba(255,80,175,${(a * .68).toFixed(2)})`, 0, l.y - 6, W5, 12);
-    R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, 0, l.y - 2, W5, 4);
+    const a = 1 - l.t / l.dur, h = Math.max(2, l.yBot - l.yTop);
+    R(ctx, `rgba(255,70,168,${(a * .32).toFixed(2)})`, l.x - 10, l.yTop, 20, h);
+    R(ctx, `rgba(255,95,185,${(a * .72).toFixed(2)})`, l.x - 5, l.yTop, 10, h);
+    R(ctx, `rgba(255,245,252,${a.toFixed(2)})`, l.x - 2, l.yTop, 4, h);
   }
   for (const b of D5.bombFx){
     const p = b.t / b.dur, r = p * b.maxR, a = 1 - p;

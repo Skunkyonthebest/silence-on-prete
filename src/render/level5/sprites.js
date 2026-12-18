@@ -78,12 +78,15 @@ export function drawCosmoLibrarian(x, y){
   drawAuraPixels(X, Y - 6, getAuraInfo().level, true);
   R2(ctx, 'rgba(4,5,9,.68)', X - 7.5, Y + 2, 15, 2.2);
 
-  // Sac dorsal HEPA / oxygène 2× HD
+  // Sac dorsal d'oxygène / bonus actif 2× HD
+  const w = D5.weapon || 'single';
+  const tankCol = w === 'laser' ? '#b82568' : w === 'bomb' ? '#c26312' : w === 'double' ? '#24c0a2' : '#2c5c52';
+  const tankHi = w === 'laser' ? '#ff9ad0' : w === 'bomb' ? '#ffd36a' : w === 'double' ? '#98ffe8' : '#58ae9a';
   R2(ctx, ink, X - 10.5, Y - 11.5, 21, 12);
-  R2(ctx, D5.doubleT > 0 ? '#24c0a2' : '#2c5c52', X - 9.5, Y - 10.5, 4.5, 10);
-  R2(ctx, D5.doubleT > 0 ? '#24c0a2' : '#2c5c52', X + 5, Y - 10.5, 4.5, 10);
-  R2(ctx, D5.doubleT > 0 ? '#98ffe8' : '#58ae9a', X - 8.5, Y - 9.5, 1.2, 8);
-  R2(ctx, D5.doubleT > 0 ? '#98ffe8' : '#58ae9a', X + 6, Y - 9.5, 1.2, 8);
+  R2(ctx, tankCol, X - 9.5, Y - 10.5, 4.5, 10);
+  R2(ctx, tankCol, X + 5, Y - 10.5, 4.5, 10);
+  R2(ctx, tankHi, X - 8.5, Y - 9.5, 1.2, 8);
+  R2(ctx, tankHi, X + 6, Y - 9.5, 1.2, 8);
   R2(ctx, '#ffd36a', X - 8.5, Y - 3, 2.2, 1); R2(ctx, '#ffd36a', X + 6, Y - 3, 2.2, 1);
 
   // Combinaison stérile 2× HD
@@ -147,14 +150,13 @@ export function drawCosmoLibrarian(x, y){
   R2(ctx, ink, X - 3.2, Y - 31.2 + r, 6.4, 4.2); R2(ctx, '#255c4a', X - 2.2, Y - 30.2 + r, 4.4, 3);
   R2(ctx, '#58c8a2', X - 2, Y - 30.2 + r, 1.2, 2);
   R2(ctx, '#e6faff', X - 3, Y - 28, 1.2, 1); R2(ctx, '#e6faff', X + 1.8, Y - 28, 1.2, 1);
-  const nextB = D5.bonusQueue && D5.bonusQueue[0];
-  const tipCol = nextB === 'laser' ? '#ff4fa3' : nextB === 'bomb' ? '#ff9d2e' : '#f0c052';
-  if (nextB){
-    d5Glow(X, Y - 31 + r, 9, nextB === 'laser' ? 'rgba(255,88,176,.48)' : 'rgba(255,168,54,.48)', 'rgba(0,0,0,0)');
-    R2(ctx, nextB === 'laser' ? '#ffd6ec' : '#ffecb8', X - 2, Y - 33.2 + r, 4, 1.2);
+  const tipCol = w === 'laser' ? '#ff4fa3' : w === 'bomb' ? '#ff9d2e' : w === 'double' ? '#68f8d0' : '#f0c052';
+  if (w === 'laser' || w === 'bomb'){
+    d5Glow(X, Y - 31 + r, 9, w === 'laser' ? 'rgba(255,88,176,.48)' : 'rgba(255,168,54,.48)', 'rgba(0,0,0,0)');
+    R2(ctx, w === 'laser' ? '#ffd6ec' : '#ffecb8', X - 2, Y - 33.2 + r, 4, 1.2);
   } else d5Glow(X, Y - 30 + r, 6, 'rgba(170,242,255,.22)', 'rgba(0,0,0,0)');
   R2(ctx, tipCol, X - 1, Y - 32.5 + r, 2, 3.2);
-  if (D5.doubleT > 0){
+  if (w === 'double'){
     d5Glow(X - 8, Y - 24 + r, 6, 'rgba(94,242,200,.26)', 'rgba(0,0,0,0)');
     d5Glow(X + 8, Y - 24 + r, 6, 'rgba(94,242,200,.26)', 'rgba(0,0,0,0)');
     R2(ctx, ink, X - 10, Y - 26 + r, 4, 5); R2(ctx, ink, X + 6, Y - 26 + r, 4, 5);

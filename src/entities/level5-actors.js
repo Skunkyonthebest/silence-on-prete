@@ -1,5 +1,5 @@
 import { W5 } from '../data/level1-config.js';
-import { D5_BOOK_Y, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
+import { D5_BONUS_KINDS, D5_BOOK_Y, D5_DROP, D5_PLAYER_Y, D5_WEAPONS } from '../data/level5-config.js';
 import { P } from '../data/palette.js';
 import { SFX } from '../engine/audio.js';
 import { getAuraInfo } from '../engine/aura.js';
@@ -12,60 +12,97 @@ import { d5Burst } from './level5-waves.js';
 import { D5, D5_IN, G } from './state.js';
 import { cv } from '../render/canvas.js';
 
+export function d5ActiveWeapon(){
+  const w = D5.weapon || 'single';
+  return w === 'single' && sqActive('necro') ? 'double' : w;
+}
+export function d5PickBonus(){
+  const others = D5_BONUS_KINDS.filter(k => k !== D5.weapon);
+  return others.length && rnd() < .82 ? pick(others) : pick(D5_BONUS_KINDS);
+}
 export function d5Shoot(){
   if (LEVEL !== 5 || G.state !== 'play' || D5.fireCd > 0) return;
-  const aura = getAuraInfo().level;
-  const aliveTargets = D5.enemies.filter(e => !e.dead && e.y >= 6);
-  if (D5.bonusQueue.length && aliveTargets.length){
-    const bonus = D5.bonusQueue.shift();
-    D5.fireCd = .26;
+  const w = d5ActiveWeapon();
+  const auraMul = getAuraInfo().level >= 2 ? .82 : 1;
+  D5.fireCd = (D5_WEAPONS[w]?.cd || .21) * auraMul;
+  const sy = D5_PLAYER_Y - 30;
+  if (w === 'laser'){
     D5.recoil = .14;
     D5.shots++;
-    if (bonus === 'laser') d5FireLaser(aliveTargets);
-    else d5FireBomb(aliveTargets);
+    d5FireLaser();
     return;
   }
-  const dbl = D5.doubleT > 0 || sqActive('necro');
-  D5.fireCd = (dbl ? .17 : .21) * (aura >= 2 ? .82 : 1);
+  if (w === 'bomb'){
+    D5.recoil = .12;
+    D5.shots++;
+    SFX.spray();
+    D5.sprays.push({ x: D5.x, y: sy, vy: -190, w: 5, h: 7, kind: 'bomb' });
+    d5Burst(D5.x, sy, '#ffb84d', 3);
+    return;
+  }
   D5.recoil = .1;
   SFX.spray();
-  const sy = D5_PLAYER_Y - 30;
-  if (dbl){
-    D5.sprays.push({ x: D5.x - 8, y: sy + 4, vy: -215, w: 3, h: 7 }, { x: D5.x + 8, y: sy + 4, vy: -215, w: 3, h: 7 });
+  if (w === 'double'){
+    D5.sprays.push({ x: D5.x - 8, y: sy + 4, vy: -215, w: 3, h: 7, kind: 'spray' }, { x: D5.x + 8, y: sy + 4, vy: -215, w: 3, h: 7, kind: 'spray' });
     D5.shots += 2;
   } else {
-    D5.sprays.push({ x: D5.x, y: sy, vy: -215, w: 3, h: 7 });
+    D5.sprays.push({ x: D5.x, y: sy, vy: -215, w: 3, h: 7, kind: 'spray' });
     D5.shots++;
   }
   d5Burst(D5.x, sy, '#a9f3e2', 3);
 }
-export function d5Hepa(){
-  if (LEVEL !== 5 || G.state !== 'play') return;
-  if (D5.hepa <= 0 || D5.hepaCd > 0) return;
-  D5.hepa--;
-  D5.hepaCd = 1.6;
-  D5.hepaUsed++;
-  D5.waves.push({ x: D5.x, y: D5_PLAYER_Y - 28, vy: -185, hw: 74 + getAuraInfo().level * 12 });
-  D5.shake = RM ? 0 : .18;
-  SFX.hepa();
-  float('Souffleur HEPA !', D5.x, D5_PLAYER_Y - 32, '#9fd3e6', 5);
-}
-export function d5FireLaser(alive){
+export function d5FireLaser(){
   D5.laserUsed++;
-  D5.hits++;
-  const aimed = alive.filter(e => Math.abs(e.x - D5.x) <= 22).sort((a, b) => b.y - a.y)[0];
-  const target = aimed || alive.reduce((best, e) => (!best || e.y > best.y ? e : best), null);
-  const rowY = clamp(target.y, 16, D5_BOOK_Y - 10);
-  D5.laserFx.push({ x: D5.x, y: rowY, t: 0, dur: .46 });
-  D5.shake = RM ? 0 : .22;
   SFX.laser();
+  const yBot = D5_PLAYER_Y - 30;
+  const blocked = D5.books.some(b => b.alive && Math.abs(D5.x - b.x) <= 14);
+  if (blocked){
+    D5.laserFx.push({ x: D5.x, yTop: D5_BOOK_Y + 8, yBot, t: 0, dur: .22 });
+    d5Burst(D5.x, D5_BOOK_Y + 8, '#ff78be', 4);
+    return;
+  }
+  const { hw, bossDmg } = D5_WEAPONS.laser;
+  D5.laserFx.push({ x: D5.x, yTop: 0, yBot, t: 0, dur: .34 });
+  D5.shake = RM ? 0 : .14;
   let hits = 0;
-  for (const e of alive){
-    if (Math.abs(e.y - rowY) <= 11){
+  for (const e of D5.enemies){
+    if (e.dead || e.y < 4) continue;
+    const er = e.kind === 'boss' ? 11 : 6;
+    if (Math.abs(e.x - D5.x) <= hw + er){
       hits++;
       if (e.kind === 'boss'){
-        e.hp -= 4; e.hitT = .25;
-        d5Burst(e.x, e.y, '#ff66b2', 10);
+        e.hp -= bossDmg; e.hitT = .22;
+        d5Burst(e.x, e.y, '#ff66b2', 8);
+        if (e.hp <= 0){ e.dead = true; d5KillEnemy(e, true); }
+      } else {
+        e.dead = true;
+        d5Burst(e.x, e.y, '#ff66b2', 6);
+        d5KillEnemy(e, true);
+      }
+    }
+  }
+  if (hits > 0) D5.hits++;
+  D5.enemies = D5.enemies.filter(e => !e.dead);
+  for (const sp of D5.spores){
+    if (Math.abs(sp.x - D5.x) <= hw && sp.y <= yBot){
+      sp.dead = true; d5Burst(sp.x, sp.y, '#ff85c2', 3);
+    }
+  }
+  D5.spores = D5.spores.filter(sp => !sp.dead);
+}
+export function d5ExplodeBomb(cx, cy, hitEnemy){
+  D5.bombUsed++;
+  D5.shake = RM ? 0 : .26;
+  D5.flash = .16;
+  SFX.bomb();
+  const { radius, bossDmg } = D5_WEAPONS.bomb;
+  D5.bombFx.push({ x: cx, y: cy, t: 0, dur: .42, maxR: radius });
+  for (const e of D5.enemies){
+    if (e.dead) continue;
+    if (e === hitEnemy || Math.hypot(e.x - cx, e.y - cy) <= radius){
+      d5Burst(e.x, e.y, '#ffb84d', 9);
+      if (e.kind === 'boss'){
+        e.hp -= bossDmg; e.hitT = .28;
         if (e.hp <= 0){ e.dead = true; d5KillEnemy(e, true); }
       } else {
         e.dead = true;
@@ -73,49 +110,12 @@ export function d5FireLaser(alive){
       }
     }
   }
-  D5.enemies = D5.enemies.filter(e => !e.dead);
   for (const sp of D5.spores){
-    if (Math.abs(sp.y - rowY) <= 12 || Math.abs(sp.x - D5.x) <= 7){
-      sp.dead = true; d5Burst(sp.x, sp.y, '#ff85c2', 3);
+    if (Math.hypot(sp.x - cx, sp.y - cy) <= radius){
+      sp.dead = true; d5Burst(sp.x, sp.y, '#ffd36a', 3);
     }
   }
   D5.spores = D5.spores.filter(sp => !sp.dead);
-  float(`TIR LASER (${hits}) !`, D5.x, Math.max(24, rowY - 10), '#ff78be', 5.2);
-  D5.hint = `Tir Laser déclenché : toute la ligne éliminée (${hits} champignon${hits > 1 ? 's' : ''}) !`;
-  D5.hintCls = 'tip';
-}
-export function d5FireBomb(alive){
-  D5.bombUsed++;
-  D5.hits++;
-  D5.shake = RM ? 0 : .34;
-  D5.flash = .25;
-  SFX.bomb();
-  const targets = [...alive]
-    .sort((a, b) => (b.mode === 'dive' ? 1 : 0) - (a.mode === 'dive' ? 1 : 0) || b.y - a.y)
-    .slice(0, 5);
-  const cx = targets.reduce((s, e) => s + e.x, 0) / targets.length;
-  const cy = targets.reduce((s, e) => s + e.y, 0) / targets.length;
-  D5.bombFx.push({ x: cx, y: cy, t: 0, dur: .5, maxR: 100 });
-  let hits = 0;
-  for (const e of targets){
-    hits++;
-    d5Burst(e.x, e.y, '#ffb84d', 10);
-    if (e.kind === 'boss'){
-      e.hp -= 5; e.hitT = .28;
-      if (e.hp <= 0){ e.dead = true; d5KillEnemy(e, true); }
-    } else {
-      e.dead = true;
-      d5KillEnemy(e, true);
-    }
-  }
-  D5.enemies = D5.enemies.filter(e => !e.dead);
-  for (const sp of D5.spores){
-    if (Math.hypot(sp.x - cx, sp.y - cy) <= 104){ sp.dead = true; d5Burst(sp.x, sp.y, '#ffd36a', 3); }
-  }
-  D5.spores = D5.spores.filter(sp => !sp.dead);
-  float(`BOMBE ×${hits} !`, clamp(cx, 54, W5 - 54), Math.max(24, cy - 10), '#ffb84d', 5.4);
-  D5.hint = `Bombe antifongique : ${hits} adversaire${hits > 1 ? 's' : ''} éliminé${hits > 1 ? 's' : ''} d’un coup !`;
-  D5.hintCls = 'tip';
 }
 export function d5HurtSuit(reason){
   if (D5.invT > 0) return;
@@ -149,7 +149,7 @@ export function d5HurtBook(book){
   D5.hint = book.name + ' a cédé sous les spores ! Vous pouvez continuer, protégez votre combinaison !';
   D5.hintCls = 'err';
 }
-export function d5KillEnemy(e, viaHepa){
+export function d5KillEnemy(e, viaSpecial){
   D5.cleared++;
   D5.streak++;
   if (D5.streak % 3 === 0){
@@ -164,16 +164,12 @@ export function d5KillEnemy(e, viaHepa){
   D5.score = Math.round(D5.rawScore);
   SFX.sporePop();
   d5Burst(e.x, e.y, colMap[e.kind] || '#8cff6a', e.kind === 'boss' ? 18 : 9);
-  float('+' + pts, e.x, e.y - 4, viaHepa ? '#9fd3e6' : '#ffd36a', 4.8);
+  float('+' + pts, e.x, e.y - 4, viaSpecial ? '#ffb8df' : '#ffd36a', 4.8);
   D5.waveKills++;
-  const spec = D5_WAVES[D5.wave];
-  const bonusKinds = ['laser', 'bomb', 'laser', 'bomb', 'double', 'hepa'];
-  const isSpecial = e.kind === 'amanita' || e.kind === 'psilocybe' || e.kind === 'lsd' || e.kind === 'mexican';
-  if (D5.waveCaps < 4 && (D5.waveKills === 2 || (spec.dropDouble && D5.waveCaps === 0 && isSpecial) || (!viaHepa && rnd() < .3))){
+  if (D5.waveCaps < D5_DROP.maxPerWave && (D5.waveKills === D5_DROP.guaranteedKill || rnd() < D5_DROP.chance)){
     D5.waveCaps++;
     D5.capDropped = true;
-    const kind = D5.waveKills === 2 ? (D5.wave % 2 === 0 ? 'laser' : 'bomb') : (spec.dropDouble && D5.waveCaps === 1) ? 'double' : pick(bonusKinds);
-    D5.caps.push({ x: clamp(e.x, 26, W5 - 26), y: e.y, vy: 46, kind });
+    D5.caps.push({ x: clamp(e.x, 26, W5 - 26), y: e.y, vy: 46, kind: d5PickBonus() });
   }
 }
 export function d5UpdatePtr(e){

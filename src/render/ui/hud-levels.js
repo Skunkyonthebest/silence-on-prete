@@ -1,7 +1,7 @@
 import { BOOKS, K_DAY, K_FREEZE, K_OPEN } from '../../data/level2-config.js';
 import { Q_LIVES, Q_STAMPS } from '../../data/level3-config.js';
 import { M4_ZONES, M_DAY, M_END, M_OPEN } from '../../data/level4-config.js';
-import { D5_BOOKS, D5_SUIT, D5_WAVES } from '../../data/level5-config.js';
+import { D5_BOOKS, D5_SUIT, D5_WAVES, D5_WEAPONS } from '../../data/level5-config.js';
 import { P6_LIVES, P6_ROUNDS } from '../../data/level6-config.js';
 import { updateAuraHud } from '../../engine/aura.js';
 import { isNightMode } from '../../engine/jukebox.js';
@@ -103,8 +103,9 @@ export function d5Hud(){
   const left = D5.enemies ? D5.enemies.length : 0;
   setT('d5Lbl', `Vague ${D5.wave + 1} / ${D5_WAVES.length} · ${left} champignon${left > 1 ? 's' : ''}`);
   setW('d5Bar', Math.round(((D5.wave + (left === 0 ? 1 : 0)) / D5_WAVES.length) * 100) + '%');
-  const nextB = D5.bonusQueue && D5.bonusQueue[0];
-  setT('d5State', alive + ' / 5 intacts' + (nextB === 'laser' ? ' · Prochain tir : LASER !' : nextB === 'bomb' ? ' · Prochain tir : BOMBE ×5 !' : D5.doubleT > 0 ? ' · Double-Jet !' : ''));
+  const w = D5.weapon || 'single';
+  const wLbl = (D5_WEAPONS[w] || D5_WEAPONS.single).label;
+  setT('d5State', alive + ' / 5 intacts · ' + wLbl);
   setT('d5Speech', fr(D5.speech || ''));
   const dh = $('d5Hint');
   if (HC.d5hint !== D5.hint || HC.d5hcls !== D5.hintCls){

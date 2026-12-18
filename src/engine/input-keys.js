@@ -20,7 +20,7 @@ import { qGo, qStamp, qWant } from '../entities/level3-actors.js';
 import { start3 } from '../entities/level3-loop.js';
 import { mMeow, mSelectColor } from '../entities/level4-coloring.js';
 import { start4 } from '../entities/level4-meeting.js';
-import { d5Hepa, d5Shoot } from '../entities/level5-actors.js';
+import { d5Shoot } from '../entities/level5-actors.js';
 import { start5 } from '../entities/level5-loop.js';
 import { d5ClearInput } from '../entities/level5-waves.js';
 import { p6PickSlot } from '../entities/level6-cups.js';
@@ -165,7 +165,6 @@ export function initKeyInput() {
         if (k === 'ArrowLeft' || k === 'q' || k === 'a'){ e.preventDefault(); D5_IN.left = true; }
         else if (k === 'ArrowRight' || k === 'd'){ e.preventDefault(); D5_IN.right = true; }
         else if (k === ' ' || k === 'ArrowUp' || k === 'z' || k === 'w'){ e.preventDefault(); audio(); D5_IN.fire = true; d5Shoot(); }
-        else if (k === 's' || k === 'Enter'){ e.preventDefault(); audio(); d5Hepa(); }
         else if (k === 'p' || k === 'Escape'){ e.preventDefault(); pause(); }
       } else if (G.state === 'pause' && (k === 'p' || k === 'Escape')){ e.preventDefault(); resume(); }
       return;

@@ -1,4 +1,4 @@
-import { D5_SUIT } from '../data/level5-config.js';
+import { D5_SUIT, D5_WEAPONS } from '../data/level5-config.js';
 import { SFX, audio } from '../engine/audio.js';
 import { notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
 import { LEVEL, setLast } from '../engine/runtime.js';
@@ -32,12 +32,13 @@ export function d5End(win, msg){
   $('endMsg').textContent = fr(win
     ? [
       '',
-      'Les manuscrits ont survécu à la tempête de spores ! Un passage d’aspirateur HEPA s’impose.',
+      'Les manuscrits ont survécu à la tempête de spores ! Un petit dépoussiérage de finition s’impose.',
       'Superbe réflexe stérile : les trésors patrimoniaux brillent comme au premier jour.',
       'Parfait ! Aucun champignon n’a effleuré Mulhouse en or ni les autres précieux ouvrages : vous êtes la gardienne absolue du patrimoine !'
     ][stars]
     : (msg || 'Les champignons ont eu raison des manuscrits… enfilez une nouvelle combinaison !'));
   const acc = D5.shots ? Math.round(clamp(D5.hits / D5.shots, 0, 1) * 100) : 0;
+  const wLbl = (D5_WEAPONS[D5.weapon] || D5_WEAPONS.single).label;
   const st = [
     ['Score', D5.score.toLocaleString('fr-FR') + (record && D5.score ? ' · record' : '')],
     ['Livres patrimoniaux intacts', booksAlive + ' / 5'],
@@ -45,7 +46,7 @@ export function d5End(win, msg){
     ['Champignons éliminés', D5.cleared],
     ['Précision du spray', acc + ' %'],
     ['Meilleur combo', '×' + D5.bestCombo.toFixed(1).replace('.', ',')],
-    ['Souffles HEPA utilisés', D5.hepaUsed],
+    ['Arme finale', wLbl],
     ['Intégrité combinaison', D5.suit + ' / ' + D5_SUIT]
   ];
   $('endStats').innerHTML = st.map(([k, v]) => `<div><dt>${fr(k)}</dt><dd>${fr(String(v))}</dd></div>`).join('');

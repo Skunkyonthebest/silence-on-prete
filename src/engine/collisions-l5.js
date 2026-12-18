@@ -1,11 +1,11 @@
 import { H5, W5 } from '../data/level1-config.js';
-import { D5_BOOK_Y, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
+import { D5_BOOK_Y, D5_DROP, D5_PLAYER_Y, D5_WAVES } from '../data/level5-config.js';
 import { SFX } from './audio.js';
 import { getAuraInfo } from './aura.js';
 import { coolBeatHz } from './jukebox.js';
 import { clamp, lerp, pick, rint, rnd } from './utils.js';
 import { float, updateFloats } from '../entities/level1-effects.js';
-import { d5HurtBook, d5HurtSuit, d5KillEnemy, d5Shoot } from '../entities/level5-actors.js';
+import { d5ExplodeBomb, d5HurtBook, d5HurtSuit, d5KillEnemy, d5PickBonus, d5Shoot } from '../entities/level5-actors.js';
 import { d5End } from '../entities/level5-loop.js';
 import { d5Burst, d5SpawnWave } from '../entities/level5-waves.js';
 import { COOL, D5, D5_IN, G } from '../entities/state.js';
@@ -14,7 +14,7 @@ import { d5Hud } from '../render/ui/hud-levels.js';
 export function d5Update(dt){
   G.clk += dt;
   if (G.state !== 'pause') updateFloats(dt);
-  for (const k of ['invT', 'fireCd', 'recoil', 'doubleT', 'hepaCd', 'shake', 'flash', 'bannerT']) if (D5[k] > 0) D5[k] = Math.max(0, D5[k] - dt);
+  for (const k of ['invT', 'fireCd', 'recoil', 'shake', 'flash', 'bannerT']) if (D5[k] > 0) D5[k] = Math.max(0, D5[k] - dt);
   for (const b of D5.books) if (b.hurtT > 0) b.hurtT = Math.max(0, b.hurtT - dt);
   D5.parts = D5.parts.filter(p => { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 45 * dt; return p.t < p.dur; });
   D5.laserFx = D5.laserFx.filter(l => { l.t += dt; return l.t < l.dur; });
@@ -38,41 +38,39 @@ export function d5Update(dt){
   }
   if (D5_IN.fire || D5_IN.ptrDown) d5Shoot();
 
-  // Sprays montants (bloqués par les ouvrages-abris sans les endommager)
+  // Sprays & bombes montants (bloqués par les ouvrages-abris sans les endommager)
   for (const s of D5.sprays){
     s.y += s.vy * dt;
     if (s.y <= D5_BOOK_Y + 8 && s.y >= D5_BOOK_Y - 8 && D5.books.some(b => b.alive && Math.abs(s.x - b.x) <= 14)){
-      s.dead = true; d5Burst(s.x, D5_BOOK_Y + 8, '#9ff7df', 2);
+      s.dead = true; d5Burst(s.x, D5_BOOK_Y + 8, s.kind === 'bomb' ? '#ffb84d' : '#9ff7df', 2);
     }
   }
   D5.sprays = D5.sprays.filter(s => s.y > -10 && !s.dead);
 
-  // Ondes HEPA montantes
-  for (const w of D5.waves) w.y += w.vy * dt;
-  D5.waves = D5.waves.filter(w => w.y > -14);
-
-  // Capsules bonus (Tir Laser / Bombe au prochain tir, Double-Jet, Souffleur HEPA)
+  // Capsules bonus persistantes (Double tir, Laser colonne, Bombe de zone)
   for (const c of D5.caps){
     c.y += c.vy * dt;
     if (Math.abs(c.x - D5.x) <= 13 && Math.abs(c.y - py) <= 14){
       c.dead = true;
       SFX.pickup();
-      if (c.kind === 'laser'){
-        D5.bonusQueue.push('laser');
-        float('Prochain tir : LASER !', D5.x, 108, '#ff78be', 5);
-        D5.hint = 'Bonus Tir Laser prêt : votre prochain tir éliminera toute une ligne !';
-      } else if (c.kind === 'bomb'){
-        D5.bonusQueue.push('bomb');
-        float('Prochain tir : BOMBE ×5 !', D5.x, 108, '#ffb84d', 5);
-        D5.hint = 'Bonus Bombe prêt : votre prochain tir éliminera 5 adversaires d’un coup !';
-      } else if (c.kind === 'hepa'){
-        D5.hepa = Math.min(5, D5.hepa + 1);
-        float('+1 Souffleur HEPA !', D5.x, 108, '#9fd3e6', 5);
-        D5.hint = 'Cartouche HEPA récupérée (+1 souffle · touche S) !';
+      if (c.kind === D5.weapon){
+        D5.rawScore += D5_DROP.sameBonusPts;
+        D5.score = Math.round(D5.rawScore);
+        float(`+${D5_DROP.sameBonusPts} Bonus maîtrisé !`, D5.x, 108, '#ffd36a', 5);
+        D5.hint = `Arme déjà active : +${D5_DROP.sameBonusPts} points de maîtrise !`;
       } else {
-        D5.doubleT = 9.0;
-        float('Double-Jet actif !', D5.x, 108, '#7dffb8', 5);
-        D5.hint = 'Double-Jet activé pendant 9 secondes : double flux antifongique !';
+        D5.weapon = c.kind;
+        D5.bonusesGot++;
+        if (c.kind === 'laser'){
+          float('LASER activé !', D5.x, 108, '#ff78be', 5);
+          D5.hint = 'Laser actif : détruit toute une colonne de champignons (sauf le boss) jusqu’au prochain bonus !';
+        } else if (c.kind === 'bomb'){
+          float('BOMBE activée !', D5.x, 108, '#ffb84d', 5);
+          D5.hint = 'Bombe active : détruit la cible et les champignons adjacents jusqu’au prochain bonus !';
+        } else {
+          float('DOUBLE TIR activé !', D5.x, 108, '#7dffb8', 5);
+          D5.hint = 'Double tir actif : deux jets antifongiques jusqu’au prochain bonus !';
+        }
       }
       D5.hintCls = 'tip';
     }
@@ -151,19 +149,15 @@ export function d5Update(dt){
     }
 
     const er = e.kind === 'boss' ? 11 : 6;
-    for (const w of D5.waves){
-      if (Math.abs(e.x - w.x) <= w.hw + er && Math.abs(e.y - w.y) <= 10 + er){
-        e.hp -= 2; e.hitT = .15;
-        if (e.hp <= 0){ e.dead = true; d5KillEnemy(e, true); break; }
-      }
-    }
-    if (e.dead) continue;
-
     for (const s of D5.sprays){
       if (s.dead) continue;
-      if (Math.abs(e.x - s.x) <= er + 3 && Math.abs(e.y - s.y) <= er + 5){
+      if (Math.abs(e.x - s.x) <= er + (s.kind === 'bomb' ? 5 : 3) && Math.abs(e.y - s.y) <= er + 5){
         s.dead = true;
         D5.hits++;
+        if (s.kind === 'bomb'){
+          d5ExplodeBomb(e.x, e.y, e);
+          break;
+        }
         e.hp--;
         e.hitT = .14;
         d5Burst(s.x, s.y, '#9ff7df', 4);
@@ -175,7 +169,7 @@ export function d5Update(dt){
           SFX.tap();
           if (e.kind === 'boss' && e.hp <= 6 && !D5.capDropped){
             D5.capDropped = true;
-            D5.caps.push({ x: clamp(e.x, 26, W5 - 26), y: e.y, vy: 46, kind: 'double' });
+            D5.caps.push({ x: clamp(e.x, 26, W5 - 26), y: e.y, vy: 46, kind: d5PickBonus() });
           }
         }
       }
@@ -201,17 +195,14 @@ export function d5Update(dt){
   }
   D5.enemies = D5.enemies.filter(e => !e.dead);
 
-  // Spores tombantes (interceptées par les ouvrages-abris, neutralisables au spray/HEPA)
+  // Spores tombantes (interceptées par les ouvrages-abris, neutralisables au spray)
   for (const sp of D5.spores){
     sp.x += sp.vx * dt;
     sp.y += sp.vy * dt;
-    for (const w of D5.waves){
-      if (Math.abs(sp.x - w.x) <= w.hw + 4 && Math.abs(sp.y - w.y) <= 10){ sp.dead = true; d5Burst(sp.x, sp.y, '#b6f78a', 3); break; }
-    }
-    if (sp.dead) continue;
     for (const s of D5.sprays){
       if (!s.dead && Math.abs(sp.x - s.x) <= 5 && Math.abs(sp.y - s.y) <= 6){
-        s.dead = true; sp.dead = true; D5.rawScore += 15; D5.score = Math.round(D5.rawScore);
+        if (s.kind !== 'bomb') s.dead = true;
+        sp.dead = true; D5.rawScore += 15; D5.score = Math.round(D5.rawScore);
         d5Burst(sp.x, sp.y, '#c9ff8a', 4);
         break;
       }

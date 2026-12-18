@@ -12,20 +12,18 @@ export function d5ClearInput(){
 }
 export function d5Reset(){
   d5ClearInput();
-  const aura = getAuraInfo().level;
   Object.assign(D5, {
     t: 0, wave: 0, waveT: 0, bannerT: 0, score: 0, rawScore: 0,
     combo: 1, bestCombo: 1, streak: 0,
     suit: D5_SUIT, invT: 0, x: W5 / 2, vx: 0, fireCd: 0, recoil: 0,
-    doubleT: 0, hepa: 2 + (aura >= 2 ? 1 : 0), hepaCd: 0, hepaUsed: 0,
-    bonusQueue: [], laserUsed: 0, bombUsed: 0,
+    weapon: 'single', bonusesGot: 0, laserUsed: 0, bombUsed: 0,
     cleared: 0, shots: 0, hits: 0, capDropped: false, waveCaps: 0, waveKills: 0,
     diveCd: 1.6, shake: 0, flash: 0, win: false,
     speech: D5_WAVES[0].msg,
     hint: 'Abritez-vous derrière les 5 ouvrages (3 coups chacun) et sortez entre eux pour tirer !',
     hintCls: 'tip',
     books: D5_BOOKS.map(b => ({ ...b, alive: true, hp: D5_BOOK_HP, maxHp: D5_BOOK_HP, hurtT: 0 })),
-    enemies: [], sprays: [], spores: [], caps: [], waves: [], laserFx: [], bombFx: [], parts: []
+    enemies: [], sprays: [], spores: [], caps: [], laserFx: [], bombFx: [], parts: []
   });
   G.floats = [];
   d5SpawnWave(0);

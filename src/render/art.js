@@ -10,7 +10,13 @@ export const ART_SRCS = {
   l5Crypt: 'assets/art/l5-crypt.jpg',
   l5Psyche: 'assets/art/l5-psyche.jpg',
   l6Day: 'assets/art/l6-day.jpg',
-  l6Night: 'assets/art/l6-night.jpg'
+  l6Night: 'assets/art/l6-night.jpg',
+  cs1: 'assets/art/cs-l1.jpg',
+  cs2: 'assets/art/cs-l2.jpg',
+  cs3: 'assets/art/cs-l3.jpg',
+  cs4: 'assets/art/cs-l4.jpg',
+  cs5: 'assets/art/cs-l5.jpg',
+  cs6: 'assets/art/cs-l6.jpg'
 };
 
 const artCache = {};

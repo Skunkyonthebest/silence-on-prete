@@ -101,7 +101,7 @@
 .cs-card .card-head .eyebrow{color:#e6c473}
 .cs-card .card-head h2{color:#fff7e2; margin-bottom:8px}
 .cs-stage{position:relative; width:100%; border:2px solid #09080f; box-shadow:0 0 0 2px rgba(224,176,74,.45); background:#09080f; overflow:hidden; cursor:pointer}
-.cs-stage canvas{display:block; width:100%; height:auto; aspect-ratio:16 / 9; image-rendering:pixelated; image-rendering:crisp-edges}
+.cs-stage canvas{display:block; width:100%; height:auto; aspect-ratio:16 / 9; image-rendering:auto}
 .cs-dialog{margin-top:10px; padding:10px 12px; background:rgba(24,20,34,.92); border:2px solid #09080f; box-shadow:inset 0 0 0 1px rgba(224,176,74,.35); min-height:76px; display:flex; flex-direction:column; gap:5px}
 .cs-dialog-top{display:flex; justify-content:space-between; align-items:center; gap:8px}
 .cs-speaker{font:700 12px/1.2 "Pixelify Sans", monospace; text-transform:uppercase; letter-spacing:.06em; color:#ffd36a; background:rgba(255,211,106,.14); padding:2px 7px; border-left:3px solid #ffd36a}

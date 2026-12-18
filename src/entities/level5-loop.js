@@ -1,6 +1,7 @@
 import { D5_SUIT, D5_WEAPONS } from '../data/level5-config.js';
 import { SFX, audio } from '../engine/audio.js';
 import { notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
+import { scheduleLevelEnd } from '../engine/cutscenes.js';
 import { LEVEL, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
 import { $, clamp, fr, store } from '../engine/utils.js';
@@ -58,5 +59,5 @@ export function d5End(win, msg){
   $('btnNext').hidden = !win;
   banner(win ? 'Archives purifiées !' : 'Contamination…');
   SFX.end();
-  setTimeout(() => { if (G.state === 'end' && LEVEL === 5) show('ovEnd'); }, 1400);
+  scheduleLevelEnd(5, win, 1200, () => show('ovEnd'), { stars });
 }

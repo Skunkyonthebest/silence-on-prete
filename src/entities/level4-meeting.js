@@ -2,6 +2,7 @@ import { H4, W } from '../data/level1-config.js';
 import { M4_WATCH, M4_ZONES, M_DAY, M_DEBATE } from '../data/level4-config.js';
 import { SFX, audio } from '../engine/audio.js';
 import { notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
+import { scheduleLevelEnd } from '../engine/cutscenes.js';
 import { sqProgress } from '../engine/quests.js';
 import { LEVEL, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
@@ -201,5 +202,5 @@ export function mEnd(win){
   $('btnNext').hidden = !win;
   banner(win ? 'Coloriage terminé !' : '18 h 30 · Temps écoulé !');
   SFX.end();
-  setTimeout(() => { if (G.state === 'end' && LEVEL === 4) show('ovEnd'); }, 1400);
+  scheduleLevelEnd(4, win, 1200, () => show('ovEnd'), { stars });
 }

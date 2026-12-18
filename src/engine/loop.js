@@ -3,6 +3,7 @@ import { P } from '../data/palette.js';
 import { updateAmbience } from './ambience.js';
 import { SFX } from './audio.js';
 import { d5Update } from './collisions-l5.js';
+import { updateCutscene } from './cutscenes.js';
 import { sqUpdate } from './quests-world.js';
 import { LEVEL, last, setLast } from './runtime.js';
 import { endDay } from './screens.js';
@@ -79,6 +80,7 @@ export function frame(now){
     const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); setLast(now);
     updateAmbience(dt);
     sqUpdate(dt);
+    updateCutscene(dt);
     if (LEVEL === 1){ update(dt); render(); }
     else if (LEVEL === 2){ kUpdate(dt); kRender(); }
     else if (LEVEL === 3){ qUpdate(dt); qRender(); }

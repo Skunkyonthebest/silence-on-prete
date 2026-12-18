@@ -3,6 +3,7 @@ import { P } from '../data/palette.js';
 import { SFX, audio } from '../engine/audio.js';
 import { notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
 import { q3tile, qCollide, qCorner, qMove, walkG, walkP, walkR } from '../engine/collisions-l3.js';
+import { scheduleLevelEnd } from '../engine/cutscenes.js';
 import { LEVEL, Q_START, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
 import { $, RM, fr, mmss, pick, rnd, store } from '../engine/utils.js';
@@ -152,6 +153,6 @@ export function qEnd(win){
   $('endNext').innerHTML = fr('Niveau suivant : <b>La réunion</b>, le dernier.'); $('btnNext').hidden = false;
   banner(win ? 'Mission accomplie !' : 'Plus de vies…');
   SFX.end();
-  setTimeout(() => { if (G.state === 'end' && LEVEL === 3) show('ovEnd'); }, 1600);
+  scheduleLevelEnd(3, win, 1300, () => show('ovEnd'), { stars });
 }
 export function qBuildPad(){}

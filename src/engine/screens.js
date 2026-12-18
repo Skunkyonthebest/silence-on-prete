@@ -1,6 +1,7 @@
 import { DESK_X, GAP, GOAL_N, GOAL_SAT } from '../data/level1-config.js';
 import { SFX, audio, thunder } from './audio.js';
 import { getAuraInfo, getMaxAuraUnlocked, notifyParentMedals, syncMedalsFromProgress, unlockMedal, updateAuraHud } from './aura.js';
+import { finishCutscene, scheduleLevelEnd } from './cutscenes.js';
 import { coolPlayTrack, coolStop, coolSyncUI } from './jukebox.js';
 import { sqResetLevel, sqSyncUI } from './quests.js';
 import { LEVEL, setLast, setLevelVar } from './runtime.js';
@@ -17,8 +18,9 @@ import { starsHTML } from '../render/ui/icons.js';
 /* =========================================================
    Écrans et déroulement
    ========================================================= */
-export const OVERLAYS = ['ovTitle', 'ovBrief', 'ovBrief2', 'ovBrief3', 'ovBrief4', 'ovBrief5', 'ovBrief6', 'ovPause', 'ovDark', 'ovEnd', 'ovQuests'];
+export const OVERLAYS = ['ovTitle', 'ovBrief', 'ovBrief2', 'ovBrief3', 'ovBrief4', 'ovBrief5', 'ovBrief6', 'ovPause', 'ovDark', 'ovCutscene', 'ovEnd', 'ovQuests'];
 export function setLevel(n){
+  finishCutscene();
   setLevelVar(n);
   G.darkPrompt = false;
   if (n === 3 && COOL.playingLv > 0) coolStop(false, true);
@@ -161,5 +163,5 @@ export function endDay(){
     ? `Objectif rempli : ${G.served} usagers servis, ${sat} % de satisfaction.`
     : `Objectif manqué : il fallait servir ${GOAL_N} usagers (vous : ${G.served}) avec au moins ${GOAL_SAT} % de satisfaction (vous : ${G.notes.length ? sat : 0} %).`);
   SFX.end();
-  setTimeout(() => { if (G.state === 'end') show('ovEnd'); }, 900);
+  scheduleLevelEnd(1, goal, 900, () => show('ovEnd'), { stars });
 }

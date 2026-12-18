@@ -94,3 +94,30 @@
 .sound-row{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:12px; color:#f2e7cf}
 .sound-row input[type=range]{width:102px; accent-color:var(--brass); cursor:pointer}
 .page.night-mode .sound-menu{background:linear-gradient(180deg, #21122a 0%, #120919 100%); box-shadow:0 0 0 2px #09060c, 0 0 0 4px #7d1b3e, 0 10px 24px rgba(0,0,0,.72)}
+
+/* ---------- Cinématiques de victoire ---------- */
+.cs-card{max-width:680px; width:min(94vw, 680px); background:linear-gradient(180deg, #1b1724 0%, #100e17 100%); color:#f7eed9; border:2px solid #09080f; box-shadow:0 0 0 3px var(--brass-d), 0 14px 36px rgba(0,0,0,.78); padding:14px 16px}
+.cs-card .cote{background:var(--brass-d); color:#14100a}
+.cs-card .card-head .eyebrow{color:#e6c473}
+.cs-card .card-head h2{color:#fff7e2; margin-bottom:8px}
+.cs-stage{position:relative; width:100%; border:2px solid #09080f; box-shadow:0 0 0 2px rgba(224,176,74,.45); background:#09080f; overflow:hidden; cursor:pointer}
+.cs-stage canvas{display:block; width:100%; height:auto; aspect-ratio:16 / 9; image-rendering:pixelated; image-rendering:crisp-edges}
+.cs-dialog{margin-top:10px; padding:10px 12px; background:rgba(24,20,34,.92); border:2px solid #09080f; box-shadow:inset 0 0 0 1px rgba(224,176,74,.35); min-height:76px; display:flex; flex-direction:column; gap:5px}
+.cs-dialog-top{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.cs-speaker{font:700 12px/1.2 "Pixelify Sans", monospace; text-transform:uppercase; letter-spacing:.06em; color:#ffd36a; background:rgba(255,211,106,.14); padding:2px 7px; border-left:3px solid #ffd36a}
+.cs-dots{display:flex; gap:5px; align-items:center}
+.cs-dots i{display:block; width:8px; height:8px; background:rgba(255,255,255,.22); border:1px solid #09080f}
+.cs-dots i.done{background:#7dd898}
+.cs-dots i.on{background:#ffd36a; transform:scale(1.15)}
+.cs-text{margin:0; font:500 15.5px/1.38 "Pixelify Sans", monospace; color:#fff9eb}
+.cs-foot{margin-top:10px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap}
+.cs-hint{font-size:11.5px; color:#b8ad99}
+.cs-card .btns{margin:0; gap:8px}
+.page.night-mode .cs-card{background:linear-gradient(180deg, #21122e 0%, #11091a 100%); box-shadow:0 0 0 3px #8d55d6, 0 14px 36px rgba(0,0,0,.85)}
+@media (max-width:680px){
+  .cs-card{padding:10px 11px}
+  .cs-text{font-size:13.5px}
+  .cs-dialog{min-height:66px; padding:8px 10px}
+  .cs-hint{display:none}
+}
+

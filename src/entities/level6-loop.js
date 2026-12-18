@@ -2,6 +2,7 @@ import { H, W } from '../data/level1-config.js';
 import { P6_LIVES, P6_ROUNDS } from '../data/level6-config.js';
 import { SFX, audio } from '../engine/audio.js';
 import { notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
+import { scheduleLevelEnd } from '../engine/cutscenes.js';
 import { sqProgress } from '../engine/quests.js';
 import { LEVEL, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
@@ -112,5 +113,5 @@ export function p6End(win){
   $('btnNext').hidden = true;
   banner(win ? (P6.darkOral ? '🌙 Archiviste de R’lyeh !' : 'Archiviste-Plénipotentiaire !') : 'Oral ajourné…');
   SFX.end();
-  setTimeout(() => { if (G.state === 'end' && LEVEL === 6) show('ovEnd'); }, 1200);
+  scheduleLevelEnd(6, win, 1100, () => show('ovEnd'), { stars, darkOral: P6.darkOral });
 }

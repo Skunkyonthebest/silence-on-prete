@@ -3,6 +3,7 @@ import { P } from '../data/palette.js';
 import { SFX, audio, noise, tone } from '../engine/audio.js';
 import { getAuraInfo, notifyParentMedals, syncMedalsFromProgress, unlockMedal } from '../engine/aura.js';
 import { kHit } from '../engine/collisions-l2.js';
+import { scheduleLevelEnd } from '../engine/cutscenes.js';
 import { sqActive } from '../engine/quests.js';
 import { LEVEL, setLast } from '../engine/runtime.js';
 import { setLevel, show } from '../engine/screens.js';
@@ -79,7 +80,7 @@ export function kEnd(win){
   $('endNext').innerHTML = fr('Niveau suivant : <b>Le 8e sous-sol</b>, le dernier.'); $('btnNext').hidden = false;
   banner(win ? 'L’heure du conte commence !' : 'Vous avez perdu votre calme…');
   SFX.end();
-  setTimeout(() => { if (G.state === 'end' && LEVEL === 2) show('ovEnd'); }, 1400);
+  scheduleLevelEnd(2, win, 1200, () => show('ovEnd'), { stars });
 }
 SFX.throw = () => tone(480, .09, 'triangle', .045, 520);
 SFX.pop = () => { tone(880, .06, 'square', .035); tone(1320, .12, 'triangle', .05, 0, .06); };

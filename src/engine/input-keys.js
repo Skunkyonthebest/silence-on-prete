@@ -4,6 +4,7 @@ import { SFX, audio } from './audio.js';
 import { getMusicVol, getSfxVol, setMusicVol, setSfxVol } from './audio-fx.js';
 import { setQuestsTab } from './aura.js';
 import { kFront, kSelect, kThrow } from './collisions-l2.js';
+import { advanceCutscene, isCutsceneActive, replayLastCutscene, skipCutscene } from './cutscenes.js';
 import { closeMusicMenu, coolSyncUI, syncMusicVolume, toggleMusicMenu } from './jukebox.js';
 import { closeQuests, openQuests, sqHas } from './quests.js';
 import { LEVEL, muted, qHeld, setMuted, setQHeld, setQPad } from './runtime.js';
@@ -50,6 +51,10 @@ export function initKeyInput() {
   $('btnQuit').addEventListener('click', () => toTitle());
   $('btnRetry').addEventListener('click', () => { if (LEVEL === 6) start6(); else if (LEVEL === 5) start5(); else if (LEVEL === 4) start4(); else if (LEVEL === 3) start3(); else if (LEVEL === 2) start2(); else start(); });
   $('btnMenu').addEventListener('click', () => toTitle());
+  if ($('btnCsNext')) $('btnCsNext').addEventListener('click', advanceCutscene);
+  if ($('btnCsSkip')) $('btnCsSkip').addEventListener('click', skipCutscene);
+  if ($('csStage')) $('csStage').addEventListener('click', advanceCutscene);
+  if ($('btnReplayCutscene')) $('btnReplayCutscene').addEventListener('click', () => replayLastCutscene(() => show('ovEnd')));
   $('btnPause').addEventListener('click', () => { if (G.state === 'play') pause(); else if (G.state === 'pause') resume(); });
   $('btnLaser').addEventListener('click', fireLaserPower);
   $('btnNecro').addEventListener('click', () => fireNecroPower(false));
@@ -123,6 +128,11 @@ export function initKeyInput() {
     if ($('soundMenu') && !$('soundMenu').hidden && k === 'Escape'){ e.preventDefault(); closeSoundMenu(); return; }
     if ($('coolMenu') && !$('coolMenu').hidden && (k === 'Escape' || k === 'm')){
       e.preventDefault(); closeMusicMenu(); return;
+    }
+    if (isCutsceneActive()){
+      if (k === 'Escape'){ e.preventDefault(); skipCutscene(); }
+      else if (k === ' ' || k === 'Enter' || k === 'ArrowRight'){ e.preventDefault(); advanceCutscene(); }
+      return;
     }
     if (!$('ovQuests').hidden){
       if (k === 'Escape'){ e.preventDefault(); closeQuests(); }

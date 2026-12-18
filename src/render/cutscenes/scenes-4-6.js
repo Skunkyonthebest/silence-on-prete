@@ -1,6 +1,6 @@
 // Scènes cinématiques animées pour les Niveaux 4, 5 et 6 (320×180)
 import {
-  csConfetti, csDrawBoris, csDrawConservateur, csDrawHeroine,
+  csConfetti, csDrawConservateur, csDrawHeroine,
   csDrawPluton, csDrawPresident, csDrawRaven, csR, csSparkle
 } from './sprites.js';
 
@@ -97,8 +97,7 @@ export function csScene6(g, cs){
   csR(g, dark ? '#5b288f' : '#a8283a', 96, 114, 128, 66);
   csR(g, '#ffd36a', 96, 114, 3, 66);
   csR(g, '#ffd36a', 221, 114, 3, 66);
-  // Toute l'équipe réunie : Boris, Conservateur, Président du jury, Corbeau, Pluton diplômé !
-  csDrawBoris(g, 66, 134, t);
+  // Toute l'équipe réunie : Conservateur, Président du jury, Corbeau, Pluton diplômé !
   csDrawConservateur(g, 252, 134, t, false);
   csDrawPresident(g, 198, 130, t);
   csDrawRaven(g, 214, 72 + Math.sin(t * 4) * 4, t);

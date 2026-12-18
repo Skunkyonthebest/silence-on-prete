@@ -147,23 +147,6 @@ export function csDrawPluton(g, x, y, t, o = {}){
   }
 }
 
-export function csDrawBoris(g, x, y, t){
-  const bx = Math.round(x), by = Math.round(y);
-  const wave = Math.sin(t * 6) > 0 ? -1 : 0;
-  csR(g, 'rgba(10,8,16,.35)', bx - 7, by + 1, 14, 2);
-  csR(g, '#2d3a4b', bx - 4, by - 8, 3, 8);
-  csR(g, '#2d3a4b', bx + 1, by - 8, 3, 8);
-  csR(g, '#2c7a7b', bx - 6, by - 19, 12, 11);
-  csR(g, '#4fd1c5', bx - 2, by - 17, 4, 2);
-  csR(g, '#f2c8a2', bx - 5, by - 29, 10, 10);
-  csR(g, '#4b3621', bx - 5, by - 31, 10, 3);
-  csR(g, '#1a1018', bx - 3, by - 25, 2, 2);
-  csR(g, '#1a1018', bx + 1, by - 25, 2, 2);
-  // Pouce levé
-  csR(g, '#2c7a7b', bx + 6, by - 20 + wave, 4, 4);
-  csR(g, '#f2c8a2', bx + 9, by - 23 + wave, 3, 4);
-}
-
 export function csDrawConservateur(g, x, y, t, stamp){
   const bx = Math.round(x), by = Math.round(y);
   const arm = stamp ? Math.round(Math.abs(Math.sin(t * 7)) * 4) : 0;

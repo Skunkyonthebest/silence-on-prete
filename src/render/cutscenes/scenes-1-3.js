@@ -1,6 +1,6 @@
 // Scènes cinématiques animées pour les Niveaux 1, 2 et 3 (320×180)
 import {
-  csDrawBoris, csDrawConservateur, csDrawHeroine, csDrawKid, csDrawPluton,
+  csDrawConservateur, csDrawHeroine, csDrawKid, csDrawPluton,
   csDrawRaven, csR, csSparkle
 } from './sprites.js';
 
@@ -36,8 +36,6 @@ export function csScene1(g, cs){
   csR(g, '#1f2836', 184, 86, 26, 18);
   csR(g, '#2ee87c', 187, 89, 20, 12);
   csR(g, '#0e3a24', 191, 93, 12, 4);
-  // Boris au fond à droite qui lève le pouce
-  csDrawBoris(g, 268, 126, t);
   // Héroïne au comptoir avec tasse de café fumante
   csDrawHeroine(g, 148, 132, { t, hold: 'mug', bob: true });
   // Pluton qui ronronne sur la banque d'accueil

@@ -15,10 +15,10 @@ export const CUTSCENES = {
         text: '12 h 30. Le dernier usager repart le sourire aux lèvres, le chariot est nickel et le SIGB ronronne enfin.'
       },
       {
-        speaker: 'Boris · Magicien du réseau',
+        speaker: 'La bibliothécaire',
         sfx: 'bip',
         dur: 4.8,
-        text: 'Zéro paquet perdu ! Je m’en vais savourer un espresso… enfin, si le routeur tient jusqu’à 14 h.'
+        text: 'Ouf ! Pas un seul retour oublié, le SIGB tourne comme une horloge… pourvu qu’il tienne jusqu’à 14 h.'
       },
       {
         speaker: 'Pluton le chat noir',

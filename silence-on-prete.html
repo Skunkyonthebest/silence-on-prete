@@ -95205,14 +95205,8 @@ csConfetti(g,t,dark,34);
 const CS_HD_W=960;
 const CS_HD_H=540;
 const CS_FALLBACK={1:csScene1,2:csScene2,3:csScene3,4:csScene4,5:csScene5,6:csScene6};
-const CS_CAM={
-1:[[1.02,1.09,-0.02,0.04,0.0,-0.01],[1.07,1.14,0.03,0.08,0.01,-0.01],[1.12,1.03,0.06,0.0,0.02,0.0]],
-2:[[1.02,1.09,0.02,-0.03,0.0,0.01],[1.09,1.15,-0.06,-0.02,0.0,-0.02],[1.12,1.03,0.04,0.0,-0.01,0.0]],
-3:[[1.02,1.09,0.0,0.04,0.0,-0.01],[1.08,1.16,-0.04,0.02,0.02,-0.02],[1.12,1.03,0.06,0.0,0.0,0.0]],
-4:[[1.02,1.08,-0.04,0.03,0.0,0.0],[1.08,1.15,0.08,0.14,0.02,-0.01],[1.13,1.03,0.08,0.0,0.0,0.0]],
-5:[[1.02,1.09,0.0,0.0,0.02,-0.02],[1.08,1.15,-0.03,0.03,-0.01,-0.03],[1.12,1.03,0.0,0.0,-0.01,0.0]],
-6:[[1.02,1.10,0.0,0.0,0.02,-0.02],[1.09,1.15,-0.03,0.03,0.0,-0.02],[1.13,1.02,0.0,0.0,-0.02,0.0]]
-};
+const CS_ZOOM_DUR=15;
+const CS_ZOOM_MAX=0.07;
 function drawHdGlowStar(g,x,y,r,col,alpha){
 g.save();
 g.globalAlpha=alpha;
@@ -95278,17 +95272,13 @@ el.height=CS_HD_H;
 g.clearRect(0,0,CS_HD_W,CS_HD_H);
 const img=getArt('cs'+cs.level);
 if(img){
-const camSet=CS_CAM[cs.level]||CS_CAM[1];
-const[z0,z1,x0,x1,y0,y1]=camSet[Math.min(cs.beat,camSet.length-1)];
-const p=Math.min(1,cs.beatT/4.8);
-const e=p*p*(3-2*p);
-const zoom=z0+(z1-z0)*e;
-const panX=x0+(x1-x0)*e;
-const panY=y0+(y1-y0)*e;
+const p=Math.min(1,cs.t/CS_ZOOM_DUR);
+const e=1-(1-p)*(1-p);
+const zoom=1+CS_ZOOM_MAX*e;
 const dw=CS_HD_W*zoom;
 const dh=CS_HD_H*zoom;
-const dx=(CS_HD_W-dw)*0.5-panX*CS_HD_W*0.5;
-const dy=(CS_HD_H-dh)*0.5-panY*CS_HD_H*0.5;
+const dx=(CS_HD_W-dw)*0.5;
+const dy=(CS_HD_H-dh)*0.5;
 g.save();
 g.imageSmoothingEnabled=true;
 g.imageSmoothingQuality='high';
@@ -95318,10 +95308,6 @@ g.fillRect(0,CS_HD_H-barH,CS_HD_W,barH);
 g.fillStyle=(cs.dark||cs.darkOral)?'#9a62e6':'#d8b468';
 g.fillRect(0,barH,CS_HD_W,2);
 g.fillRect(0,CS_HD_H-barH-2,CS_HD_W,2);
-if(cs.beat>0&&cs.beatT<0.35){
-g.fillStyle=`rgba(255,244,212,${((1 - cs.beatT / 0.35) * 0.22).toFixed(3)})`;
-g.fillRect(0,barH,CS_HD_W,CS_HD_H-barH*2);
-}
 if(cs.fade>0.01){
 g.fillStyle=`rgba(8,7,14,${Math.min(1, cs.fade).toFixed(3)})`;
 g.fillRect(0,0,CS_HD_W,CS_HD_H);
